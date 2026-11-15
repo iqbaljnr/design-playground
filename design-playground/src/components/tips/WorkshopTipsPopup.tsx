@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ChevronRight, Lightbulb, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { FIGMA_TIPS, getStarterTipIndex } from '../../content/tips/workshopTips';
-import { useLearningStore } from '../../stores/learningStore';
 import { HighlightText } from '../ui/HighlightText';
 
 interface WorkshopTipsPopupProps {
@@ -12,8 +11,6 @@ interface WorkshopTipsPopupProps {
 const TIP_AUTO_ROTATE_MS = 5000;
 
 export function WorkshopTipsPopup({ contextKey }: WorkshopTipsPopupProps) {
-  const presentationMode = useLearningStore((s) => s.presentationMode);
-
   const [isOpen, setIsOpen] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [cycleSeed, setCycleSeed] = useState(0);
@@ -28,7 +25,7 @@ export function WorkshopTipsPopup({ contextKey }: WorkshopTipsPopupProps) {
   }, [contextKey]);
 
   useEffect(() => {
-    if (!isOpen || presentationMode || FIGMA_TIPS.length <= 1 || isPaused) {
+    if (!isOpen || FIGMA_TIPS.length <= 1 || isPaused) {
       return;
     }
 
@@ -37,11 +34,7 @@ export function WorkshopTipsPopup({ contextKey }: WorkshopTipsPopupProps) {
     }, TIP_AUTO_ROTATE_MS);
 
     return () => window.clearInterval(timer);
-  }, [isOpen, presentationMode, isPaused, cycleSeed]);
-
-  if (presentationMode) {
-    return null;
-  }
+  }, [isOpen, isPaused, cycleSeed]);
 
   const safeIndex =
     activeIndex >= 0 && activeIndex < FIGMA_TIPS.length ? activeIndex : 0;

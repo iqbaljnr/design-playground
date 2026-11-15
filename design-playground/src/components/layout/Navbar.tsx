@@ -8,7 +8,6 @@ import {
   FolderDown,
   Layers,
   Menu,
-  Presentation,
   X,
 } from 'lucide-react';
 import { useLearningStore } from '../../stores/learningStore';
@@ -26,7 +25,6 @@ const NAV_ITEMS = [
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const completedCount = useLearningStore((s) => s.completedChapters.length);
-  const setPresentationMode = useLearningStore((s) => s.setPresentationMode);
   const location = useLocation();
 
   useEffect(() => {
@@ -103,15 +101,6 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => setPresentationMode(true)}
-            className="hidden items-center gap-1.5 rounded-full bg-brand-magenta px-3.5 py-1.5 font-display text-xs font-semibold text-white transition-colors hover:bg-brand-magenta-hover md:inline-flex cursor-pointer"
-          >
-            <Presentation size={14} aria-hidden="true" />
-            <span>Present</span>
-          </button>
-
-          <button
-            type="button"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -150,7 +139,7 @@ export function Navbar() {
                 </NavLink>
               );
             })}
-            <div className="grid grid-cols-2 gap-2 pt-2">
+            <div className="pt-2">
               <Link
                 to="/hub"
                 className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-elevated px-3 py-2 font-display text-xs font-semibold text-ink no-underline"
@@ -158,17 +147,6 @@ export function Navbar() {
                 <Award size={14} aria-hidden="true" className="text-brand-magenta" />
                 <span>Progress ({completedCount}/{CHAPTERS.length})</span>
               </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setPresentationMode(true);
-                }}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-brand-magenta px-3 py-2 font-display text-xs font-semibold text-white cursor-pointer"
-              >
-                <Presentation size={14} aria-hidden="true" />
-                <span>Present Slides</span>
-              </button>
             </div>
           </nav>
         </div>

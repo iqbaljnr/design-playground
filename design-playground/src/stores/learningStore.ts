@@ -15,8 +15,6 @@ interface LearningState {
   currentChapterId: string;
   currentSessionId: string;
   workshopMode: WorkshopMode;
-  presentationMode: boolean;
-  hidePresentationNav: boolean;
   chapterMiniChecks: Record<string, Record<string, number>>;
   quizAnswers: Record<string, number>;
   quizSubmitted: boolean;
@@ -35,10 +33,6 @@ interface LearningState {
   toggleChapterComplete: (chapterId: string) => void;
   markChapterComplete: (chapterId: string) => void;
   setWorkshopMode: (mode: WorkshopMode) => void;
-  setPresentationMode: (enabled: boolean) => void;
-  togglePresentationMode: () => void;
-  setHidePresentationNav: (hidden: boolean) => void;
-  toggleHidePresentationNav: () => void;
   recordMiniCheckAnswer: (chapterId: string, questionId: string, optionIndex: number) => void;
   setQuizAnswer: (questionId: string, optionIndex: number) => void;
   submitQuiz: (score: number, total: number) => void;
@@ -58,8 +52,6 @@ const INITIAL_STATE = {
   currentChapterId: 'chapter-01',
   currentSessionId: 'session-opening',
   workshopMode: 'open' as WorkshopMode,
-  presentationMode: false,
-  hidePresentationNav: false,
   chapterMiniChecks: {} as Record<string, Record<string, number>>,
   quizAnswers: {} as Record<string, number>,
   quizSubmitted: false,
@@ -101,23 +93,6 @@ export const useLearningStore = create<LearningState>()(
         })),
 
       setWorkshopMode: (mode) => set({ workshopMode: mode }),
-
-      setPresentationMode: (enabled) =>
-        set((state) => ({
-          presentationMode: enabled,
-          hidePresentationNav: enabled ? state.hidePresentationNav : false,
-        })),
-
-      togglePresentationMode: () =>
-        set((state) => ({
-          presentationMode: !state.presentationMode,
-          hidePresentationNav: !state.presentationMode ? state.hidePresentationNav : false,
-        })),
-
-      setHidePresentationNav: (hidden) => set({ hidePresentationNav: hidden }),
-
-      toggleHidePresentationNav: () =>
-        set((state) => ({ hidePresentationNav: !state.hidePresentationNav })),
 
       recordMiniCheckAnswer: (chapterId, questionId, optionIndex) =>
         set((state) => ({

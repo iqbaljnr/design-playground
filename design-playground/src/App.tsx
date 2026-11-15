@@ -3,7 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { PresentationOverlay } from './components/mentor/PresentationOverlay';
 import { Home } from './pages/Home';
 import { LearningHub } from './pages/LearningHub';
 import { LearningModule } from './pages/LearningModule';
@@ -49,7 +48,6 @@ export function App() {
             </Suspense>
           </div>
           <Footer />
-          <PresentationOverlay />
         </div>
       </BrowserRouter>
     </MotionConfig>
