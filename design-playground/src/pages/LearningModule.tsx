@@ -421,10 +421,10 @@ export function LearningModule() {
               </h2>
             </div>
             <Link
-              to="/quiz"
+              to="/design-guide"
               className="inline-flex items-center gap-1 font-display text-xs font-semibold text-brand-magenta hover:underline"
             >
-              Try Full 14-Question Quiz <ArrowRight size={14} aria-hidden="true" />
+              Lihat 3 Core Principles Guide <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
 

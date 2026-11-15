@@ -3,29 +3,14 @@ import { persist } from 'zustand/middleware';
 
 export type WorkshopMode = 'open' | 'guided';
 
-export interface QuizAttemptSummary {
-  completedAt: string;
-  score: number;
-  total: number;
-  percentage: number;
-}
-
 interface LearningState {
   completedChapters: string[];
   currentChapterId: string;
   currentSessionId: string;
   workshopMode: WorkshopMode;
   chapterMiniChecks: Record<string, Record<string, number>>;
-  quizAnswers: Record<string, number>;
-  quizSubmitted: boolean;
-  quizBestPercentage: number | null;
-  quizHistory: QuizAttemptSummary[];
-  challengeCriteriaChecked: Record<string, string[]>;
-  completedChallenges: string[];
-  challengeNotes: Record<string, string>;
   labVisits: string[];
   figmaExerciseCompleted: boolean;
-  downloadedAssets: string[];
   finalReflectionNote: string;
 
   setCurrentChapter: (chapterId: string) => void;
@@ -34,15 +19,8 @@ interface LearningState {
   markChapterComplete: (chapterId: string) => void;
   setWorkshopMode: (mode: WorkshopMode) => void;
   recordMiniCheckAnswer: (chapterId: string, questionId: string, optionIndex: number) => void;
-  setQuizAnswer: (questionId: string, optionIndex: number) => void;
-  submitQuiz: (score: number, total: number) => void;
-  resetQuiz: () => void;
-  toggleChallengeCriterion: (challengeId: string, criterionId: string) => void;
-  toggleChallengeComplete: (challengeId: string) => void;
-  setChallengeNote: (challengeId: string, note: string) => void;
   recordLabVisit: (toolId: string) => void;
   setFigmaExerciseCompleted: (done: boolean) => void;
-  recordAssetDownload: (assetId: string) => void;
   setFinalReflectionNote: (note: string) => void;
   resetAllProgress: () => void;
 }
@@ -53,16 +31,8 @@ const INITIAL_STATE = {
   currentSessionId: 'session-opening',
   workshopMode: 'open' as WorkshopMode,
   chapterMiniChecks: {} as Record<string, Record<string, number>>,
-  quizAnswers: {} as Record<string, number>,
-  quizSubmitted: false,
-  quizBestPercentage: null as number | null,
-  quizHistory: [] as QuizAttemptSummary[],
-  challengeCriteriaChecked: {} as Record<string, string[]>,
-  completedChallenges: [] as string[],
-  challengeNotes: {} as Record<string, string>,
   labVisits: [] as string[],
   figmaExerciseCompleted: false,
-  downloadedAssets: [] as string[],
   finalReflectionNote: '',
 };
 
@@ -105,81 +75,6 @@ export const useLearningStore = create<LearningState>()(
           },
         })),
 
-      setQuizAnswer: (questionId, optionIndex) =>
-        set((state) => {
-          if (state.quizSubmitted) return state;
-          return {
-            quizAnswers: {
-              ...state.quizAnswers,
-              [questionId]: optionIndex,
-            },
-          };
-        }),
-
-      submitQuiz: (score, total) =>
-        set((state) => {
-          const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
-          const best =
-            state.quizBestPercentage === null
-              ? percentage
-              : Math.max(state.quizBestPercentage, percentage);
-          const nextHistory = [
-            ...state.quizHistory,
-            {
-              completedAt: new Date().toISOString(),
-              score,
-              total,
-              percentage,
-            },
-          ].slice(-10);
-
-          return {
-            quizSubmitted: true,
-            quizBestPercentage: best,
-            quizHistory: nextHistory,
-          };
-        }),
-
-      resetQuiz: () =>
-        set({
-          quizAnswers: {},
-          quizSubmitted: false,
-        }),
-
-      toggleChallengeCriterion: (challengeId, criterionId) =>
-        set((state) => {
-          const current = state.challengeCriteriaChecked[challengeId] ?? [];
-          const exists = current.includes(criterionId);
-          const updated = exists
-            ? current.filter((id) => id !== criterionId)
-            : [...current, criterionId];
-
-          return {
-            challengeCriteriaChecked: {
-              ...state.challengeCriteriaChecked,
-              [challengeId]: updated,
-            },
-          };
-        }),
-
-      toggleChallengeComplete: (challengeId) =>
-        set((state) => {
-          const exists = state.completedChallenges.includes(challengeId);
-          return {
-            completedChallenges: exists
-              ? state.completedChallenges.filter((id) => id !== challengeId)
-              : [...state.completedChallenges, challengeId],
-          };
-        }),
-
-      setChallengeNote: (challengeId, note) =>
-        set((state) => ({
-          challengeNotes: {
-            ...state.challengeNotes,
-            [challengeId]: note,
-          },
-        })),
-
       recordLabVisit: (toolId) =>
         set((state) => ({
           labVisits: state.labVisits.includes(toolId)
@@ -188,13 +83,6 @@ export const useLearningStore = create<LearningState>()(
         })),
 
       setFigmaExerciseCompleted: (done) => set({ figmaExerciseCompleted: done }),
-
-      recordAssetDownload: (assetId) =>
-        set((state) => ({
-          downloadedAssets: state.downloadedAssets.includes(assetId)
-            ? state.downloadedAssets
-            : [...state.downloadedAssets, assetId],
-        })),
 
       setFinalReflectionNote: (note) => set({ finalReflectionNote: note }),
 

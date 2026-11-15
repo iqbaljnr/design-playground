@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/layout/Navbar';
@@ -6,14 +6,9 @@ import { Footer } from './components/layout/Footer';
 import { Home } from './pages/Home';
 import { LearningHub } from './pages/LearningHub';
 import { LearningModule } from './pages/LearningModule';
+import { DesignGuide } from './pages/DesignGuide';
 import { FigmaGuide } from './pages/FigmaGuide';
 import { DesignLab } from './pages/DesignLab';
-import { Challenges } from './pages/Challenges';
-import { AssetLibrary } from './pages/AssetLibrary';
-
-const KnowledgeCheck = lazy(() =>
-  import('./pages/KnowledgeCheck').then((m) => ({ default: m.KnowledgeCheck }))
-);
 
 function RouteLoadingFallback() {
   return (
@@ -37,12 +32,13 @@ export function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/hub" element={<LearningHub />} />
                 <Route path="/learn/:chapterId" element={<LearningModule />} />
+                <Route path="/design-guide" element={<DesignGuide />} />
+                <Route path="/guide" element={<Navigate to="/design-guide" replace />} />
                 <Route path="/figma" element={<FigmaGuide />} />
-                <Route path="/challenges" element={<Challenges />} />
-                <Route path="/challenges/:challengeId" element={<Challenges />} />
-                <Route path="/assets" element={<AssetLibrary />} />
                 <Route path="/lab" element={<DesignLab />} />
-                <Route path="/quiz" element={<KnowledgeCheck />} />
+                <Route path="/challenges*" element={<Navigate to="/design-guide" replace />} />
+                <Route path="/assets" element={<Navigate to="/design-guide" replace />} />
+                <Route path="/quiz" element={<Navigate to="/design-guide" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>

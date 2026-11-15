@@ -3,11 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Award,
   BookOpen,
-  CheckSquare,
-  Compass,
-  FolderDown,
   Layers,
   Menu,
+  Sliders,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { useLearningStore } from '../../stores/learningStore';
@@ -16,10 +15,9 @@ import { BrandLogoMark } from '../ui/BrandLogoMark';
 
 const NAV_ITEMS = [
   { to: '/hub', label: 'Module', icon: BookOpen },
+  { to: '/design-guide', label: 'Design Guide', icon: Sparkles },
   { to: '/figma', label: 'Figma Guide', icon: Layers },
-  { to: '/challenges', label: 'Challenges', icon: Compass },
-  { to: '/assets', label: 'Assets', icon: FolderDown },
-  { to: '/quiz', label: 'Quiz', icon: CheckSquare },
+  { to: '/lab', label: 'Design Lab', icon: Sliders },
 ];
 
 export function Navbar() {

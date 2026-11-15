@@ -151,16 +151,15 @@ export const WORKSHOP_SCHEDULE: WorkshopSession[] = [
     id: 'session-c01',
     time: '13:40 – 14:25',
     duration: '45 min',
-    title: 'Challenge 01: Poster Design — CREATIVE FREQUENCY',
+    title: 'Core Principles: Color Theory & Typography Deep Dive',
     phase: 'phase-03',
     description:
-      'Hands-on A3 Portrait poster brief for CREATIVE FREQUENCY in Bandung (20 December 2026), applying Swiss Editorial hierarchy, downloaded starter SVG/PNG assets, and Mid-Fidelity wireframe structure.',
-    route: '/challenges/creative-frequency-poster',
-    challengeId: 'challenge-01',
+      'In-depth mastery of color harmony 60-30-10, WCAG 4.5:1 contrast standards, and typographic hierarchy scales.',
+    route: '/design-guide',
     teachable: true,
     presenterTakeaways: [
-      'Canvas: A3 Portrait (297 × 420 mm / 842 × 1191 px in Figma).',
-      'Must include all required brief copy cleanly with Swiss Editorial clarity and high contrast.',
+      'Master the 60-30-10 color rule with high-contrast primary CTA buttons.',
+      'Establish modular font scale with strict 45-75 character line length and proportional line-height.',
     ],
   },
   {
@@ -169,23 +168,22 @@ export const WORKSHOP_SCHEDULE: WorkshopSession[] = [
     duration: '15 min',
     title: 'Afternoon Break',
     phase: 'break',
-    description: 'Short recharge before the final website hero build.',
+    description: 'Short recharge before the final layout & grid studio.',
     teachable: false,
   },
   {
     id: 'session-c02',
     time: '14:40 – 15:40',
     duration: '60 min',
-    title: 'Challenge 02: Personal Portfolio Website Hero Design',
+    title: 'Core Principles: Spatial Grid & Interactive Lab',
     phase: 'phase-03',
     description:
-      'Design an above-the-fold desktop website hero (1440 × 1024 px, optional 390 × 844 px mobile) for fictional designer Alex Morgan using Auto Layout, navbar alignment, crisp CTAs, and Portfolio Assets.',
-    route: '/challenges/personal-portfolio-hero',
-    challengeId: 'challenge-02',
+      '8pt spatial rhythm, container padding, margins, gutters, responsive columns, and interactive component experimentation.',
+    route: '/design-guide',
     teachable: true,
     presenterTakeaways: [
-      'Desktop 1440 × 1024 px (Optional Mobile 390 × 844 px) for Alex Morgan, Digital Designer.',
-      'Navbar (Home · About · Projects · Contact) + Display Headline + Subheadline + Primary/Secondary CTA + Visual Anchor.',
+      'Anchor all spatial decisions to an 8pt increment grid.',
+      'Margin, padding, and gutter alignment across mobile, tablet, and desktop views.',
     ],
   },
   {
@@ -195,8 +193,8 @@ export const WORKSHOP_SCHEDULE: WorkshopSession[] = [
     title: 'Presentation, Design Critique, Feedback & Closing',
     phase: 'closing',
     description:
-      'Student show-and-tell walkthroughs, constructive rubric-based peer feedback explaining design reasoning, and final Knowledge Check.',
-    route: '/quiz',
+      'Student show-and-tell walkthroughs, constructive rubric-based peer feedback explaining design reasoning, and closing recap.',
+    route: '/design-guide',
     teachable: true,
     presenterTakeaways: [
       'Students explain *why* they chose their layout grid, font scale, and palette ratios.',

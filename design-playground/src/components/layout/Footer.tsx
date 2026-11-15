@@ -69,27 +69,20 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/figma"
+                  to="/design-guide"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
-                  Figma Guide &amp; Mini Exercise{' '}
+                  3 Core Principles Guide{' '}
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/challenges"
+                  to="/figma"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
-                  Design Challenges <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/assets"
-                  className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
-                >
-                  Starter Asset Library <ArrowUpRight size={14} aria-hidden="true" />
+                  Figma Guide &amp; Mini Exercise{' '}
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               <li>
@@ -102,10 +95,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/quiz"
+                  to="/hub"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
-                  Knowledge Check <ArrowUpRight size={14} aria-hidden="true" />
+                  Workshop Modules <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
             </ul>
@@ -116,11 +109,11 @@ export function Footer() {
           <p>
             <HighlightText
               variant="dark"
-              text="**Browser-only creative studio.** All labs, progress, and **asset downloads** run locally."
+              text="**Browser-only creative studio.** All labs, guides, and progress run locally."
             />
           </p>
           <p className="font-display font-medium tabular-nums">
-            DESIGN TO UI/UX · 07 MODULES · 02 CHALLENGES
+            DESIGN TO UI/UX · 07 MODULES · 03 CORE PRINCIPLES
           </p>
         </div>
       </div>

@@ -58,14 +58,14 @@ export function LearningNavigation({ prev, next }: LearningNavigationProps) {
           </Link>
         ) : (
           <Link
-            to="/challenges"
+            to="/design-guide"
             className="flex h-full flex-col justify-between rounded-xl border border-brand-magenta bg-brand-magenta p-4 text-right text-white no-underline transition-colors hover:bg-brand-magenta-hover"
           >
             <span className="inline-flex items-center justify-end gap-1.5 font-display text-xs font-semibold text-white/90">
-              Practical Application <ArrowRight size={13} aria-hidden="true" />
+              Core Visual Foundations <ArrowRight size={13} aria-hidden="true" />
             </span>
             <span className="mt-2 font-display text-base font-bold">
-              Open Workshop Challenges &rarr;
+              Buka 3 Core Principles Guide &rarr;
             </span>
           </Link>
         )}

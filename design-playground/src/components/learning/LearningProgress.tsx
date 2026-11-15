@@ -1,14 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { CHAPTERS } from '../../content/modules';
-import { DESIGN_CHALLENGES } from '../../content/challenges/challengesData';
 import { useLearningStore } from '../../stores/learningStore';
 import { ProgressBar } from '../ui/ProgressBar';
 
 export function LearningProgress() {
   const completedChapters = useLearningStore((s) => s.completedChapters);
-  const completedChallenges = useLearningStore((s) => s.completedChallenges);
-  const quizBest = useLearningStore((s) => s.quizBestPercentage);
 
   const nextChapter =
     CHAPTERS.find((c) => !completedChapters.includes(c.id)) ?? CHAPTERS[0];
@@ -35,11 +32,8 @@ export function LearningProgress() {
               <span className="rounded-full border border-border-subtle bg-canvas px-3 py-1.5 text-ink tabular-nums">
                 Modules: {completedChapters.length}/{CHAPTERS.length}
               </span>
-              <span className="rounded-full border border-border-subtle bg-canvas px-3 py-1.5 text-ink tabular-nums">
-                Challenges: {completedChallenges.length}/{DESIGN_CHALLENGES.length}
-              </span>
-              <span className="rounded-full border border-border-subtle bg-canvas px-3 py-1.5 text-ink tabular-nums">
-                Best Quiz: {quizBest !== null ? `${quizBest}%` : 'Not taken'}
+              <span className="rounded-full border border-border-subtle bg-canvas px-3 py-1.5 text-ink">
+                03 Core Principles Guide
               </span>
             </div>
           </div>
@@ -57,13 +51,16 @@ export function LearningProgress() {
             {allChaptersDone ? 'All Modules Completed' : 'Next Recommended Step'}
           </span>
           <Link
-            to={allChaptersDone ? '/challenges' : `/learn/${nextChapter.id}`}
+            to={allChaptersDone ? '/design-guide' : `/learn/${nextChapter.id}`}
             className="inline-flex min-h-[46px] items-center justify-between gap-2 rounded-lg bg-brand-magenta px-4 py-2.5 font-display text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-magenta-hover"
           >
-            <span>
-              {allChaptersDone
-                ? 'Launch Workshop Challenges'
-                : `Continue: M${nextChapter.number} — ${nextChapter.title}`}
+            <span className="flex items-center gap-1.5">
+              {allChaptersDone && <Sparkles size={15} aria-hidden="true" />}
+              <span>
+                {allChaptersDone
+                  ? 'Buka 3 Core Principles Guide'
+                  : `Lanjut: M${nextChapter.number} — ${nextChapter.title}`}
+              </span>
             </span>
             <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
           </Link>

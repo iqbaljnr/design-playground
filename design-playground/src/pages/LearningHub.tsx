@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  CheckSquare,
-  Compass,
   FlaskConical,
-  FolderDown,
+  Grid as GridIcon,
   Layers,
   Lock,
   BookOpen,
+  Palette,
+  Sparkles,
+  Type,
 } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
 import { ChapterCard } from '../components/learning/ChapterCard';
@@ -16,12 +17,10 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { HighlightText } from '../components/ui/HighlightText';
 import { CHAPTERS } from '../content/modules';
-import { DESIGN_CHALLENGES } from '../content/challenges/challengesData';
 import { useLearningStore } from '../stores/learningStore';
 
 export function LearningHub() {
   const completedChapters = useLearningStore((s) => s.completedChapters);
-  const completedChallenges = useLearningStore((s) => s.completedChallenges);
   const currentChapterId = useLearningStore((s) => s.currentChapterId);
   const workshopMode = useLearningStore((s) => s.workshopMode);
   const setWorkshopMode = useLearningStore((s) => s.setWorkshopMode);
@@ -193,82 +192,115 @@ export function LearningHub() {
           </div>
         </div>
 
-        {/* HANDS-ON STUDIO PROJECTS */}
+        {/* 3 CORE PRINCIPLES OF DESIGN */}
         <div>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b border-border-subtle pb-3.5">
             <div>
-              <Badge tone="dark">Hands-On Studio Projects</Badge>
+              <Badge tone="dark">Foundational Design System</Badge>
               <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-                Practical Design Challenges (Poster &amp; Website Hero)
+                3 Core Principles: Color, Typography &amp; Grid
               </h2>
             </div>
             <Link
-              to="/assets"
+              to="/design-guide"
               className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-brand-magenta hover:underline"
             >
-              Open Starter Asset Library <ArrowRight size={14} aria-hidden="true" />
+              Buka Design Guide Lengkap <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {DESIGN_CHALLENGES.map((ch) => {
-              const done = completedChallenges.includes(ch.id);
-              return (
-                <div
-                  key={ch.id}
-                  className="flex flex-col justify-between rounded-2xl border border-dark bg-dark p-6 text-white"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge tone="orange">Challenge {ch.number}</Badge>
-                      <span className="font-display text-xs font-semibold text-on-dark-muted tabular-nums">
-                        {done ? 'Completed' : ch.canvasSpec}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-display text-2xl font-bold text-white">{ch.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-on-dark-muted">
-                      <HighlightText text={ch.subtitle} variant="dark" />
-                    </p>
-                  </div>
-                  <div className="mt-6 flex flex-wrap gap-2.5">
-                    <Link
-                      to={`/challenges/${ch.slug}`}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-brand-magenta px-4 py-1.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:bg-brand-magenta-hover"
-                    >
-                      <Compass size={15} aria-hidden="true" />
-                      <span>Open Brief &amp; Blueprint</span>
-                    </Link>
-                    <Link
-                      to="/assets"
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#2A2928] bg-[#20201F] px-4 py-1.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:border-brand-orange hover:text-brand-orange"
-                    >
-                      <FolderDown size={15} aria-hidden="true" />
-                      <span>Download Assets</span>
-                    </Link>
-                  </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <Link
+              to="/design-guide"
+              className="group flex flex-col justify-between rounded-2xl border border-dark bg-dark p-6 text-white no-underline transition-colors hover:border-brand-magenta"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <Badge tone="orange">Pilar 01</Badge>
+                  <Palette size={18} className="text-brand-orange" />
                 </div>
-              );
-            })}
+                <h3 className="mt-4 font-display text-xl font-bold text-white group-hover:text-brand-orange">
+                  Teori Warna &amp; Harmoni
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-on-dark-muted">
+                  Kuasai roda warna 12 segmen, aturan 60-30-10, dan evaluasi kontras WCAG 4.5:1 untuk tombol CTA yang memandu aksi.
+                </p>
+              </div>
+              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-brand-orange">
+                <span>Pelajari Warna</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </div>
+            </Link>
+
+            <Link
+              to="/design-guide"
+              className="group flex flex-col justify-between rounded-2xl border border-dark bg-dark p-6 text-white no-underline transition-colors hover:border-brand-magenta"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <Badge tone="cobalt">Pilar 02</Badge>
+                  <Type size={18} className="text-brand-magenta" />
+                </div>
+                <h3 className="mt-4 font-display text-xl font-bold text-white group-hover:text-brand-magenta">
+                  Tipografi &amp; Hierarki
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-on-dark-muted">
+                  Anatomi teks antarmuka, modular scale, line-height seimbang, panjang baris 45-75 karakter, dan strategi font pairing.
+                </p>
+              </div>
+              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-brand-magenta">
+                <span>Pelajari Tipografi</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </div>
+            </Link>
+
+            <Link
+              to="/design-guide"
+              className="group flex flex-col justify-between rounded-2xl border border-dark bg-dark p-6 text-white no-underline transition-colors hover:border-brand-magenta"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <Badge tone="dark">Pilar 03</Badge>
+                  <GridIcon size={18} className="text-white" />
+                </div>
+                <h3 className="mt-4 font-display text-xl font-bold text-white group-hover:text-white">
+                  Sistem Grid 8pt &amp; Spasial
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-on-dark-muted">
+                  Keteraturan ruang Margin, Padding, dan Gutter agar elemen antarmuka tertata konsisten dan nyaman dipindai mata.
+                </p>
+              </div>
+              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-white">
+                <span>Pelajari Grid</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </div>
+            </Link>
           </div>
         </div>
 
-        {/* Quiz Strip */}
+        {/* Action Strip */}
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-strong bg-surface p-6 text-ink sm:flex-row sm:items-center">
           <div>
             <h2 className="font-display text-2xl font-bold">
-              Ready to Test All 7 Modules?
+              Siap Menerapkan Fondasi Desain Ini ke Figma?
             </h2>
             <p className="mt-1 text-sm text-muted-surface">
               <HighlightText
                 variant="soft"
-                text="Test **design basics, typography, color, Swiss grids**, and **Figma workflows**."
+                text="Buka **Figma Guide** untuk tutorial alat dasar atau gunakan **Design Lab** untuk eksperimen langsung di browser."
               />
             </p>
           </div>
-          <Button to="/quiz" variant="cobalt">
-            <CheckSquare size={16} aria-hidden="true" />
-            <span>Take Quick Quiz</span>
-          </Button>
+          <div className="flex flex-wrap gap-2.5">
+            <Button to="/design-guide" variant="cobalt">
+              <Sparkles size={16} aria-hidden="true" />
+              <span>Buka Design Guide</span>
+            </Button>
+            <Button to="/figma" variant="secondary">
+              <Layers size={16} aria-hidden="true" />
+              <span>Figma Guide</span>
+            </Button>
+          </div>
         </div>
       </section>
     </PageContainer>

@@ -520,11 +520,11 @@ export function FigmaGuide() {
                 <span>Module 06 Notes</span>
               </Link>
               <Link
-                to="/challenges"
+                to="/design-guide"
                 className="inline-flex items-center gap-2 rounded-lg bg-brand-magenta px-4 py-2.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:bg-brand-magenta-hover"
               >
                 <Compass size={15} aria-hidden="true" />
-                <span>Start Challenges</span>
+                <span>Buka Design Guide</span>
               </Link>
             </div>
           </div>
