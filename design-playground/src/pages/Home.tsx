@@ -282,18 +282,18 @@ export function Home() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <Badge tone="orange">Pilar 01</Badge>
+                  <Badge tone="orange">Pillar 01</Badge>
                   <Palette size={18} className="text-brand-orange" />
                 </div>
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta">
-                  Teori Warna &amp; 60-30-10
+                  Color Theory &amp; 60-30-10
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  Kuasai roda warna 12 segmen, harmoni komplementer, dan aturan 60-30-10 untuk tombol CTA yang memandu aksi pengguna.
+                  Master the 12-segment color wheel, complementary harmonies, and the 60-30-10 rule for action-driving CTAs.
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
-                <span>Pelajari Teori Warna</span>
+                <span>Explore Color Theory</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </div>
             </Link>
@@ -304,18 +304,18 @@ export function Home() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <Badge tone="cobalt">Pilar 02</Badge>
+                  <Badge tone="cobalt">Pillar 02</Badge>
                   <Type size={18} className="text-brand-magenta" />
                 </div>
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta">
-                  Tipografi &amp; Skala Modular
+                  Typography &amp; Modular Scale
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  Seni menyusun hierarki teks yang nyaman dibaca, aturan line-height, batas panjang baris (measure), dan kombinasi font.
+                  Establish clear reading hierarchies, proportional line-heights, comfortable measure, and font pairing.
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
-                <span>Pelajari Tipografi</span>
+                <span>Explore Typography</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </div>
             </Link>
@@ -326,18 +326,18 @@ export function Home() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <Badge tone="dark">Pilar 03</Badge>
+                  <Badge tone="dark">Pillar 03</Badge>
                   <GridIcon size={18} className="text-ink" />
                 </div>
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta">
-                  Sistem Grid 8pt &amp; Spasial
+                  8pt Spatial Grid &amp; Layout
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  Struktur tata letak responsif, anatomi Margin, Padding, dan Gutter agar elemen antarmuka tidak saling bertabrakan.
+                  Responsive layout grids, spatial anatomy of Margin, Padding, and Gutter for consistent composition.
                 </p>
               </div>
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
-                <span>Pelajari Grid &amp; Ruang</span>
+                <span>Explore Grid &amp; Layout</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </div>
             </Link>

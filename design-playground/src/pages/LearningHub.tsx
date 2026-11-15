@@ -216,18 +216,18 @@ export function LearningHub() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <Badge tone="orange">Pilar 01</Badge>
+                  <Badge tone="orange">Pillar 01</Badge>
                   <Palette size={18} className="text-brand-orange" />
                 </div>
                 <h3 className="mt-4 font-display text-xl font-bold text-white group-hover:text-brand-orange">
-                  Teori Warna &amp; Harmoni
+                  Color Theory &amp; Harmony
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-on-dark-muted">
-                  Kuasai roda warna 12 segmen, aturan 60-30-10, dan evaluasi kontras WCAG 4.5:1 untuk tombol CTA yang memandu aksi.
+                  Master the 12-segment color wheel, 60-30-10 distribution, and WCAG 4.5:1 contrast for clear interactive CTAs.
                 </p>
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-brand-orange">
-                <span>Pelajari Warna</span>
+                <span>Explore Color Theory</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </div>
             </Link>
@@ -238,18 +238,18 @@ export function LearningHub() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <Badge tone="cobalt">Pilar 02</Badge>
+                  <Badge tone="cobalt">Pillar 02</Badge>
                   <Type size={18} className="text-brand-magenta" />
                 </div>
                 <h3 className="mt-4 font-display text-xl font-bold text-white group-hover:text-brand-magenta">
-                  Tipografi &amp; Hierarki
+                  Typography &amp; Hierarchy
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-on-dark-muted">
-                  Anatomi teks antarmuka, modular scale, line-height seimbang, panjang baris 45-75 karakter, dan strategi font pairing.
+                  Interface text anatomy, modular scale, balanced line-height, 45-75 character measure, and font pairing strategies.
                 </p>
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-brand-magenta">
-                <span>Pelajari Tipografi</span>
+                <span>Explore Typography</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </div>
             </Link>
@@ -260,18 +260,18 @@ export function LearningHub() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <Badge tone="dark">Pilar 03</Badge>
+                  <Badge tone="dark">Pillar 03</Badge>
                   <GridIcon size={18} className="text-white" />
                 </div>
                 <h3 className="mt-4 font-display text-xl font-bold text-white group-hover:text-white">
-                  Sistem Grid 8pt &amp; Spasial
+                  8pt Spatial Grid &amp; Layout
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-on-dark-muted">
-                  Keteraturan ruang Margin, Padding, dan Gutter agar elemen antarmuka tertata konsisten dan nyaman dipindai mata.
+                  Spatial rhythm of Margins, Padding, and Gutters to create balanced layouts that are easily scannable.
                 </p>
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-white">
-                <span>Pelajari Grid</span>
+                <span>Explore Grid &amp; Layout</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </div>
             </Link>

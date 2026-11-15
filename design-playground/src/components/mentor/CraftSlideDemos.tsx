@@ -1195,7 +1195,7 @@ export function CraftSlide07CorePrinciples({
     {
       id: 'color',
       label: 'Color Theory',
-      subId: 'Teori Warna · Slide 08',
+      subId: isId ? 'Teori Warna · Slide 08' : 'Color Theory · Pillar 01',
       targetSlide: 7, // Slide 08: Teori Warna
       desc: isId ? 'Membangun suasana emosional & kontras tombol CTA' : 'Emotional tone & functional contrast',
       icon: (
@@ -1222,7 +1222,7 @@ export function CraftSlide07CorePrinciples({
     {
       id: 'typography',
       label: 'Typography',
-      subId: 'Tipografi · Slide 10',
+      subId: isId ? 'Tipografi · Slide 10' : 'Typography · Pillar 02',
       targetSlide: 9, // Slide 10: Tipografi
       desc: isId ? 'Menyuarakan pesan & hierarki keterbacaan' : 'Voice of content & visual reading hierarchy',
       icon: (
@@ -1247,7 +1247,7 @@ export function CraftSlide07CorePrinciples({
     {
       id: 'composition',
       label: 'Composition',
-      subId: 'Komposisi & Grid · Slide 12',
+      subId: isId ? 'Komposisi & Grid · Slide 12' : 'Grid & Composition · Pillar 03',
       targetSlide: 11, // Slide 12: Grid & Layout
       desc: isId ? 'Keteraturan posisi, ritme & ruang bernapas' : 'Structural rhythm, layout grid & white space',
       icon: (
@@ -1479,9 +1479,15 @@ export function CraftSlide09ColorDistributionDemo({
             </div>
 
             <div className="mt-3.5 pt-2.5 border-t border-border-subtle flex items-center justify-between">
-              <span className="font-mono text-[9px] text-muted">Peran Visual</span>
+              <span className="font-mono text-[9px] text-muted">
+                {isId ? 'Peran Visual' : 'Visual Role'}
+              </span>
               <span className={`font-mono text-[9.5px] font-bold ${idx === 2 ? 'text-brand-magenta' : 'text-ink'}`}>
-                {idx === 0 ? 'Fondasional' : idx === 1 ? 'Struktural' : 'Fokus CTA'}
+                {idx === 0
+                  ? isId ? 'Fondasional' : 'Foundational'
+                  : idx === 1
+                  ? isId ? 'Struktural' : 'Structural'
+                  : isId ? 'Fokus CTA' : 'Action CTA'}
               </span>
             </div>
           </div>
@@ -1493,21 +1499,27 @@ export function CraftSlide09ColorDistributionDemo({
         {/* Mockup Card */}
         <div className="w-full md:w-1/2 rounded-xl border border-border-subtle bg-elevated p-3.5">
           <div className="flex items-center justify-between border-b border-border-subtle pb-1.5 mb-2">
-            <span className="font-mono text-[9px] text-muted">Contoh Komponen UI (60/30/10)</span>
+            <span className="font-mono text-[9px] text-muted">
+              {isId ? 'Contoh Komponen UI (60/30/10)' : 'Live UI Component (60/30/10)'}
+            </span>
             <span className="rounded bg-brand-magenta/10 px-1.5 py-0.2 font-mono text-[8px] font-bold text-brand-magenta">
-              10% Aksen
+              {isId ? '10% Aksen' : '10% Accent'}
             </span>
           </div>
           <h5 className="font-display text-xs sm:text-sm font-extrabold text-ink">
-            Workshop Desain Antarmuka Digital
+            {isId ? 'Workshop Desain Antarmuka Digital' : 'Digital Interface Design Workshop'}
           </h5>
           <p className="mt-1 text-[11px] text-muted leading-tight">
-            Kuasai hierarki visual dan aturan 60/30/10 untuk membuat antarmuka yang tenang dan terarah.
+            {isId
+              ? 'Kuasai hierarki visual dan aturan 60/30/10 untuk membuat antarmuka yang tenang dan terarah.'
+              : 'Master visual hierarchy and the 60/30/10 rule to craft calm, intentional interfaces.'}
           </p>
           <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-border-subtle">
-            <span className="font-display text-xs font-bold text-ink">Rp 250.000</span>
+            <span className="font-display text-xs font-bold text-ink">
+              {isId ? 'Rp 250.000' : '$24.00'}
+            </span>
             <span className="rounded-lg bg-brand-magenta px-3 py-1 font-display text-[10px] font-bold text-white">
-              Daftar Workshop →
+              {isId ? 'Daftar Workshop →' : 'Enroll Now →'}
             </span>
           </div>
         </div>
@@ -1517,19 +1529,22 @@ export function CraftSlide09ColorDistributionDemo({
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-white border border-border-strong shrink-0" />
             <span className="text-ink">
-              <strong className="font-semibold">60% Kanvas:</strong> Latar putih bersih memberi kenyamanan mata.
+              <strong className="font-semibold">{isId ? '60% Kanvas:' : '60% Canvas:'}</strong>
+              {isId ? ' Latar putih bersih memberi kenyamanan mata.' : ' Clean neutral backdrop ensures eye comfort.'}
             </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-elevated border border-border-subtle shrink-0" />
             <span className="text-ink">
-              <strong className="font-semibold">30% Struktur:</strong> Kartu abu & teks gelap membagi hierarki baca.
+              <strong className="font-semibold">{isId ? '30% Struktur:' : '30% Structure:'}</strong>
+              {isId ? ' Kartu abu & teks gelap membagi hierarki baca.' : ' Surface cards and dark ink structure content blocks.'}
             </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-brand-magenta shrink-0" />
             <span className="text-brand-magenta font-semibold">
-              <strong>10% Aksen:</strong> Khusus tombol CTA agar langsung terlihat dalam 2 detik.
+              <strong>{isId ? '10% Aksen:' : '10% Accent:'}</strong>
+              {isId ? ' Khusus tombol CTA agar langsung terlihat dalam 2 detik.' : ' Reserved for CTA button to drive immediate 2-second recognition.'}
             </span>
           </div>
         </div>
@@ -2877,7 +2892,7 @@ export function CraftSlide14ColorWheelDemo({
                 <span className="h-2 w-2 rounded-full bg-brand-magenta animate-pulse" />
               </span>
               <span className="font-mono text-xs font-bold text-brand-magenta">
-                MOTION REEL · HARMONI WARNA
+                {isId ? 'MOTION REEL · HARMONI WARNA' : 'MOTION REEL · COLOR HARMONY'}
               </span>
               <span className="rounded-full bg-canvas px-2 py-0.5 font-mono text-[11px] font-semibold text-muted border border-border-subtle">
                 {currentScene.num} / 06
@@ -2888,7 +2903,7 @@ export function CraftSlide14ColorWheelDemo({
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                aria-label="Reel Sebelumnya"
+                aria-label={isId ? 'Reel Sebelumnya' : 'Previous Reel'}
                 onClick={() => jumpToScene(sceneIdx - 1)}
                 className="flex h-7 w-7 items-center justify-center rounded-lg border border-border-subtle bg-canvas text-ink hover:border-border-strong cursor-pointer"
               >
@@ -2896,17 +2911,17 @@ export function CraftSlide14ColorWheelDemo({
               </button>
               <button
                 type="button"
-                aria-label={isPlaying ? 'Jeda Motion Reel' : 'Putar Motion Reel'}
+                aria-label={isPlaying ? (isId ? 'Jeda Motion Reel' : 'Pause Motion Reel') : (isId ? 'Putar Motion Reel' : 'Play Motion Reel')}
                 aria-pressed={isPlaying}
                 onClick={() => setIsPlaying((p) => !p)}
                 className="inline-flex h-7 items-center gap-1 rounded-lg bg-brand-magenta px-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-brand-magenta-hover cursor-pointer"
               >
                 {isPlaying ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
-                <span>{isPlaying ? 'Jeda' : 'Putar'}</span>
+                <span>{isPlaying ? (isId ? 'Jeda' : 'Pause') : (isId ? 'Putar' : 'Play')}</span>
               </button>
               <button
                 type="button"
-                aria-label="Reel Berikutnya"
+                aria-label={isId ? 'Reel Berikutnya' : 'Next Reel'}
                 onClick={() => jumpToScene(sceneIdx + 1)}
                 className="flex h-7 w-7 items-center justify-center rounded-lg border border-border-subtle bg-canvas text-ink hover:border-border-strong cursor-pointer"
               >
@@ -2914,7 +2929,7 @@ export function CraftSlide14ColorWheelDemo({
               </button>
               <button
                 type="button"
-                aria-label="Ulangi dari Awal"
+                aria-label={isId ? 'Ulangi dari Awal' : 'Restart Reel'}
                 onClick={() => jumpToScene(0)}
                 className="flex h-7 w-7 items-center justify-center rounded-lg border border-border-subtle bg-canvas text-muted hover:text-ink cursor-pointer"
               >
@@ -2969,7 +2984,7 @@ export function CraftSlide14ColorWheelDemo({
                 {currentScene.contrastRating}
               </span>
               <span className="rounded-full bg-elevated px-2 py-0.5 font-mono text-[10px] font-bold text-brand-magenta border border-border-subtle">
-                {currentScene.activeSlices.length} Rona Aktif
+                {currentScene.activeSlices.length} {isId ? 'Rona Aktif' : 'Active Hues'}
               </span>
             </div>
           </div>
@@ -3095,7 +3110,7 @@ export function CraftSlide14ColorWheelDemo({
                 textAnchor="middle"
                 className="font-mono text-[7.5px] font-bold fill-brand-magenta select-none tracking-wider"
               >
-                HARMONI
+                {isId ? 'HARMONI' : 'HARMONY'}
               </text>
               <text
                 x={CX}
@@ -3160,7 +3175,7 @@ export function CraftSlide14ColorWheelDemo({
           </span>
           <div className="min-w-0">
             <strong className="font-display font-bold text-ink">
-              Aturan Desainer:{' '}
+              {isId ? 'Aturan Desainer: ' : 'Designer Rule: '}
             </strong>
             <span>{currentScene.rule}</span>
           </div>

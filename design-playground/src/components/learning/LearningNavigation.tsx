@@ -65,7 +65,7 @@ export function LearningNavigation({ prev, next }: LearningNavigationProps) {
               Core Visual Foundations <ArrowRight size={13} aria-hidden="true" />
             </span>
             <span className="mt-2 font-display text-base font-bold">
-              Buka 3 Core Principles Guide &rarr;
+              Explore 3 Core Principles Guide &rarr;
             </span>
           </Link>
         )}
