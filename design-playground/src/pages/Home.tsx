@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Compass,
   Grid as GridIcon,
   Layers,
   Palette,
@@ -15,97 +16,163 @@ import { Badge } from '../components/ui/Badge';
 import { HighlightText } from '../components/ui/HighlightText';
 import { CHAPTERS } from '../content/modules';
 import { useLearningStore } from '../stores/learningStore';
+import { HeroShowcaseFan } from '../components/home/HeroShowcaseFan';
+
+const STAGES = [
+  {
+    num: '01',
+    verb: 'OBSERVE',
+    card: 'border-border-subtle bg-elevated text-ink',
+    pill: 'border-border-subtle bg-surface text-ink',
+    stepColor: 'text-brand-magenta',
+    descColor: 'text-muted',
+    variant: 'soft' as const,
+    desc: 'Compare **everyday graphics** with **functional UI** and understand what makes design truly work.',
+  },
+  {
+    num: '02',
+    verb: 'DECONSTRUCT',
+    card: 'border-border-subtle bg-elevated text-ink',
+    pill: 'border-border-subtle bg-surface text-ink',
+    stepColor: 'text-brand-magenta',
+    descColor: 'text-muted',
+    variant: 'soft' as const,
+    desc: 'Inspect real posters and screens: **typography hierarchy, color rules**, and **spatial grids**.',
+  },
+  {
+    num: '03',
+    verb: 'PRACTICE',
+    card: 'border-border-subtle bg-elevated text-ink',
+    pill: 'border-[#F2B8CD] bg-[#FCECF1] text-[#9E1148]',
+    stepColor: 'text-brand-magenta',
+    descColor: 'text-muted',
+    variant: 'soft' as const,
+    desc: 'Master the **3 Core Principles** (Color Theory, Typography, 8pt Grids) and apply them in **Figma**.',
+  },
+  {
+    num: '04',
+    verb: 'BUILD',
+    card: 'border-dark bg-dark text-white',
+    pill: 'border-[#2A2928] bg-[#20201F] text-brand-orange',
+    stepColor: 'text-brand-orange',
+    descColor: 'text-on-dark-muted',
+    variant: 'dark' as const,
+    desc: 'Construct **clean digital hero sections** and UI components with proper auto layout.',
+  },
+];
 
 export function Home() {
   const completedCount = useLearningStore((s) => s.completedChapters.length);
 
   return (
     <PageContainer>
-      {/* 1. WORKSHOP HERO — SOFT OFF-WHITE CREATIVE STUDIO */}
-      <section className="border-b border-border-subtle bg-canvas">
-        <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16 sm:pb-12 lg:px-8 lg:pt-20 lg:pb-14">
-          <div className="max-w-5xl">
-            <div className="mb-5 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#F2B8CD] bg-[#FCECF1] px-3 py-1 font-display text-xs font-bold text-[#9E1148]">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta" aria-hidden="true" />
-                Creative Workshop
+      {/* 1. SIGNATURE HERO — "STORIES IN MOTION" WITH 3D SHOWCASE FAN */}
+      <section className="relative overflow-hidden border-b border-border-subtle bg-canvas pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Centered Minimalist Modern Hero Title Area */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-4xl text-center"
+          >
+            {/* Top context badge */}
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-1 shadow-2xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta animate-pulse" aria-hidden="true" />
+              <span className="font-display text-xs font-bold text-ink">
+                Creative Workshop 2026
               </span>
-              <span aria-hidden="true" className="text-border-strong">
-                /
-              </span>
-              <span className="font-display text-xs font-medium text-muted tabular-nums">
-                07 Modules · 03 Core Principles · Figma Guide
+              <span className="text-border-strong" aria-hidden="true">/</span>
+              <span className="font-mono text-xs text-muted">
+                From Design to UI/UX
               </span>
             </div>
 
-            <h1 className="font-display text-[2.25rem] font-extrabold leading-[0.98] tracking-[-0.03em] text-ink sm:text-[3.75rem] lg:text-[4.6rem]">
-              FROM VISUAL THINKING TO DIGITAL INTERFACE.
+            {/* Giant bold centerpiece headline inspired by reference image */}
+            <h1 className="font-display text-[1.65rem] xs:text-3xl font-extrabold tracking-tight text-ink sm:text-6xl lg:text-[5.25rem] lg:leading-[1.05]">
+              Stories in Motion
             </h1>
 
-            <p className="mt-4 font-display text-lg font-semibold tracking-[-0.015em] text-brand-magenta sm:text-xl">
-              &ldquo;From Design To UI/UX&rdquo;
+            {/* Editorial subtitle */}
+            <p className="mt-2.5 mx-auto max-w-[320px] sm:max-w-none font-display text-sm font-bold text-brand-magenta sm:text-2xl tracking-normal sm:tracking-tight">
+              From Visual Thinking <br className="sm:hidden" />to Digital Interface
             </p>
 
-            <p className="mt-4 max-w-[54ch] text-[15px] leading-relaxed text-muted sm:text-base">
-              <HighlightText
-                variant="soft"
-                text="A beginner studio guiding you from **visual clarity and hierarchy** to **Figma workflow** and real **digital interfaces**."
-              />
+            {/* Supporting description */}
+            <p className="mt-3.5 mx-auto max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              A beginner-friendly design studio guiding you through visual hierarchy,
+              color harmony, spatial grids, and professional Figma workflows.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            {/* Hero Action CTA buttons */}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Button to="/hub" variant="cobalt" size="lg">
                 <span>Start Exploring</span>
-                <ArrowRight size={17} aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" />
               </Button>
               <Button to="/design-guide" variant="secondary" size="lg">
-                <Sparkles size={17} aria-hidden="true" />
+                <Sparkles size={16} aria-hidden="true" />
                 <span>3 Core Principles</span>
               </Button>
               <Button to="/figma" variant="secondary" size="lg">
-                <Layers size={17} aria-hidden="true" />
+                <Layers size={16} aria-hidden="true" />
                 <span>Figma Guide</span>
               </Button>
             </div>
 
             {completedCount > 0 && (
-              <p className="mt-5 font-display text-xs font-semibold text-muted tabular-nums">
+              <p className="mt-4 font-display text-xs font-semibold text-brand-magenta tabular-nums">
                 Saved Progress: {completedCount}/7 Modules Completed
               </p>
             )}
-          </div>
+          </motion.div>
+
+          {/* 3D Showcase Fan Deck Arena */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 sm:mt-12"
+          >
+            <HeroShowcaseFan />
+          </motion.div>
 
           {/* Architectural Reference Metadata Strip */}
-          <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-border-subtle pt-6 sm:grid-cols-4">
-            <div>
+          <motion.dl
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 border-t border-border-subtle pt-6 sm:grid-cols-4 max-w-4xl mx-auto text-center"
+          >
+            <div className="rounded-xl border border-border-subtle bg-elevated p-3">
               <dt className="text-xs font-medium text-muted">Project Name</dt>
               <dd className="mt-1 font-display text-sm font-bold text-ink">
                 Design to UI/UX
               </dd>
             </div>
-            <div>
+            <div className="rounded-xl border border-border-subtle bg-elevated p-3">
               <dt className="text-xs font-medium text-muted">Presented By</dt>
               <dd className="mt-1 font-display text-sm font-bold text-ink">
                 Blakk
               </dd>
             </div>
-            <div>
+            <div className="rounded-xl border border-border-subtle bg-elevated p-3">
               <dt className="text-xs font-medium text-muted">Presented To</dt>
               <dd className="mt-1 font-display text-sm font-bold text-ink">
                 Informatics Student
               </dd>
             </div>
-            <div>
+            <div className="rounded-xl border border-border-subtle bg-elevated p-3">
               <dt className="text-xs font-medium text-muted">Edition / Year</dt>
               <dd className="mt-1 font-display text-sm font-bold text-ink">
                 2026
               </dd>
             </div>
-          </dl>
+          </motion.dl>
         </div>
       </section>
 
-      {/* 2. CURRICULUM MODULES — 7 NUMBERED CARDS */}
+      {/* 2. CURRICULUM MODULES — 7 NUMBERED CARDS WITH SMOOTH STAGGER & HOVER */}
       <section className="border-b border-border-subtle bg-surface">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
@@ -126,37 +193,49 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          >
             {CHAPTERS.map((chapter) => (
-              <Link
+              <motion.div
                 key={chapter.id}
-                to={`/learn/${chapter.id}`}
-                className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-elevated p-5 text-ink no-underline transition-colors duration-150 hover:border-brand-magenta"
+                whileHover={{ y: -6, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
+                whileTap={{ scale: 0.98 }}
+                className="h-full"
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-brand-magenta">
-                      {chapter.number}
-                    </span>
-                    <span className="font-display text-xs font-medium text-muted tabular-nums">
-                      {chapter.durationMinutes} min
-                    </span>
+                <Link
+                  to={`/learn/${chapter.id}`}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-6 text-ink no-underline shadow-xs transition-colors duration-150 hover:border-brand-magenta"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-brand-magenta">
+                        {chapter.number}
+                      </span>
+                      <span className="rounded-full bg-surface px-2.5 py-0.5 font-display text-[11px] font-medium text-muted tabular-nums">
+                        {chapter.durationMinutes} min
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold text-ink group-hover:text-brand-magenta transition-colors">
+                      {chapter.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted line-clamp-3">
+                      {chapter.subtitle}
+                    </p>
                   </div>
-                  <h3 className="mt-3 font-display text-lg font-bold text-ink group-hover:text-brand-magenta">
-                    {chapter.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">
-                    {chapter.subtitle}
-                  </p>
-                </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-3 text-xs font-semibold text-ink group-hover:text-brand-magenta">
-                  <span>Start Module</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </div>
-              </Link>
+                  <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-3 text-xs font-semibold text-ink group-hover:text-brand-magenta transition-colors">
+                    <span>Start Module</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </div>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -175,53 +254,17 @@ export function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                num: '01',
-                verb: 'OBSERVE',
-                card: 'border-border-subtle bg-elevated text-ink',
-                pill: 'border-border-subtle bg-surface text-ink',
-                stepColor: 'text-brand-magenta',
-                descColor: 'text-muted',
-                variant: 'soft' as const,
-                desc: 'Compare **everyday graphics** with **functional UI** and understand what makes design truly work.',
-              },
-              {
-                num: '02',
-                verb: 'DECONSTRUCT',
-                card: 'border-border-subtle bg-elevated text-ink',
-                pill: 'border-border-subtle bg-surface text-ink',
-                stepColor: 'text-brand-magenta',
-                descColor: 'text-muted',
-                variant: 'soft' as const,
-                desc: 'Inspect real posters and screens: **typography hierarchy, color rules**, and **spatial grids**.',
-              },
-              {
-                num: '03',
-                verb: 'PRACTICE',
-                card: 'border-border-subtle bg-elevated text-ink',
-                pill: 'border-[#F2B8CD] bg-[#FCECF1] text-[#9E1148]',
-                stepColor: 'text-brand-magenta',
-                descColor: 'text-muted',
-                variant: 'soft' as const,
-                desc: 'Master the **3 Core Principles** (Color Theory, Typography, 8pt Grids) and apply them in **Figma**.',
-              },
-              {
-                num: '04',
-                verb: 'BUILD',
-                card: 'border-dark bg-dark text-white',
-                pill: 'border-[#2A2928] bg-[#20201F] text-brand-orange',
-                stepColor: 'text-brand-orange',
-                descColor: 'text-on-dark-muted',
-                variant: 'dark' as const,
-                desc: 'Construct **clean digital hero sections** and UI components with proper auto layout.',
-              },
-            ].map((step) => (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
+          >
+            {STAGES.map((step) => (
               <motion.div
                 key={step.num}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.15 }}
+                whileHover={{ y: -5, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
                 className={`flex flex-col justify-between rounded-2xl border p-6 ${step.card}`}
               >
                 <div>
@@ -244,7 +287,7 @@ export function Home() {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -260,13 +303,13 @@ export function Home() {
                 3 Core Principles of Design
               </h2>
               <p className="mt-2 text-sm text-muted max-w-2xl">
-                Pelajari tiga pilar utama yang menjadi pondasi setiap produk digital: harmoni warna, keterbacaan huruf, dan keteraturan tata letak.
+                Master the three fundamental pillars of modern digital products: color harmony, typographic hierarchy, and spatial order.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button to="/design-guide" variant="cobalt">
                 <Sparkles size={15} aria-hidden="true" />
-                <span>Buka Design Guide</span>
+                <span>Open Design Guide</span>
               </Button>
               <Button to="/lab" variant="secondary">
                 <Sliders size={15} aria-hidden="true" />
@@ -275,98 +318,113 @@ export function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <Link
-              to="/design-guide"
-              className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-7 text-ink no-underline transition-colors duration-150 hover:border-brand-magenta"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <Badge tone="orange">Pillar 01</Badge>
-                  <Palette size={18} className="text-brand-orange" />
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-6 md:grid-cols-3"
+          >
+            <motion.div whileHover={{ y: -6, transition: { duration: 0.18 } }} className="h-full">
+              <Link
+                to="/design-guide"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-7 text-ink no-underline shadow-xs transition-colors duration-150 hover:border-brand-magenta"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Badge tone="orange">Pillar 01</Badge>
+                    <Palette size={18} className="text-brand-orange" />
+                  </div>
+                  <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta transition-colors">
+                    Color Theory &amp; 60-30-10
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    Master the 12-segment color wheel, complementary harmonies, and the 60-30-10 rule for action-driving CTAs.
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta">
-                  Color Theory &amp; 60-30-10
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  Master the 12-segment color wheel, complementary harmonies, and the 60-30-10 rule for action-driving CTAs.
-                </p>
-              </div>
-              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
-                <span>Explore Color Theory</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </div>
-            </Link>
+                <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
+                  <span>Explore Color Theory</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </div>
+              </Link>
+            </motion.div>
 
-            <Link
-              to="/design-guide"
-              className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-7 text-ink no-underline transition-colors duration-150 hover:border-brand-magenta"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <Badge tone="cobalt">Pillar 02</Badge>
-                  <Type size={18} className="text-brand-magenta" />
+            <motion.div whileHover={{ y: -6, transition: { duration: 0.18 } }} className="h-full">
+              <Link
+                to="/design-guide"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-7 text-ink no-underline shadow-xs transition-colors duration-150 hover:border-brand-magenta"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Badge tone="cobalt">Pillar 02</Badge>
+                    <Type size={18} className="text-brand-magenta" />
+                  </div>
+                  <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta transition-colors">
+                    Typography &amp; Modular Scale
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    Establish clear reading hierarchies, proportional line-heights, comfortable measure, and font pairing.
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta">
-                  Typography &amp; Modular Scale
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  Establish clear reading hierarchies, proportional line-heights, comfortable measure, and font pairing.
-                </p>
-              </div>
-              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
-                <span>Explore Typography</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </div>
-            </Link>
+                <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
+                  <span>Explore Typography</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </div>
+              </Link>
+            </motion.div>
 
-            <Link
-              to="/design-guide"
-              className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-7 text-ink no-underline transition-colors duration-150 hover:border-brand-magenta"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <Badge tone="dark">Pillar 03</Badge>
-                  <GridIcon size={18} className="text-ink" />
+            <motion.div whileHover={{ y: -6, transition: { duration: 0.18 } }} className="h-full">
+              <Link
+                to="/design-guide"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-7 text-ink no-underline shadow-xs transition-colors duration-150 hover:border-brand-magenta"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Badge tone="dark">Pillar 03</Badge>
+                    <GridIcon size={18} className="text-ink" />
+                  </div>
+                  <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta transition-colors">
+                    8pt Spatial Grid &amp; Layout
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    Responsive layout grids, spatial anatomy of Margin, Padding, and Gutter for consistent composition.
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight group-hover:text-brand-magenta">
-                  8pt Spatial Grid &amp; Layout
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                  Responsive layout grids, spatial anatomy of Margin, Padding, and Gutter for consistent composition.
-                </p>
-              </div>
-              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
-                <span>Explore Grid &amp; Layout</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </div>
-            </Link>
-          </div>
+                <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-display text-xs font-semibold text-brand-magenta">
+                  <span>Explore Grid &amp; Layout</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </div>
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
       {/* 5. QUICK WORKSHOP LAUNCHBAND */}
       <section className="bg-canvas">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-dark bg-dark p-8 text-white sm:p-10 lg:flex-row lg:items-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-between gap-6 rounded-3xl border border-dark bg-dark p-8 text-white sm:p-10 lg:flex-row lg:items-center shadow-xs"
+          >
             <div className="max-w-2xl">
               <span className="font-display text-xs font-semibold text-brand-orange">
-                Class &amp; Self-Study
+                Class &amp; Self-Study Studio
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white">
-                Everything Runs Right Here in One Shared Studio
+                Everything Runs Right Here in One Shared Workspace
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-on-dark-muted">
-                <HighlightText
-                  variant="dark"
-                  text="Pelajari 7 modul pembelajaran, kuasai **3 Core Principles**, uji **interactive sandboxes**, dan bangun desain nyata di **Figma**."
-                />
+                Explore 7 structured modules, master the 3 Core Principles, experiment in interactive sandboxes, and construct real interfaces in Figma.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button to="/design-guide" variant="cobalt">
                 <Sparkles size={16} aria-hidden="true" />
-                <span>Buka Design Guide</span>
+                <span>Open Design Guide</span>
               </Button>
               <Link
                 to="/figma"
@@ -375,8 +433,15 @@ export function Home() {
                 <Layers size={16} aria-hidden="true" />
                 <span>Figma Guide</span>
               </Link>
+              <Link
+                to="/lab"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#2A2928] bg-[#20201F] px-5 py-2.5 font-display text-sm font-semibold text-white no-underline transition-colors hover:border-brand-magenta hover:text-brand-magenta"
+              >
+                <Compass size={16} aria-hidden="true" />
+                <span>Design Lab</span>
+              </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </PageContainer>
