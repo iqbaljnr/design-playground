@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import imgBg1 from '../../assets/figma_assets/backgrounnd/1.jpeg';
 import imgBg2 from '../../assets/figma_assets/backgrounnd/2.jpeg';
@@ -314,37 +314,11 @@ export function getCardCircularTransform(k: number) {
   return { x, z, rotY };
 }
 
-const PROMPT_PLACEHOLDERS = [
-  'Explore the 3D studio, 8pt spatial grid & auto layout...',
-  'Inspect 60-30-10 color rules & WCAG contrast math...',
-  'Navigate to typography modular scales & Swiss hierarchies...',
-  'Construct auto layout button components in Figma...',
-  'Step into the creative room and test interactive sandboxes...',
-];
-
-const ZONE_PRESETS = [
-  { label: 'All Studio', wing: 'all', targetIndex: 5 },
-  { label: 'Visual Arts', wing: 'visual', targetIndex: 1 },
-  { label: 'Color Harmony', wing: 'color', targetIndex: 4 },
-  { label: 'Typography', wing: 'typography', targetIndex: 7 },
-  { label: 'Figma Hub', wing: 'figma', targetIndex: 9 },
-];
-
 function safeMod(val: number, n: number): number {
   return ((val % n) + n) % n;
 }
 
-function getShortestPathDelta(currentPos: number, targetIndex: number, n: number = 11): number {
-  const currentMod = safeMod(currentPos, n);
-  let diff = targetIndex - currentMod;
-  if (diff > n / 2) diff -= n;
-  if (diff < -n / 2) diff += n;
-  return diff;
-}
-
-
 export function HeroSpatialRoom() {
-  const navigate = useNavigate();
   const roomRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -352,9 +326,6 @@ export function HeroSpatialRoom() {
   const cardsRef = useRef<(HTMLDivElement | null)[]>(new Array(11).fill(null));
 
   const [activeFrameId, setActiveFrameId] = useState<string | null>(null);
-  const [selectedZone, setSelectedZone] = useState<string>('all');
-  const [promptText, setPromptText] = useState('');
-  const [placeholderIndex, setPlaceholderIndex] = useState(0);
 
   // High performance animation refs (Zero React re-renders during drag/RAF)
   const positionRef = useRef(5); // Starts centered on index 5 (filmstrip)
@@ -367,15 +338,6 @@ export function HeroSpatialRoom() {
   const hoveredIdRef = useRef<string | null>(null);
   const targetTiltRef = useRef({ x: 0, y: 0, panX: 0 });
   const currentTiltRef = useRef({ x: 0, y: 0, panX: 0 });
-  const lastActiveWingRef = useRef<string>('all');
-
-  // Rotating placeholder
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setPlaceholderIndex((prev) => (prev + 1) % PROMPT_PLACEHOLDERS.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, []);
 
   // Floor Perspective Grid Canvas Renderer (Runs on hardware canvas with zero react overhead)
   useEffect(() => {
@@ -540,16 +502,6 @@ export function HeroSpatialRoom() {
         el.style.zIndex = String(zIndex);
       }
 
-      // 4. Sync active zone selector pill when center card shifts
-      const centerIndex = safeMod(Math.round(currentP), N);
-      const centerWing = SPATIAL_FRAMES[centerIndex].wing;
-      const activeWingKey = centerWing === 'center' ? 'all' : centerWing;
-
-      if (activeWingKey !== lastActiveWingRef.current) {
-        lastActiveWingRef.current = activeWingKey;
-        setSelectedZone(activeWingKey);
-      }
-
       animId = requestAnimationFrame(tick);
     };
 
@@ -650,36 +602,6 @@ export function HeroSpatialRoom() {
       positionRef.current += wheelStep;
     }
   }, []);
-
-  // Camera Zone preset handler via shortest circular path
-  const handleZoneSelect = (preset: typeof ZONE_PRESETS[0]) => {
-    setSelectedZone(preset.wing);
-    velocityRef.current = 0;
-    const delta = getShortestPathDelta(positionRef.current, preset.targetIndex);
-    targetPositionRef.current = positionRef.current + delta;
-  };
-
-  const handlePromptSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const query = promptText.trim().toLowerCase();
-    if (!query) {
-      navigate('/hub');
-      return;
-    }
-    if (query.includes('color') || query.includes('60-30-10')) {
-      navigate('/design-guide');
-    } else if (query.includes('typo') || query.includes('font') || query.includes('scale')) {
-      navigate('/design-guide');
-    } else if (query.includes('grid') || query.includes('8pt') || query.includes('layout')) {
-      navigate('/design-guide');
-    } else if (query.includes('figma') || query.includes('auto layout')) {
-      navigate('/figma');
-    } else if (query.includes('lab')) {
-      navigate('/lab');
-    } else {
-      navigate('/hub');
-    }
-  };
 
   return (
     <div
@@ -817,74 +739,49 @@ export function HeroSpatialRoom() {
         </div>
       </div>
 
-      {/* 4. SPATIAL ROOM WING SELECTOR PILLS */}
-      <div className="relative z-20 mx-auto mt-2 sm:mt-2.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4">
-        {ZONE_PRESETS.map((preset) => {
-          const isActive = selectedZone === preset.wing;
-          return (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => handleZoneSelect(preset)}
-              className={`rounded-full px-2.5 py-0.5 sm:px-3 sm:py-0.5 font-display text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
-                isActive
-                  ? 'bg-dark text-white'
-                  : 'bg-elevated border border-border-subtle text-muted hover:text-ink hover:border-border-strong'
-              }`}
-            >
-              {preset.label}
-            </button>
-          );
-        })}
-      </div>
+      {/* 4. EDITORIAL HERO NARRATIVE: SUB-HEADLINE, BODY, AND CTA BUTTON */}
+      <div className="relative z-20 mx-auto mt-4 sm:mt-6 max-w-2xl px-4 text-center">
+        {/* Sub-headline */}
+        <motion.h2
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display text-base sm:text-xl font-bold tracking-tight text-ink"
+        >
+          A curated spatial laboratory for visual thinkers and digital creators.
+        </motion.h2>
 
-      {/* 5. EDITORIAL SUBTITLE & CAPTION */}
-      <div className="relative z-20 mx-auto mt-2.5 sm:mt-3 max-w-2xl px-4 text-center">
+        {/* Body Description */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-xs sm:text-[13.5px] leading-relaxed text-ink/75 font-normal max-w-xs sm:max-w-xl mx-auto"
+          transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-2 text-xs sm:text-[14.5px] leading-relaxed text-ink/75 font-normal max-w-lg mx-auto"
         >
-          Be the creative director. Step into a 3D spatial studio gathering visual thinking,
-          <br className="hidden sm:inline" />
-          color harmonies, typography, and Figma workflows in one shared gallery room.
+          Deconstruct 60-30-10 color contrast rules, Swiss typography hierarchies, and 8pt spatial cadences through tactile 3D modules and production Figma architectures.
         </motion.p>
 
-        {/* 6. SLEEK FLOATING PROMPT CAPSULE */}
-        <motion.form
-          initial={{ opacity: 0, y: 14 }}
+        {/* CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          onSubmit={handlePromptSubmit}
-          className="mt-2.5 sm:mt-3 mx-auto max-w-[340px] sm:max-w-lg"
+          transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
         >
-          <div className="relative flex items-center rounded-full border border-[#2A2A2E] bg-[#171719] px-3.5 py-1.5 sm:py-2 shadow-xs transition-colors duration-150 focus-within:border-brand-magenta">
-            {/* Left Glyph icon */}
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-white" aria-hidden="true">
-              <Sparkles size={13} />
-            </div>
-
-            {/* Input field */}
-            <input
-              type="text"
-              value={promptText}
-              onChange={(e) => setPromptText(e.target.value)}
-              placeholder={PROMPT_PLACEHOLDERS[placeholderIndex]}
-              aria-label="Search or explore creative design modules"
-              className="w-full bg-transparent px-3 text-xs sm:text-sm text-white placeholder:text-neutral-400 focus:outline-none transition-colors"
-            />
-
-            {/* Action Submit button */}
-            <button
-              type="submit"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#171719] transition-colors hover:bg-brand-magenta hover:text-white cursor-pointer"
-              aria-label="Explore topic"
-            >
-              <ArrowRight size={13} />
-            </button>
-          </div>
-        </motion.form>
+          <Link
+            to="/hub"
+            className="inline-flex items-center gap-2 rounded-full bg-dark px-5 py-2 sm:px-6 sm:py-2.5 font-display text-xs sm:text-sm font-semibold text-white transition-colors duration-150 hover:bg-black group"
+          >
+            <span>Explore All Modules</span>
+            <ArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            to="/design-guide"
+            className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-elevated px-5 py-2 sm:px-6 sm:py-2.5 font-display text-xs sm:text-sm font-semibold text-ink transition-colors duration-150 hover:border-dark hover:bg-surface"
+          >
+            <span>View Design Guide</span>
+          </Link>
+        </motion.div>
       </div>
     </div>
   );
