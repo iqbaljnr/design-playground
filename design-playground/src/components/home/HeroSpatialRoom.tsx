@@ -30,9 +30,9 @@ export interface SpatialFrame {
   customVisual?: () => React.ReactNode;
 }
 
-// 11 Curved Cylindrical Frames replicating the panoramic amphitheater curve
+// 11 Curved Cylindrical Frames spanning the full screen amphitheater curve
 export const SPATIAL_FRAMES: SpatialFrame[] = [
-  // k = -5 (Far Left Wing)
+  // k = -5 (Far Left Edge)
   {
     id: 'frame-01',
     wing: 'visual',
@@ -40,12 +40,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Floral & Human Form',
     subtitle: 'Expressive Visual Thinking',
     route: '/learn/chapter-01',
-    width: 175,
-    height: 255,
-    x: -785,
+    width: 165,
+    height: 250,
+    x: -715,
     y: 0,
-    z: 190,
-    rotY: 36,
+    z: 155,
+    rotY: 34,
     imageSrc: imgEx1,
     bgTone: '#1E293B',
   },
@@ -57,12 +57,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Emerald Aesthetic Chair',
     subtitle: 'Form Following Emotion',
     route: '/learn/chapter-01',
-    width: 165,
+    width: 160,
     height: 245,
-    x: -655,
+    x: -595,
     y: 0,
-    z: 105,
-    rotY: 30,
+    z: 75,
+    rotY: 28,
     imageSrc: imgChairAesthetic,
     bgTone: '#E2E8F0',
   },
@@ -74,12 +74,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Architectural Chair Design',
     subtitle: 'Ergonomic Function',
     route: '/learn/chapter-01',
-    width: 160,
+    width: 155,
     height: 240,
-    x: -520,
+    x: -465,
     y: 0,
-    z: 20,
-    rotY: 24,
+    z: -5,
+    rotY: 22,
     imageSrc: imgChairDesign,
     bgTone: '#450A0A',
   },
@@ -91,12 +91,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Liquid Chrome Topography',
     subtitle: 'Fluid Canvas Depths',
     route: '/design-guide',
-    width: 160,
-    height: 240,
-    x: -375,
+    width: 150,
+    height: 235,
+    x: -325,
     y: 0,
-    z: -65,
-    rotY: 17,
+    z: -75,
+    rotY: 15,
     imageSrc: imgBg2,
     bgTone: '#14161A',
   },
@@ -108,12 +108,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Tactile Pastel Waves',
     subtitle: 'Soft Environmental Tones',
     route: '/design-guide',
-    width: 155,
-    height: 235,
-    x: -215,
+    width: 150,
+    height: 230,
+    x: -175,
     y: 0,
     z: -135,
-    rotY: 9,
+    rotY: 8,
     bgTone: '#1C1917',
     customVisual: () => (
       <div className="relative h-full w-full overflow-hidden flex flex-col justify-between p-3 select-none bg-[#1C1917] text-white">
@@ -146,7 +146,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     subtitle: 'Design System & UI Components',
     route: '/design-guide',
     width: 240,
-    height: 165,
+    height: 160,
     x: 0,
     y: 0,
     z: -180,
@@ -162,12 +162,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: '60-30-10 Rule',
     subtitle: 'WCAG 4.5:1 Accessible Flow',
     route: '/design-guide',
-    width: 155,
-    height: 235,
-    x: 215,
+    width: 150,
+    height: 230,
+    x: 175,
     y: 0,
     z: -135,
-    rotY: -9,
+    rotY: -8,
     bgTone: '#C26707',
     customVisual: () => (
       <div className="relative h-full w-full p-3 flex flex-col justify-between text-white select-none bg-[#C26707]">
@@ -196,12 +196,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Stories in Motion',
     subtitle: 'Swiss Editorial Hierarchy',
     route: '/design-guide',
-    width: 155,
+    width: 150,
     height: 235,
-    x: 375,
+    x: 325,
     y: 0,
-    z: -65,
-    rotY: -17,
+    z: -75,
+    rotY: -15,
     bgTone: '#FFFFFF',
     customVisual: () => (
       <div className="relative h-full w-full p-3.5 flex flex-col justify-between text-ink select-none bg-white border border-border-subtle">
@@ -232,12 +232,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Prismatic Refraction',
     subtitle: '8pt Cadence & Light Spectrum',
     route: '/design-guide',
-    width: 160,
+    width: 155,
     height: 240,
-    x: 520,
+    x: 465,
     y: 0,
-    z: 20,
-    rotY: -24,
+    z: -5,
+    rotY: -22,
     bgTone: '#18181B',
     customVisual: () => (
       <div className="relative h-full w-full overflow-hidden flex flex-col justify-between p-3 select-none bg-[#18181B] text-white">
@@ -270,16 +270,16 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'AURA 3D Character Studio',
     subtitle: 'Micro-interactions & Spatial Flow',
     route: '/learn/chapter-02',
-    width: 165,
+    width: 160,
     height: 245,
-    x: 655,
+    x: 595,
     y: 0,
-    z: 105,
-    rotY: -30,
+    z: 75,
+    rotY: -28,
     imageSrc: imgSlideAura,
     bgTone: '#F5F5F4',
   },
-  // k = +5 (Far Right Wing)
+  // k = +5 (Far Right Edge)
   {
     id: 'frame-11',
     wing: 'figma',
@@ -287,12 +287,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     title: 'Dark Automotive Studio',
     subtitle: 'Industrial Precision',
     route: '/figma',
-    width: 175,
-    height: 255,
-    x: 785,
+    width: 165,
+    height: 250,
+    x: 715,
     y: 0,
-    z: 190,
-    rotY: -36,
+    z: 155,
+    rotY: -34,
     imageSrc: imgBg1,
     bgTone: '#121214',
   },
@@ -308,10 +308,10 @@ const PROMPT_PLACEHOLDERS = [
 
 const ZONE_PRESETS = [
   { label: 'All Studio', wing: 'all', xOffset: 0, zOffset: 0, rotYOffset: 0 },
-  { label: 'Visual Arts', wing: 'visual', xOffset: 480, zOffset: 30, rotYOffset: -18 },
-  { label: 'Color Harmony', wing: 'color', xOffset: 215, zOffset: 15, rotYOffset: -8 },
-  { label: 'Typography', wing: 'typography', xOffset: -215, zOffset: 15, rotYOffset: 8 },
-  { label: 'Figma Hub', wing: 'figma', xOffset: -480, zOffset: 30, rotYOffset: 18 },
+  { label: 'Visual Arts', wing: 'visual', xOffset: 460, zOffset: 30, rotYOffset: -16 },
+  { label: 'Color Harmony', wing: 'color', xOffset: 200, zOffset: 15, rotYOffset: -7 },
+  { label: 'Typography', wing: 'typography', xOffset: -200, zOffset: 15, rotYOffset: 7 },
+  { label: 'Figma Hub', wing: 'figma', xOffset: -460, zOffset: 30, rotYOffset: 16 },
 ];
 
 export function HeroSpatialRoom() {
@@ -378,8 +378,8 @@ export function HeroSpatialRoom() {
 
       // Draw subtle receding floor grid lines
       ctx.lineWidth = 1;
-      const numLines = 26;
-      const maxSpread = w * 1.5;
+      const numLines = 28;
+      const maxSpread = w * 1.6;
 
       for (let i = 0; i <= numLines; i++) {
         const spreadFactor = (i / numLines) * 2 - 1; // -1 to 1
@@ -406,7 +406,7 @@ export function HeroSpatialRoom() {
 
       // Ambient studio dust / light particles floating in 3D perspective
       ctx.fillStyle = 'rgba(194, 24, 91, 0.22)';
-      const particleCount = 20;
+      const particleCount = 22;
       for (let p = 0; p < particleCount; p++) {
         const px = (Math.sin(p * 99 + time * 0.4) * 0.5 + 0.5) * w;
         const py = (Math.cos(p * 37 + time * 0.3) * 0.5 + 0.5) * (h * 0.85);
@@ -473,7 +473,6 @@ export function HeroSpatialRoom() {
 
   // Spatial Wheel Scroll support
   const handleWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
-    // If user is scrolling horizontally or holding shift
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
     if (delta !== 0) {
       e.preventDefault();
@@ -518,9 +517,9 @@ export function HeroSpatialRoom() {
       ref={roomRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full overflow-x-clip select-none pt-2 pb-4 sm:pt-4 sm:pb-6"
+      className="relative w-full overflow-hidden select-none py-2 sm:py-4"
     >
-      {/* 1. ROOM PERSPECTIVE CANVAS BACKGROUND */}
+      {/* 1. ROOM PERSPECTIVE CANVAS BACKGROUND (FULL WIDTH) */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 h-full w-full pointer-events-none"
@@ -529,23 +528,11 @@ export function HeroSpatialRoom() {
 
       {/* 2. EDITORIAL SERIF HEADLINE */}
       <div className="relative z-20 mx-auto max-w-4xl px-4 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-3 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-0.5 shadow-2xs"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta animate-pulse" aria-hidden="true" />
-          <span className="font-display text-xs font-bold text-ink">3D Spatial Studio</span>
-          <span className="hidden xs:inline text-border-strong" aria-hidden="true">/</span>
-          <span className="hidden xs:inline font-mono text-xs text-muted">Creative Workshop 2026</span>
-        </motion.div>
-
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="font-editorial-serif text-[1.75rem] xs:text-[2.1rem] sm:text-6xl lg:text-[5rem] font-normal leading-[1.08] tracking-[-0.03em] text-ink"
+          transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+          className="font-editorial-serif text-[1.85rem] xs:text-[2.2rem] sm:text-5xl lg:text-[3.85rem] font-normal leading-[1.04] tracking-[-0.03em] text-ink"
         >
           One platform.
           <br />
@@ -553,15 +540,15 @@ export function HeroSpatialRoom() {
         </motion.h1>
       </div>
 
-      {/* 3. 3D SPATIAL GALLERY ROOM STAGE */}
-      <div className="relative w-full overflow-x-clip">
+      {/* 3. 3D SPATIAL GALLERY ROOM STAGE (FULL SCREEN BLEED) */}
+      <div className="relative w-full overflow-hidden">
         <div
           onWheel={handleWheel}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative mx-auto mt-4 sm:mt-6 h-[290px] sm:h-[340px] lg:h-[370px] w-full max-w-[1440px] cursor-grab active:cursor-grabbing perspective-[1200px]"
+          className="relative mx-auto mt-2 sm:mt-3.5 h-[255px] xs:h-[280px] sm:h-[310px] lg:h-[335px] w-full cursor-grab active:cursor-grabbing perspective-[1200px]"
         >
           {/* Dynamic 3D Camera Stage */}
           <motion.div
@@ -572,7 +559,7 @@ export function HeroSpatialRoom() {
               rotateX: mouseTilt.y,
               transformStyle: 'preserve-3d',
             }}
-            className="relative h-full w-full flex items-center justify-center scale-[0.52] xs:scale-[0.65] sm:scale-[0.82] lg:scale-100 origin-center transition-transform"
+            className="relative h-full w-full flex items-center justify-center scale-[0.60] xs:scale-[0.72] sm:scale-[0.88] lg:scale-100 origin-center transition-transform"
           >
             {SPATIAL_FRAMES.map((frame) => (
               <SpatialRoomCard
@@ -588,7 +575,7 @@ export function HeroSpatialRoom() {
       </div>
 
       {/* 4. SPATIAL ROOM WING SELECTOR PILLS */}
-      <div className="relative z-20 mx-auto mt-2 flex flex-wrap items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4">
+      <div className="relative z-20 mx-auto mt-2 sm:mt-2.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4">
         {ZONE_PRESETS.map((preset) => {
           const isActive = selectedZone === preset.wing;
           return (
@@ -596,7 +583,7 @@ export function HeroSpatialRoom() {
               key={preset.label}
               type="button"
               onClick={() => handleZoneSelect(preset)}
-              className={`rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 font-display text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+              className={`rounded-full px-2.5 py-0.5 sm:px-3 sm:py-0.5 font-display text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                 isActive
                   ? 'bg-dark text-white'
                   : 'bg-elevated border border-border-subtle text-muted hover:text-ink hover:border-border-strong'
@@ -609,12 +596,12 @@ export function HeroSpatialRoom() {
       </div>
 
       {/* 5. EDITORIAL SUBTITLE & CAPTION */}
-      <div className="relative z-20 mx-auto mt-4 sm:mt-6 max-w-2xl px-4 text-center">
+      <div className="relative z-20 mx-auto mt-2.5 sm:mt-3 max-w-2xl px-4 text-center">
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="text-xs sm:text-[13.5px] leading-relaxed text-muted font-normal max-w-xs sm:max-w-xl mx-auto"
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="text-xs sm:text-[13.5px] leading-relaxed text-ink/75 font-normal max-w-xs sm:max-w-xl mx-auto"
         >
           Be the creative director. Step into a 3D spatial studio gathering visual thinking,
           <br className="hidden sm:inline" />
@@ -627,9 +614,9 @@ export function HeroSpatialRoom() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           onSubmit={handlePromptSubmit}
-          className="mt-4 mx-auto max-w-[335px] sm:max-w-lg"
+          className="mt-2.5 sm:mt-3 mx-auto max-w-[340px] sm:max-w-lg"
         >
-          <div className="relative flex items-center rounded-full border border-[#2A2A2E] bg-[#171719] px-3.5 py-2 shadow-xs transition-colors duration-150 focus-within:border-brand-magenta">
+          <div className="relative flex items-center rounded-full border border-[#2A2A2E] bg-[#171719] px-3.5 py-1.5 sm:py-2 shadow-xs transition-colors duration-150 focus-within:border-brand-magenta">
             {/* Left Glyph icon */}
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-white" aria-hidden="true">
               <Sparkles size={13} />
