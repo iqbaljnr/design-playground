@@ -15,7 +15,6 @@ import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { HighlightText } from '../components/ui/HighlightText';
 import { CHAPTERS } from '../content/modules';
-import { useLearningStore } from '../stores/learningStore';
 import { HeroSpatialRoom } from '../components/home/HeroSpatialRoom';
 
 const STAGES = [
@@ -62,50 +61,12 @@ const STAGES = [
 ];
 
 export function Home() {
-  const completedCount = useLearningStore((s) => s.completedChapters.length);
-
   return (
     <PageContainer>
       {/* 1. SIGNATURE HERO — 3D SPATIAL GALLERY STUDIO ROOM (FULL SCREEN BLEED) */}
       <section className="relative w-full overflow-hidden border-b border-border-subtle bg-canvas min-h-[calc(100dvh-64px)] flex flex-col justify-center py-2 sm:py-4">
         <HeroSpatialRoom />
       </section>
-
-      {/* Architectural Reference Metadata Strip */}
-      <div className="w-full border-b border-border-subtle bg-canvas/60 px-4 py-4 sm:px-6 lg:px-8">
-        <motion.dl
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-4 max-w-4xl mx-auto text-center"
-        >
-          <div className="rounded-xl border border-border-subtle bg-elevated p-2.5 sm:p-3">
-            <dt className="text-[11px] font-medium text-muted">Project Name</dt>
-            <dd className="mt-0.5 font-display text-xs sm:text-sm font-bold text-ink">
-              Design to UI/UX
-            </dd>
-          </div>
-          <div className="rounded-xl border border-border-subtle bg-elevated p-2.5 sm:p-3">
-            <dt className="text-[11px] font-medium text-muted">Presented By</dt>
-            <dd className="mt-0.5 font-display text-xs sm:text-sm font-bold text-ink">
-              Blakk
-            </dd>
-          </div>
-          <div className="rounded-xl border border-border-subtle bg-elevated p-2.5 sm:p-3">
-            <dt className="text-[11px] font-medium text-muted">Presented To</dt>
-            <dd className="mt-0.5 font-display text-xs sm:text-sm font-bold text-ink">
-              Informatics Student
-            </dd>
-          </div>
-          <div className="rounded-xl border border-border-subtle bg-elevated p-2.5 sm:p-3">
-            <dt className="text-[11px] font-medium text-muted">Edition / Progress</dt>
-            <dd className="mt-0.5 font-display text-xs sm:text-sm font-bold text-ink">
-              2026 {completedCount > 0 ? `· ${completedCount}/7 Done` : ''}
-            </dd>
-          </div>
-        </motion.dl>
-      </div>
 
       {/* 2. CURRICULUM MODULES — 7 NUMBERED CARDS WITH SMOOTH STAGGER & HOVER */}
       <section className="border-b border-border-subtle bg-surface">
