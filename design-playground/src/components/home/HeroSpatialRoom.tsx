@@ -298,11 +298,21 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
   },
 ];
 
-// Discrete coordinates matching the amphitheater cylindrical perspective
-const TABLE_X = [-715, -595, -465, -325, -175, 0, 175, 325, 465, 595, 715];
-const TABLE_Z = [155, 75, -5, -75, -135, -180, -135, -75, -5, 75, 155];
-const TABLE_ROTY = [34, 28, 22, 15, 8, 0, -8, -15, -22, -28, -34];
-const DRAG_SENSITIVITY = 1 / 165;
+// Pure 3D Circular Amphitheater Cylinder Geometry (rotasi melingkar sempurna)
+const CYLINDER_RADIUS = 880;
+const Z_APEX = -180;
+const Z_CENTER = Z_APEX + CYLINDER_RADIUS; // 700px (center of cylinder)
+const ANGLE_STEP_DEG = 11.4; // 11.4 deg per card slot
+const ANGLE_STEP_RAD = (ANGLE_STEP_DEG * Math.PI) / 180;
+const DRAG_SENSITIVITY = 1 / 160;
+
+export function getCardCircularTransform(k: number) {
+  const thetaRad = k * ANGLE_STEP_RAD;
+  const x = CYLINDER_RADIUS * Math.sin(thetaRad);
+  const z = Z_CENTER - CYLINDER_RADIUS * Math.cos(thetaRad);
+  const rotY = -k * ANGLE_STEP_DEG;
+  return { x, z, rotY };
+}
 
 const PROMPT_PLACEHOLDERS = [
   'Explore the 3D studio, 8pt spatial grid & auto layout...',
@@ -332,20 +342,6 @@ function getShortestPathDelta(currentPos: number, targetIndex: number, n: number
   return diff;
 }
 
-function interpolateTable(table: number[], k: number): number {
-  const idx = k + 5.0;
-  if (idx <= 0) {
-    return table[0] + idx * (table[1] - table[0]);
-  }
-  if (idx >= 10) {
-    return table[10] + (idx - 10) * (table[10] - table[9]);
-  }
-  const i0 = Math.floor(idx);
-  const i1 = i0 + 1;
-  const t = idx - i0;
-  const tSmooth = (1 - Math.cos(t * Math.PI)) / 2;
-  return table[i0] + (table[i1] - table[i0]) * tSmooth;
-}
 
 export function HeroSpatialRoom() {
   const navigate = useNavigate();
@@ -477,8 +473,10 @@ export function HeroSpatialRoom() {
       currentTiltRef.current.y += (targetTiltRef.current.y - currentTiltRef.current.y) * 0.08;
       currentTiltRef.current.panX += (targetTiltRef.current.panX - currentTiltRef.current.panX) * 0.08;
 
+      // Subtle banking tilt during rotation/drag to enhance the 3D circular feel
+      const dragBank = Math.max(-2.5, Math.min(2.5, velocityRef.current * 18));
       if (stageRef.current) {
-        stageRef.current.style.transform = `rotateY(${currentTiltRef.current.x.toFixed(2)}deg) rotateX(${currentTiltRef.current.y.toFixed(2)}deg)`;
+        stageRef.current.style.transform = `rotateY(${(currentTiltRef.current.x + dragBank).toFixed(2)}deg) rotateX(${currentTiltRef.current.y.toFixed(2)}deg)`;
       }
 
       // 2. Continuous Carousel Physics
@@ -525,9 +523,7 @@ export function HeroSpatialRoom() {
           el.style.display = 'block';
         }
 
-        const x = interpolateTable(TABLE_X, k);
-        const z = interpolateTable(TABLE_Z, k);
-        const rotY = interpolateTable(TABLE_ROTY, k);
+        const { x, z, rotY } = getCardCircularTransform(k);
 
         let opacity = 1;
         if (absK > 4.6) {
@@ -731,9 +727,10 @@ export function HeroSpatialRoom() {
             className="relative h-full w-full flex items-center justify-center scale-[0.60] xs:scale-[0.72] sm:scale-[0.88] lg:scale-100 origin-center transition-transform"
           >
             {SPATIAL_FRAMES.map((frame, index) => {
-              const initX = TABLE_X[index];
-              const initZ = TABLE_Z[index];
-              const initRotY = TABLE_ROTY[index];
+              const initCoords = getCardCircularTransform(index - 5);
+              const initX = initCoords.x;
+              const initZ = initCoords.z;
+              const initRotY = initCoords.rotY;
               const initZIndex = Math.round(50 + (initZ + 200) / 4);
 
               return (
