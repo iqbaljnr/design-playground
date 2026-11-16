@@ -16,7 +16,7 @@ import { Badge } from '../components/ui/Badge';
 import { HighlightText } from '../components/ui/HighlightText';
 import { CHAPTERS } from '../content/modules';
 import { useLearningStore } from '../stores/learningStore';
-import { HeroShowcaseFan } from '../components/home/HeroShowcaseFan';
+import { HeroCurvedRibbon } from '../components/home/HeroCurvedRibbon';
 
 const STAGES = [
   {
@@ -66,76 +66,10 @@ export function Home() {
 
   return (
     <PageContainer>
-      {/* 1. SIGNATURE HERO — "STORIES IN MOTION" WITH 3D SHOWCASE FAN */}
-      <section className="relative overflow-hidden border-b border-border-subtle bg-canvas pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      {/* 1. SIGNATURE HERO — "ONE PLATFORM. EVERY CREATIVE OUTCOME." WITH 3D CURVED RIBBON */}
+      <section className="relative overflow-hidden border-b border-border-subtle bg-canvas pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Centered Minimalist Modern Hero Title Area */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto max-w-4xl text-center"
-          >
-            {/* Top context badge */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-1 shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta animate-pulse" aria-hidden="true" />
-              <span className="font-display text-xs font-bold text-ink">
-                Creative Workshop 2026
-              </span>
-              <span className="text-border-strong" aria-hidden="true">/</span>
-              <span className="font-mono text-xs text-muted">
-                From Design to UI/UX
-              </span>
-            </div>
-
-            {/* Giant bold centerpiece headline inspired by reference image */}
-            <h1 className="font-display text-[1.65rem] xs:text-3xl font-extrabold tracking-tight text-ink sm:text-6xl lg:text-[5.25rem] lg:leading-[1.05]">
-              Stories in Motion
-            </h1>
-
-            {/* Editorial subtitle */}
-            <p className="mt-2.5 mx-auto max-w-[320px] sm:max-w-none font-display text-sm font-bold text-brand-magenta sm:text-2xl tracking-normal sm:tracking-tight">
-              From Visual Thinking <br className="sm:hidden" />to Digital Interface
-            </p>
-
-            {/* Supporting description */}
-            <p className="mt-3.5 mx-auto max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              A beginner-friendly design studio guiding you through visual hierarchy,
-              color harmony, spatial grids, and professional Figma workflows.
-            </p>
-
-            {/* Hero Action CTA buttons */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Button to="/hub" variant="cobalt" size="lg">
-                <span>Start Exploring</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Button>
-              <Button to="/design-guide" variant="secondary" size="lg">
-                <Sparkles size={16} aria-hidden="true" />
-                <span>3 Core Principles</span>
-              </Button>
-              <Button to="/figma" variant="secondary" size="lg">
-                <Layers size={16} aria-hidden="true" />
-                <span>Figma Guide</span>
-              </Button>
-            </div>
-
-            {completedCount > 0 && (
-              <p className="mt-4 font-display text-xs font-semibold text-brand-magenta tabular-nums">
-                Saved Progress: {completedCount}/7 Modules Completed
-              </p>
-            )}
-          </motion.div>
-
-          {/* 3D Showcase Fan Deck Arena */}
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 sm:mt-12"
-          >
-            <HeroShowcaseFan />
-          </motion.div>
+          <HeroCurvedRibbon />
 
           {/* Architectural Reference Metadata Strip */}
           <motion.dl
@@ -163,9 +97,9 @@ export function Home() {
               </dd>
             </div>
             <div className="rounded-xl border border-border-subtle bg-elevated p-3">
-              <dt className="text-xs font-medium text-muted">Edition / Year</dt>
+              <dt className="text-xs font-medium text-muted">Edition / Progress</dt>
               <dd className="mt-1 font-display text-sm font-bold text-ink">
-                2026
+                2026 {completedCount > 0 ? `· ${completedCount}/7 Done` : ''}
               </dd>
             </div>
           </motion.dl>

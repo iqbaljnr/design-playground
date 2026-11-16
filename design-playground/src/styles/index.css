@@ -25,6 +25,10 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.font-editorial-serif {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif !important;
+}
+
 :root {
   --bg-primary: #F2F2F2;
   --bg-secondary: #EAEAEA;
