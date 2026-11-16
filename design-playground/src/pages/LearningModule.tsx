@@ -363,7 +363,7 @@ export function LearningModule() {
                       let style = 'bg-canvas border-border-subtle hover:border-border-strong hover:bg-surface';
                       if (isAnswered) {
                         if (right) style = 'bg-[#EDF5ED] border-[#C6DEC8] text-[#1F4A24] font-semibold';
-                        else if (picked) style = 'bg-[#FCECF1] border-[#F2B8CD] text-[#9E1148] font-semibold';
+                        else if (picked) style = 'bg-[#FEECEB] border-[#FECDCA] text-[#B42318] font-semibold';
                       }
 
                       return (

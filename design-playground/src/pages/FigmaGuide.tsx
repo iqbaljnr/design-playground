@@ -94,7 +94,7 @@ function LessonSectionHeader({
         </div>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full border border-[#F2B8CD] bg-[#FCECF1] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#9E1148] tabular-nums">
+            <span className="inline-flex items-center rounded-full border border-[#D0C8FF] bg-[#EEECFF] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#4929D6] tabular-nums">
               LESSON {num} OF 06
             </span>
             <span className="font-mono text-xs font-bold text-brand-magenta">

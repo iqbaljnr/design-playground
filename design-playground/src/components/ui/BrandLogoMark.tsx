@@ -24,13 +24,13 @@ export function BrandLogoMark({
     >
       <defs>
         <linearGradient id={warmId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#C2185B" />
-          <stop offset="52%" stopColor="#F04438" />
-          <stop offset="100%" stopColor="#FF8A3D" />
+          <stop offset="0%" stopColor="#684AFF" />
+          <stop offset="52%" stopColor="#5235E8" />
+          <stop offset="100%" stopColor="#0A0A0A" />
         </linearGradient>
         <linearGradient id={glowId} x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FF8A3D" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#C2185B" stopOpacity="0.85" />
+          <stop offset="0%" stopColor="#684AFF" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#5235E8" stopOpacity="0.85" />
         </linearGradient>
       </defs>
       <rect
@@ -40,7 +40,7 @@ export function BrandLogoMark({
         height="312"
         rx={isMark ? '44' : '36'}
         fill="#FFFFFF"
-        stroke={isMark ? '#D4D2CF' : '#DEDCD9'}
+        stroke={isMark ? '#DCDDE1' : '#E5E6E9'}
         strokeWidth={isMark ? '5' : '2'}
       />
       <circle cx="212" cy="148" r="106" fill={`url(#${warmId})`} />
@@ -50,14 +50,14 @@ export function BrandLogoMark({
         width="144"
         height="144"
         rx={isMark ? '26' : '22'}
-        fill="#F2F2F2"
-        stroke="#171717"
+        fill="#EDEEF0"
+        stroke="#0A0A0A"
         strokeWidth={isMark ? '6.5' : '2.5'}
       />
       <circle cx="116" cy="240" r="46" fill={`url(#${glowId})`} />
       <path
         d={isMark ? 'M54 84 H158 M54 106 H126' : 'M52 84 H158 M52 104 H126'}
-        stroke="#171717"
+        stroke="#0A0A0A"
         strokeWidth={isMark ? '12' : '6'}
         strokeLinecap="round"
       />

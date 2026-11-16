@@ -125,7 +125,7 @@ export function DesignGuide() {
                     <span
                       className={`inline-flex h-7 w-7 items-center justify-center rounded-lg border ${
                         isActive
-                          ? 'border-brand-magenta/30 bg-[#FCECF1] text-brand-magenta'
+                          ? 'border-brand-magenta/30 bg-[#EEECFF] text-brand-magenta'
                           : 'border-border-subtle bg-canvas text-muted'
                       }`}
                     >
@@ -181,7 +181,7 @@ export function DesignGuide() {
               <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-6">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FCECF1] font-mono text-xs font-bold text-brand-magenta">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#EEECFF] font-mono text-xs font-bold text-brand-magenta">
                       01
                     </span>
                     <h3 className="font-display text-lg font-bold text-ink">Color Theory</h3>
@@ -203,7 +203,7 @@ export function DesignGuide() {
               <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-6">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FCECF1] font-mono text-xs font-bold text-brand-magenta">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#EEECFF] font-mono text-xs font-bold text-brand-magenta">
                       02
                     </span>
                     <h3 className="font-display text-lg font-bold text-ink">Typography</h3>
@@ -225,7 +225,7 @@ export function DesignGuide() {
               <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-elevated p-6">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FCECF1] font-mono text-xs font-bold text-brand-magenta">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#EEECFF] font-mono text-xs font-bold text-brand-magenta">
                       03
                     </span>
                     <h3 className="font-display text-lg font-bold text-ink">Grid &amp; Composition</h3>

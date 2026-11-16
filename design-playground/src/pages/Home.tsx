@@ -43,7 +43,7 @@ const STAGES = [
     num: '03',
     verb: 'PRACTICE',
     card: 'border-border-subtle bg-elevated text-ink',
-    pill: 'border-[#F2B8CD] bg-[#FCECF1] text-[#9E1148]',
+    pill: 'border-[#D0C8FF] bg-[#EEECFF] text-[#4929D6]',
     stepColor: 'text-brand-magenta',
     descColor: 'text-muted',
     variant: 'soft' as const,

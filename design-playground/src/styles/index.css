@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #F2F2F2;
-  --color-surface: #EAEAEA;
+  --color-canvas: #EDEEF0;
+  --color-surface: #E5E6E9;
   --color-elevated: #FFFFFF;
-  --color-dark: #171717;
-  --color-ink: #171717;
-  --color-muted: #746C68;
-  --color-muted-surface: #59524F;
-  --color-on-dark-muted: #D4D0CE;
-  --color-border-subtle: #DEDCD9;
-  --color-border-strong: #C9C5C2;
-  --color-brand-magenta: #C2185B;
-  --color-brand-magenta-hover: #A3144C;
+  --color-dark: #0A0A0A;
+  --color-ink: #0A0A0A;
+  --color-muted: #737373;
+  --color-muted-surface: #525256;
+  --color-on-dark-muted: #A3A3A3;
+  --color-border-subtle: #DCDDE1;
+  --color-border-strong: #C5C7CD;
+  --color-brand-magenta: #684AFF;
+  --color-brand-magenta-hover: #5235E8;
   --color-brand-red: #F04438;
   --color-brand-orange: #FF8A3D;
   --color-lime: #EDF5ED;
-  --color-cobalt: #C2185B;
-  --color-orange: #FCECF1;
+  --color-cobalt: #684AFF;
+  --color-orange: #EEECFF;
 
   --font-display: "Montserrat", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Montserrat", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -30,23 +30,24 @@
 }
 
 :root {
-  --bg-primary: #F2F2F2;
-  --bg-secondary: #EAEAEA;
+  --bg-primary: #EDEEF0;
+  --bg-secondary: #E5E6E9;
   --bg-elevated: #FFFFFF;
-  --bg-dark: #171717;
-  --ink-primary: #171717;
-  --ink-secondary: #746C68;
-  --ink-muted: #746C68;
-  --ink-muted-surface: #59524F;
+  --bg-dark: #0A0A0A;
+  --ink-primary: #0A0A0A;
+  --ink-secondary: #737373;
+  --ink-muted: #737373;
+  --ink-muted-surface: #525256;
   --ink-on-dark: #FFFFFF;
-  --border-hairline: #DEDCD9;
-  --border-strong: #C9C5C2;
-  --accent-magenta: #C2185B;
+  --border-hairline: #DCDDE1;
+  --border-strong: #C5C7CD;
+  --accent-magenta: #684AFF;
+  --accent-violet: #684AFF;
   --accent-red: #F04438;
   --accent-orange: #FF8A3D;
-  --craft-grad-start: #C2185B;
-  --craft-grad-mid: #F04438;
-  --craft-grad-end: #FF8A3D;
+  --craft-grad-start: #684AFF;
+  --craft-grad-mid: #5235E8;
+  --craft-grad-end: #0A0A0A;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

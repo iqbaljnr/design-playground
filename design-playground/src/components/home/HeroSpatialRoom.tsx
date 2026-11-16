@@ -385,7 +385,7 @@ export function HeroSpatialRoom() {
         const spreadFactor = (i / numLines) * 2 - 1; // -1 to 1
         const groundX = w / 2 + spreadFactor * maxSpread;
 
-        ctx.strokeStyle = 'rgba(23, 23, 23, 0.055)';
+        ctx.strokeStyle = 'rgba(10, 10, 10, 0.05)';
         ctx.beginPath();
         ctx.moveTo(vpX, horizonY);
         ctx.lineTo(groundX, h);
@@ -397,7 +397,7 @@ export function HeroSpatialRoom() {
       for (let j = 1; j <= numRings; j++) {
         const t = (j / numRings);
         const y = horizonY + (h - horizonY) * Math.pow(t, 2.2);
-        ctx.strokeStyle = `rgba(23, 23, 23, ${0.025 + t * 0.045})`;
+        ctx.strokeStyle = `rgba(10, 10, 10, ${0.02 + t * 0.04})`;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
@@ -405,7 +405,7 @@ export function HeroSpatialRoom() {
       }
 
       // Ambient studio dust / light particles floating in 3D perspective
-      ctx.fillStyle = 'rgba(194, 24, 91, 0.22)';
+      ctx.fillStyle = 'rgba(104, 74, 255, 0.25)';
       const particleCount = 22;
       for (let p = 0; p < particleCount; p++) {
         const px = (Math.sin(p * 99 + time * 0.4) * 0.5 + 0.5) * w;
