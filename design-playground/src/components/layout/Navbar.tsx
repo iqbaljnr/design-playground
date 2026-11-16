@@ -50,14 +50,9 @@ export function Navbar() {
           className="group flex shrink-0 items-center gap-3 text-ink no-underline"
         >
           <BrandLogoMark className="h-10 w-10 shrink-0 transition-transform duration-150 group-hover:scale-[1.03]" />
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-sm font-bold tracking-[-0.02em] text-ink sm:text-base">
-              Design Playground
-            </span>
-            <span className="mt-0.5 text-xs font-medium text-muted">
-              From Design to UI/UX
-            </span>
-          </div>
+          <span className="font-display text-sm font-bold tracking-[-0.02em] text-ink sm:text-base">
+            Design Playground
+          </span>
         </Link>
 
         <nav
