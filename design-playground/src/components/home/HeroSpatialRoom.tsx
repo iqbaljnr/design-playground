@@ -526,13 +526,13 @@ export function HeroSpatialRoom() {
         aria-hidden="true"
       />
 
-      {/* 2. EDITORIAL SERIF HEADLINE */}
+      {/* 2. HEADLINE (POPPINS BOLD) */}
       <div className="relative z-20 mx-auto max-w-4xl px-4 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="font-editorial-serif text-[1.85rem] xs:text-[2.2rem] sm:text-5xl lg:text-[3.85rem] font-normal leading-[1.04] tracking-[-0.03em] text-ink"
+          className="font-poppins text-2xl xs:text-3xl sm:text-5xl lg:text-[3.65rem] font-bold leading-[1.08] tracking-[-0.035em] text-ink"
         >
           One platform.
           <br />
