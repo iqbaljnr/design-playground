@@ -339,7 +339,7 @@ export function HeroSpatialRoom() {
   const targetTiltRef = useRef({ x: 0, y: 0, panX: 0 });
   const currentTiltRef = useRef({ x: 0, y: 0, panX: 0 });
 
-  // Floor Perspective Grid Canvas Renderer (Runs on hardware canvas with zero react overhead)
+  // Architectural 3D Studio Room Perspective & Atmospheric Canvas Renderer
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -348,6 +348,18 @@ export function HeroSpatialRoom() {
 
     let animId: number;
     let time = 0;
+
+    // Seeded multi-plane 3D spatial particles for depth atmosphere
+    const PARTICLE_COUNT = 32;
+    const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+      baseX: (Math.sin(i * 12.9898) * 0.5 + 0.5),
+      baseY: (Math.cos(i * 78.233) * 0.5 + 0.5),
+      z: 0.9 + (i % 5) * 0.9, // Z depth from near to far
+      speed: 0.2 + (i % 4) * 0.15,
+      phase: i * 1.37,
+      size: 1.2 + (5 - (i % 5)) * 0.45,
+      isViolet: i % 3 === 0,
+    }));
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -360,55 +372,200 @@ export function HeroSpatialRoom() {
     window.addEventListener('resize', resize);
 
     const draw = () => {
-      time += 0.015;
+      time += 0.012;
       const w = canvas.offsetWidth;
       const h = canvas.offsetHeight;
 
       ctx.clearRect(0, 0, w, h);
 
-      // Studio Room floor horizon line
-      const horizonY = h * 0.58;
-      const vpX = w / 2 + currentTiltRef.current.panX * 0.35;
+      // Camera & Spatial Room Geometry
+      const horizonY = h * 0.52;
+      const vpX = w / 2;
+      const camX = currentTiltRef.current.panX * 0.6;
+      const camY = currentTiltRef.current.y * 2.2;
+      const floorBaseY = 160;
 
-      // Draw subtle receding floor grid lines
+      // 1. SOFT STUDIO AMBIENT LIGHTING POOL (Floor & Room Center)
+      const floorLight = ctx.createRadialGradient(
+        vpX - camX * 0.2, horizonY + (h - horizonY) * 0.4, 20,
+        vpX - camX * 0.2, horizonY + (h - horizonY) * 0.4, Math.max(w * 0.55, 600)
+      );
+      floorLight.addColorStop(0, 'rgba(104, 74, 255, 0.042)');
+      floorLight.addColorStop(0.45, 'rgba(104, 74, 255, 0.012)');
+      floorLight.addColorStop(1, 'rgba(104, 74, 255, 0)');
+      ctx.fillStyle = floorLight;
+      ctx.fillRect(0, horizonY - 30, w, h - horizonY + 30);
+
+      // 2. BACK WALL CYCLORAMA SEAM & ARCHITECTURAL GRID
+      // Cyclorama horizon boundary
+      const seamGrad = ctx.createLinearGradient(0, 0, w, 0);
+      seamGrad.addColorStop(0, 'rgba(10, 10, 10, 0)');
+      seamGrad.addColorStop(0.15, 'rgba(10, 10, 10, 0.04)');
+      seamGrad.addColorStop(0.85, 'rgba(10, 10, 10, 0.04)');
+      seamGrad.addColorStop(1, 'rgba(10, 10, 10, 0)');
+      ctx.strokeStyle = seamGrad;
       ctx.lineWidth = 1;
-      const numLines = 28;
-      const maxSpread = w * 1.6;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      ctx.lineTo(w, horizonY);
+      ctx.stroke();
 
-      for (let i = 0; i <= numLines; i++) {
-        const spreadFactor = (i / numLines) * 2 - 1;
-        const groundX = w / 2 + spreadFactor * maxSpread;
-
-        ctx.strokeStyle = 'rgba(10, 10, 10, 0.05)';
+      // Back wall vertical panel seams (Architectural rhythm)
+      const wallStep = Math.max(100, w / 12);
+      for (let wx = -7; wx <= 7; wx++) {
+        const wallX = vpX + wx * wallStep - camX * 0.2;
+        if (wallX < 0 || wallX > w) continue;
+        const distRatio = Math.abs(wx) / 7;
+        const wallAlpha = Math.max(0, 0.03 * (1 - distRatio));
+        const wallGrad = ctx.createLinearGradient(wallX, horizonY - 140, wallX, horizonY);
+        wallGrad.addColorStop(0, 'rgba(10, 10, 10, 0)');
+        wallGrad.addColorStop(1, `rgba(10, 10, 10, ${wallAlpha.toFixed(3)})`);
+        ctx.strokeStyle = wallGrad;
         ctx.beginPath();
-        ctx.moveTo(vpX, horizonY);
-        ctx.lineTo(groundX, h);
+        ctx.moveTo(wallX, horizonY - 130);
+        ctx.lineTo(wallX, horizonY);
         ctx.stroke();
       }
 
-      // Horizontal depth rings on the floor
-      const numRings = 7;
-      for (let j = 1; j <= numRings; j++) {
-        const t = j / numRings;
-        const y = horizonY + (h - horizonY) * Math.pow(t, 2.2);
-        ctx.strokeStyle = `rgba(10, 10, 10, ${0.02 + t * 0.04})`;
+      // Studio Crosshair Precision Reference Points
+      ctx.fillStyle = 'rgba(10, 10, 10, 0.12)';
+      ctx.font = '10px monospace';
+      const crosshairs = [-4, -2, 2, 4];
+      crosshairs.forEach((col) => {
+        const cx = vpX + col * wallStep - camX * 0.2;
+        const cy = horizonY - 45;
+        if (cx > 20 && cx < w - 20) {
+          ctx.beginPath();
+          ctx.moveTo(cx - 3, cy);
+          ctx.lineTo(cx + 3, cy);
+          ctx.moveTo(cx, cy - 3);
+          ctx.lineTo(cx, cy + 3);
+          ctx.strokeStyle = 'rgba(10, 10, 10, 0.08)';
+          ctx.stroke();
+        }
+      });
+
+      // 3. ROOM SIDE PERSPECTIVE BOUNDARIES (Room corners)
+      const roomBackHalfW = Math.min(w * 0.44, 620);
+      const leftCornerX = vpX - roomBackHalfW - camX * 0.25;
+      const rightCornerX = vpX + roomBackHalfW - camX * 0.25;
+
+      const cornerGradL = ctx.createLinearGradient(0, h, leftCornerX, horizonY);
+      cornerGradL.addColorStop(0, 'rgba(10, 10, 10, 0.035)');
+      cornerGradL.addColorStop(1, 'rgba(10, 10, 10, 0.005)');
+      ctx.strokeStyle = cornerGradL;
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.1, h);
+      ctx.lineTo(leftCornerX, horizonY);
+      ctx.stroke();
+
+      const cornerGradR = ctx.createLinearGradient(w, h, rightCornerX, horizonY);
+      cornerGradR.addColorStop(0, 'rgba(10, 10, 10, 0.035)');
+      cornerGradR.addColorStop(1, 'rgba(10, 10, 10, 0.005)');
+      ctx.strokeStyle = cornerGradR;
+      ctx.beginPath();
+      ctx.moveTo(w * 1.1, h);
+      ctx.lineTo(rightCornerX, horizonY);
+      ctx.stroke();
+
+      // 4. TRUE 3D FLOOR PERSPECTIVE GRID (No pointy cone, wide parallel lines in 3D)
+      // Transverse (horizontal) depth rings across the floor
+      const numTransverse = 13;
+      for (let k = 0; k < numTransverse; k++) {
+        const z = 1.0 + k * 0.36;
+        const y = horizonY + (floorBaseY + camY) / z;
+        if (y > h || y < horizonY + 3) continue;
+        const t = 1 - k / numTransverse;
+        const alpha = 0.06 * Math.pow(t, 1.3);
+        ctx.strokeStyle = `rgba(10, 10, 10, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
       }
 
-      // Ambient studio dust / light particles floating in 3D perspective
-      ctx.fillStyle = 'rgba(104, 74, 255, 0.25)';
-      const particleCount = 22;
-      for (let p = 0; p < particleCount; p++) {
-        const px = (Math.sin(p * 99 + time * 0.4) * 0.5 + 0.5) * w;
-        const py = (Math.cos(p * 37 + time * 0.3) * 0.5 + 0.5) * (h * 0.85);
-        const pSize = Math.sin(p + time) * 1 + 1.8;
+      // Longitudinal (depth) grid lines parallel in 3D world space
+      const gridStep = Math.max(55, w / 24);
+      const numLongitudinal = Math.ceil(w / gridStep) + 6;
+      const zNear = 0.95;
+      const zFar = 5.0;
+
+      for (let i = -numLongitudinal / 2; i <= numLongitudinal / 2; i++) {
+        const worldX = i * gridStep;
+        const nearX = vpX + (worldX - camX) / zNear;
+        const nearY = horizonY + (floorBaseY + camY) / zNear;
+        const farX = vpX + (worldX - camX) / zFar;
+        const farY = horizonY + (floorBaseY + camY) / zFar;
+
+        const distRatio = Math.abs(i) / (numLongitudinal / 2);
+        const baseAlpha = 0.065 * (1 - distRatio * 0.4);
+
+        const lineGrad = ctx.createLinearGradient(nearX, nearY, farX, farY);
+        lineGrad.addColorStop(0, `rgba(10, 10, 10, ${baseAlpha.toFixed(3)})`);
+        lineGrad.addColorStop(0.65, `rgba(10, 10, 10, ${(baseAlpha * 0.35).toFixed(3)})`);
+        lineGrad.addColorStop(1, 'rgba(10, 10, 10, 0)');
+
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(px, py, pSize, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(nearX, nearY);
+        ctx.lineTo(farX, farY);
+        ctx.stroke();
       }
+
+      // 5. DYNAMIC 3D AMBIENT CARD CONTACT SHADOWS ON FLOOR
+      // Project floor contact occlusion for each active card in the amphitheater
+      const N = SPATIAL_FRAMES.length;
+      const currentP = positionRef.current;
+      for (let i = 0; i < N; i++) {
+        const k = safeMod(i - currentP + N / 2, N) - N / 2;
+        const absK = Math.abs(k);
+        if (absK > 5.2) continue; // Peripheral culled
+
+        const { x: cardX, z: cardZ } = getCardCircularTransform(k);
+        const depthScale = 1 / (1 + (cardZ + 200) * 0.001);
+        const shadowX = vpX + (cardX - camX * 0.45) * depthScale;
+        const shadowY = horizonY + 70 + (cardZ + 200) * 0.16;
+        const shadowW = Math.max(32, 68 * depthScale);
+        const shadowH = Math.max(6, 14 * depthScale);
+
+        const shadowAlpha = Math.max(0, 0.055 * (1 - absK / 5.5));
+        const shadowGrad = ctx.createRadialGradient(
+          shadowX, shadowY, 2,
+          shadowX, shadowY, shadowW
+        );
+        shadowGrad.addColorStop(0, `rgba(10, 10, 10, ${shadowAlpha.toFixed(3)})`);
+        shadowGrad.addColorStop(0.5, `rgba(10, 10, 10, ${(shadowAlpha * 0.35).toFixed(3)})`);
+        shadowGrad.addColorStop(1, 'rgba(10, 10, 10, 0)');
+
+        ctx.save();
+        ctx.scale(1, shadowH / shadowW);
+        ctx.fillStyle = shadowGrad;
+        ctx.beginPath();
+        ctx.arc(shadowX, shadowY * (shadowW / shadowH), shadowW, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 6. MULTI-LAYER 3D PARALLAX PARTICLES (Floating Studio Atmosphere)
+      particles.forEach((p) => {
+        // 3D parallax motion based on depth z
+        const pParallaxX = -camX * (0.8 / p.z);
+        const pParallaxY = -camY * (0.8 / p.z);
+
+        const px = ((p.baseX * w + Math.sin(time * p.speed + p.phase) * 24 + pParallaxX) % w + w) % w;
+        const py = ((p.baseY * h + Math.cos(time * p.speed * 0.8 + p.phase) * 18 + pParallaxY) % h + h) % h;
+        const dynamicSize = p.size * (1 / Math.sqrt(p.z));
+
+        const pAlpha = (0.28 / p.z) * (0.6 + Math.sin(time + p.phase) * 0.4);
+        ctx.fillStyle = p.isViolet
+          ? `rgba(104, 74, 255, ${pAlpha.toFixed(3)})`
+          : `rgba(10, 10, 10, ${(pAlpha * 0.6).toFixed(3)})`;
+
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(0.8, dynamicSize), 0, Math.PI * 2);
+        ctx.fill();
+      });
 
       animId = requestAnimationFrame(draw);
     };
