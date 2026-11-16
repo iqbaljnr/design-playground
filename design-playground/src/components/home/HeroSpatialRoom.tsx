@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
 import imgBg1 from '../../assets/figma_assets/backgrounnd/1.jpeg';
@@ -32,7 +32,7 @@ export interface SpatialFrame {
 
 // 11 Curved Cylindrical Frames spanning the full screen amphitheater curve
 export const SPATIAL_FRAMES: SpatialFrame[] = [
-  // k = -5 (Far Left Edge)
+  // index 0: Far Left Edge
   {
     id: 'frame-01',
     wing: 'visual',
@@ -49,7 +49,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     imageSrc: imgEx1,
     bgTone: '#1E293B',
   },
-  // k = -4 (Mid Left Wing)
+  // index 1: Mid Left Wing
   {
     id: 'frame-02',
     wing: 'visual',
@@ -66,7 +66,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     imageSrc: imgChairAesthetic,
     bgTone: '#E2E8F0',
   },
-  // k = -3 (Inner Left Wing)
+  // index 2: Inner Left Wing
   {
     id: 'frame-03',
     wing: 'visual',
@@ -83,7 +83,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     imageSrc: imgChairDesign,
     bgTone: '#450A0A',
   },
-  // k = -2 (Left Center Wing)
+  // index 3: Left Center Wing
   {
     id: 'frame-04',
     wing: 'color',
@@ -100,7 +100,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     imageSrc: imgBg2,
     bgTone: '#14161A',
   },
-  // k = -1 (Near Center Left)
+  // index 4: Near Center Left
   {
     id: 'frame-05',
     wing: 'color',
@@ -137,7 +137,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
       </div>
     ),
   },
-  // k = 0 (Apex Centerpiece — Panoramic Filmstrip)
+  // index 5: Apex Centerpiece — Panoramic Filmstrip
   {
     id: 'frame-06',
     wing: 'center',
@@ -154,7 +154,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     imageSrc: imgEx2,
     bgTone: '#0A0A0A',
   },
-  // k = +1 (Near Center Right)
+  // index 6: Near Center Right
   {
     id: 'frame-07',
     wing: 'color',
@@ -188,7 +188,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
       </div>
     ),
   },
-  // k = +2 (Right Center Wing)
+  // index 7: Right Center Wing
   {
     id: 'frame-08',
     wing: 'typography',
@@ -224,7 +224,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
       </div>
     ),
   },
-  // k = +3 (Inner Right Wing)
+  // index 8: Inner Right Wing
   {
     id: 'frame-09',
     wing: 'typography',
@@ -262,7 +262,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
       </div>
     ),
   },
-  // k = +4 (Mid Right Wing)
+  // index 9: Mid Right Wing
   {
     id: 'frame-10',
     wing: 'figma',
@@ -279,7 +279,7 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
     imageSrc: imgSlideAura,
     bgTone: '#F5F5F4',
   },
-  // k = +5 (Far Right Edge)
+  // index 10: Far Right Edge
   {
     id: 'frame-11',
     wing: 'figma',
@@ -298,6 +298,12 @@ export const SPATIAL_FRAMES: SpatialFrame[] = [
   },
 ];
 
+// Discrete coordinates matching the amphitheater cylindrical perspective
+const TABLE_X = [-715, -595, -465, -325, -175, 0, 175, 325, 465, 595, 715];
+const TABLE_Z = [155, 75, -5, -75, -135, -180, -135, -75, -5, 75, 155];
+const TABLE_ROTY = [34, 28, 22, 15, 8, 0, -8, -15, -22, -28, -34];
+const DRAG_SENSITIVITY = 1 / 165;
+
 const PROMPT_PLACEHOLDERS = [
   'Explore the 3D studio, 8pt spatial grid & auto layout...',
   'Inspect 60-30-10 color rules & WCAG contrast math...',
@@ -307,35 +313,65 @@ const PROMPT_PLACEHOLDERS = [
 ];
 
 const ZONE_PRESETS = [
-  { label: 'All Studio', wing: 'all', xOffset: 0, zOffset: 0, rotYOffset: 0 },
-  { label: 'Visual Arts', wing: 'visual', xOffset: 460, zOffset: 30, rotYOffset: -16 },
-  { label: 'Color Harmony', wing: 'color', xOffset: 200, zOffset: 15, rotYOffset: -7 },
-  { label: 'Typography', wing: 'typography', xOffset: -200, zOffset: 15, rotYOffset: 7 },
-  { label: 'Figma Hub', wing: 'figma', xOffset: -460, zOffset: 30, rotYOffset: 16 },
+  { label: 'All Studio', wing: 'all', targetIndex: 5 },
+  { label: 'Visual Arts', wing: 'visual', targetIndex: 1 },
+  { label: 'Color Harmony', wing: 'color', targetIndex: 4 },
+  { label: 'Typography', wing: 'typography', targetIndex: 7 },
+  { label: 'Figma Hub', wing: 'figma', targetIndex: 9 },
 ];
+
+function safeMod(val: number, n: number): number {
+  return ((val % n) + n) % n;
+}
+
+function getShortestPathDelta(currentPos: number, targetIndex: number, n: number = 11): number {
+  const currentMod = safeMod(currentPos, n);
+  let diff = targetIndex - currentMod;
+  if (diff > n / 2) diff -= n;
+  if (diff < -n / 2) diff += n;
+  return diff;
+}
+
+function interpolateTable(table: number[], k: number): number {
+  const idx = k + 5.0;
+  if (idx <= 0) {
+    return table[0] + idx * (table[1] - table[0]);
+  }
+  if (idx >= 10) {
+    return table[10] + (idx - 10) * (table[10] - table[9]);
+  }
+  const i0 = Math.floor(idx);
+  const i1 = i0 + 1;
+  const t = idx - i0;
+  const tSmooth = (1 - Math.cos(t * Math.PI)) / 2;
+  return table[i0] + (table[i1] - table[i0]) * tSmooth;
+}
 
 export function HeroSpatialRoom() {
   const navigate = useNavigate();
   const roomRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>(new Array(11).fill(null));
 
   const [activeFrameId, setActiveFrameId] = useState<string | null>(null);
   const [selectedZone, setSelectedZone] = useState<string>('all');
-  const [isDragging, setIsDragging] = useState(false);
   const [promptText, setPromptText] = useState('');
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
 
-  // Mouse tilt offsets
-  const [mouseTilt, setMouseTilt] = useState<{ x: number; y: number; panX: number }>({ x: 0, y: 0, panX: 0 });
-
-  // Camera Spatial Coordinates
-  const cameraX = useMotionValue(0);
-  const cameraZ = useMotionValue(0);
-  const cameraRotY = useMotionValue(0);
-
-  const smoothCameraX = useSpring(cameraX, { stiffness: 160, damping: 24, mass: 0.8 });
-  const smoothCameraZ = useSpring(cameraZ, { stiffness: 160, damping: 24, mass: 0.8 });
-  const smoothCameraRotY = useSpring(cameraRotY, { stiffness: 160, damping: 24, mass: 0.8 });
+  // High performance animation refs (Zero React re-renders during drag/RAF)
+  const positionRef = useRef(5); // Starts centered on index 5 (filmstrip)
+  const targetPositionRef = useRef(5);
+  const velocityRef = useRef(0);
+  const isPointerDownRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const dragStartRef = useRef<{ clientX: number; startPos: number; lastTime: number; lastX: number } | null>(null);
+  const dragDistanceRef = useRef(0);
+  const hoveredIdRef = useRef<string | null>(null);
+  const targetTiltRef = useRef({ x: 0, y: 0, panX: 0 });
+  const currentTiltRef = useRef({ x: 0, y: 0, panX: 0 });
+  const lastActiveWingRef = useRef<string>('all');
 
   // Rotating placeholder
   useEffect(() => {
@@ -345,7 +381,7 @@ export function HeroSpatialRoom() {
     return () => clearInterval(timer);
   }, []);
 
-  // Floor Perspective Grid Canvas Renderer
+  // Floor Perspective Grid Canvas Renderer (Runs on hardware canvas with zero react overhead)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -374,7 +410,7 @@ export function HeroSpatialRoom() {
 
       // Studio Room floor horizon line
       const horizonY = h * 0.58;
-      const vpX = w / 2 + mouseTilt.panX * 0.35; // Vanishing point reacts to camera pan
+      const vpX = w / 2 + currentTiltRef.current.panX * 0.35;
 
       // Draw subtle receding floor grid lines
       ctx.lineWidth = 1;
@@ -382,7 +418,7 @@ export function HeroSpatialRoom() {
       const maxSpread = w * 1.6;
 
       for (let i = 0; i <= numLines; i++) {
-        const spreadFactor = (i / numLines) * 2 - 1; // -1 to 1
+        const spreadFactor = (i / numLines) * 2 - 1;
         const groundX = w / 2 + spreadFactor * maxSpread;
 
         ctx.strokeStyle = 'rgba(10, 10, 10, 0.05)';
@@ -395,7 +431,7 @@ export function HeroSpatialRoom() {
       // Horizontal depth rings on the floor
       const numRings = 7;
       for (let j = 1; j <= numRings; j++) {
-        const t = (j / numRings);
+        const t = j / numRings;
         const y = horizonY + (h - horizonY) * Math.pow(t, 2.2);
         ctx.strokeStyle = `rgba(10, 10, 10, ${0.02 + t * 0.04})`;
         ctx.beginPath();
@@ -419,15 +455,113 @@ export function HeroSpatialRoom() {
       animId = requestAnimationFrame(draw);
     };
 
-    draw();
+    animId = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
     };
-  }, [mouseTilt.panX]);
+  }, []);
 
-  // Mouse Parallax
+  // Main 60-120fps Hardware-Accelerated RAF Physics Loop
+  useEffect(() => {
+    let animId: number;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      // 1. Mouse Tilt smoothing
+      currentTiltRef.current.x += (targetTiltRef.current.x - currentTiltRef.current.x) * 0.08;
+      currentTiltRef.current.y += (targetTiltRef.current.y - currentTiltRef.current.y) * 0.08;
+      currentTiltRef.current.panX += (targetTiltRef.current.panX - currentTiltRef.current.panX) * 0.08;
+
+      if (stageRef.current) {
+        stageRef.current.style.transform = `rotateY(${currentTiltRef.current.x.toFixed(2)}deg) rotateX(${currentTiltRef.current.y.toFixed(2)}deg)`;
+      }
+
+      // 2. Continuous Carousel Physics
+      if (!isPointerDownRef.current) {
+        if (Math.abs(velocityRef.current) > 0.003) {
+          // Inertia coasting
+          positionRef.current += velocityRef.current;
+          velocityRef.current *= Math.pow(0.88, dt * 60);
+          targetPositionRef.current = positionRef.current;
+        } else {
+          velocityRef.current = 0;
+          // Smooth critically damped approach to target
+          const diff = targetPositionRef.current - positionRef.current;
+          if (Math.abs(diff) > 0.0005) {
+            positionRef.current += diff * (1 - Math.pow(0.005, dt));
+          } else {
+            positionRef.current = targetPositionRef.current;
+          }
+        }
+      }
+
+      const currentP = positionRef.current;
+      const N = SPATIAL_FRAMES.length; // 11
+
+      // 3. Mutate 11 card transforms directly (Zero DOM thrashing, zero re-renders)
+      for (let i = 0; i < N; i++) {
+        const el = cardsRef.current[i];
+        if (!el) continue;
+
+        const frame = SPATIAL_FRAMES[i];
+        // Circular modulo relative distance in [-5.5, +5.5]
+        const k = safeMod(i - currentP + N / 2, N) - N / 2;
+        const absK = Math.abs(k);
+
+        // Invisible peripheral culling
+        if (absK > 5.35) {
+          if (el.style.display !== 'none') {
+            el.style.display = 'none';
+          }
+          continue;
+        }
+
+        if (el.style.display === 'none') {
+          el.style.display = 'block';
+        }
+
+        const x = interpolateTable(TABLE_X, k);
+        const z = interpolateTable(TABLE_Z, k);
+        const rotY = interpolateTable(TABLE_ROTY, k);
+
+        let opacity = 1;
+        if (absK > 4.6) {
+          opacity = Math.max(0, Math.min(1, (5.35 - absK) / 0.75));
+        }
+
+        const isHovered = hoveredIdRef.current === frame.id;
+        const liftZ = isHovered ? z + 45 : z;
+        const scale = isHovered ? 1.05 : 1;
+        const zIndex = isHovered ? 200 : Math.round(50 + (z + 200) / 4);
+
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${frame.y}px, ${liftZ.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${scale})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(zIndex);
+      }
+
+      // 4. Sync active zone selector pill when center card shifts
+      const centerIndex = safeMod(Math.round(currentP), N);
+      const centerWing = SPATIAL_FRAMES[centerIndex].wing;
+      const activeWingKey = centerWing === 'center' ? 'all' : centerWing;
+
+      if (activeWingKey !== lastActiveWingRef.current) {
+        lastActiveWingRef.current = activeWingKey;
+        setSelectedZone(activeWingKey);
+      }
+
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animId);
+  }, []);
+
+  // Mouse Parallax inside Studio Room
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!roomRef.current) return;
     const rect = roomRef.current.getBoundingClientRect();
@@ -436,39 +570,77 @@ export function HeroSpatialRoom() {
     const normX = (e.clientX - centerX) / (rect.width / 2);
     const normY = (e.clientY - centerY) / (rect.height / 2);
 
-    setMouseTilt({
+    targetTiltRef.current = {
       x: Math.max(-1, Math.min(1, normX)) * 5,
       y: Math.max(-1, Math.min(1, normY)) * -3,
       panX: normX * 45,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setMouseTilt({ x: 0, y: 0, panX: 0 });
-    setActiveFrameId(null);
-  };
-
-  // Drag to pan camera through 3D room
-  const dragStartRef = useRef<{ clientX: number; startX: number } | null>(null);
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    setIsDragging(true);
-    dragStartRef.current = {
-      clientX: e.clientX,
-      startX: cameraX.get(),
     };
   };
 
-  const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging || !dragStartRef.current) return;
-    const deltaX = e.clientX - dragStartRef.current.clientX;
-    const newX = dragStartRef.current.startX + deltaX * 0.9;
-    cameraX.set(Math.max(-550, Math.min(550, newX)));
+  const handleMouseLeave = () => {
+    targetTiltRef.current = { x: 0, y: 0, panX: 0 };
+    hoveredIdRef.current = null;
+    setActiveFrameId(null);
   };
 
-  const handlePointerUp = () => {
-    setIsDragging(false);
+  // Pointer Drag handling with capture
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    isPointerDownRef.current = true;
+    dragDistanceRef.current = 0;
+    dragStartRef.current = {
+      clientX: e.clientX,
+      startPos: positionRef.current,
+      lastTime: performance.now(),
+      lastX: e.clientX,
+    };
+    velocityRef.current = 0;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isPointerDownRef.current || !dragStartRef.current) return;
+
+    const totalDx = e.clientX - dragStartRef.current.clientX;
+    const currentDist = Math.abs(totalDx);
+    dragDistanceRef.current = Math.max(dragDistanceRef.current, currentDist);
+    if (currentDist > 4) {
+      isDraggingRef.current = true;
+    }
+
+    const nextPos = dragStartRef.current.startPos - totalDx * DRAG_SENSITIVITY;
+    positionRef.current = nextPos;
+    targetPositionRef.current = nextPos;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - dragStartRef.current.lastTime);
+    const stepDx = e.clientX - dragStartRef.current.lastX;
+    const instVel = -(stepDx * DRAG_SENSITIVITY) / (dt / 16.67);
+    velocityRef.current = velocityRef.current * 0.35 + instVel * 0.65;
+
+    dragStartRef.current.lastTime = now;
+    dragStartRef.current.lastX = e.clientX;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isPointerDownRef.current) return;
+    isPointerDownRef.current = false;
+    isDraggingRef.current = false;
+
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // ignore
+    }
+
     dragStartRef.current = null;
+    velocityRef.current = Math.max(-0.4, Math.min(0.4, velocityRef.current));
   };
 
   // Spatial Wheel Scroll support
@@ -476,18 +648,19 @@ export function HeroSpatialRoom() {
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
     if (delta !== 0) {
       e.preventDefault();
-      const currentX = cameraX.get();
-      const nextX = Math.max(-550, Math.min(550, currentX - delta * 0.8));
-      cameraX.set(nextX);
+      velocityRef.current = 0;
+      const wheelStep = delta * 0.0035;
+      targetPositionRef.current += wheelStep;
+      positionRef.current += wheelStep;
     }
-  }, [cameraX]);
+  }, []);
 
-  // Camera Zone preset handler
+  // Camera Zone preset handler via shortest circular path
   const handleZoneSelect = (preset: typeof ZONE_PRESETS[0]) => {
     setSelectedZone(preset.wing);
-    cameraX.set(preset.xOffset);
-    cameraZ.set(preset.zOffset);
-    cameraRotY.set(preset.rotYOffset);
+    velocityRef.current = 0;
+    const delta = getShortestPathDelta(positionRef.current, preset.targetIndex);
+    targetPositionRef.current = positionRef.current + delta;
   };
 
   const handlePromptSubmit = (e: React.FormEvent) => {
@@ -540,37 +713,110 @@ export function HeroSpatialRoom() {
         </motion.h1>
       </div>
 
-      {/* 3. 3D SPATIAL GALLERY ROOM STAGE (FULL SCREEN BLEED) */}
+      {/* 3. 3D SPATIAL GALLERY ROOM STAGE (FULL SCREEN BLEED INFINITE LOOP) */}
       <div className="relative w-full overflow-hidden">
         <div
+          ref={containerRef}
           onWheel={handleWheel}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative mx-auto mt-2 sm:mt-3.5 h-[255px] xs:h-[280px] sm:h-[310px] lg:h-[335px] w-full cursor-grab active:cursor-grabbing perspective-[1200px]"
+          className="relative mx-auto mt-2 sm:mt-3.5 h-[255px] xs:h-[280px] sm:h-[310px] lg:h-[335px] w-full cursor-grab active:cursor-grabbing perspective-[1200px] touch-pan-y select-none"
         >
           {/* Dynamic 3D Camera Stage */}
-          <motion.div
-            style={{
-              x: smoothCameraX,
-              z: smoothCameraZ,
-              rotateY: useTransform(smoothCameraRotY, (r) => r + mouseTilt.x),
-              rotateX: mouseTilt.y,
-              transformStyle: 'preserve-3d',
-            }}
+          <div
+            ref={stageRef}
+            style={{ transformStyle: 'preserve-3d' }}
             className="relative h-full w-full flex items-center justify-center scale-[0.60] xs:scale-[0.72] sm:scale-[0.88] lg:scale-100 origin-center transition-transform"
           >
-            {SPATIAL_FRAMES.map((frame) => (
-              <SpatialRoomCard
-                key={frame.id}
-                frame={frame}
-                activeFrameId={activeFrameId}
-                setActiveFrameId={setActiveFrameId}
-                isDragging={isDragging}
-              />
-            ))}
-          </motion.div>
+            {SPATIAL_FRAMES.map((frame, index) => {
+              const initX = TABLE_X[index];
+              const initZ = TABLE_Z[index];
+              const initRotY = TABLE_ROTY[index];
+              const initZIndex = Math.round(50 + (initZ + 200) / 4);
+
+              return (
+                <div
+                  key={frame.id}
+                  ref={(el) => {
+                    cardsRef.current[index] = el;
+                  }}
+                  style={{
+                    position: 'absolute',
+                    left: '50%',
+                    top: '50%',
+                    width: frame.width,
+                    height: frame.height,
+                    marginLeft: -frame.width / 2,
+                    marginTop: -frame.height / 2,
+                    transform: `translate3d(${initX}px, ${frame.y}px, ${initZ}px) rotateY(${initRotY}deg) scale(1)`,
+                    zIndex: initZIndex,
+                    transformStyle: 'preserve-3d',
+                    willChange: 'transform, opacity',
+                  }}
+                  onMouseEnter={() => {
+                    if (!isPointerDownRef.current && !isDraggingRef.current) {
+                      hoveredIdRef.current = frame.id;
+                      setActiveFrameId(frame.id);
+                    }
+                  }}
+                  onMouseLeave={() => {
+                    if (hoveredIdRef.current === frame.id) {
+                      hoveredIdRef.current = null;
+                      setActiveFrameId(null);
+                    }
+                  }}
+                  className="origin-center"
+                >
+                  <Link
+                    to={frame.route}
+                    className="group relative block h-full w-full no-underline focus:outline-none"
+                    aria-label={`${frame.tag}: ${frame.title} - ${frame.subtitle}`}
+                    onClick={(e) => {
+                      if (isDraggingRef.current || dragDistanceRef.current > 6) {
+                        e.preventDefault();
+                      }
+                    }}
+                  >
+                    <div
+                      className={`relative h-full w-full overflow-hidden rounded-2xl border border-black/10 shadow-xs transition-colors duration-200 ${
+                        activeFrameId === frame.id ? 'ring-2 ring-brand-magenta' : ''
+                      }`}
+                      style={{ backgroundColor: frame.bgTone }}
+                    >
+                      {/* Custom Visual or Full-bleed high-res artwork */}
+                      {frame.customVisual ? (
+                        frame.customVisual()
+                      ) : frame.imageSrc ? (
+                        <img
+                          src={frame.imageSrc}
+                          alt={frame.title}
+                          loading="lazy"
+                          draggable={false}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 pointer-events-none select-none"
+                        />
+                      ) : null}
+
+                      {/* Hover Spotlight Info Capsule */}
+                      <div
+                        className={`absolute inset-x-0 bottom-0 z-10 bg-black/85 p-2.5 text-white transition-opacity duration-200 ${
+                          activeFrameId === frame.id ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      >
+                        <span className="font-mono text-[9px] font-bold text-brand-magenta">
+                          {frame.tag}
+                        </span>
+                        <p className="mt-0.5 font-display text-xs font-bold leading-tight line-clamp-1 text-white">
+                          {frame.title}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -644,92 +890,5 @@ export function HeroSpatialRoom() {
         </motion.form>
       </div>
     </div>
-  );
-}
-
-interface SpatialRoomCardProps {
-  frame: SpatialFrame;
-  activeFrameId: string | null;
-  setActiveFrameId: (id: string | null) => void;
-  isDragging: boolean;
-}
-
-function SpatialRoomCard({
-  frame,
-  activeFrameId,
-  setActiveFrameId,
-  isDragging,
-}: SpatialRoomCardProps) {
-  const isHovered = activeFrameId === frame.id;
-
-  // Lift slightly forward on hover
-  const targetZ = isHovered ? frame.z + 45 : frame.z;
-  const targetScale = isHovered ? 1.05 : 1;
-
-  return (
-    <motion.div
-      style={{
-        position: 'absolute',
-        left: '50%',
-        top: '50%',
-        marginLeft: -frame.width / 2,
-        marginTop: -frame.height / 2,
-        x: frame.x,
-        y: frame.y,
-        z: targetZ,
-        rotateY: frame.rotY,
-        rotateX: frame.rotX || 0,
-        width: frame.width,
-        height: frame.height,
-        transformStyle: 'preserve-3d',
-        zIndex: isHovered ? 120 : Math.round(50 + (frame.z + 200) / 4),
-      }}
-      animate={{ scale: targetScale }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={() => !isDragging && setActiveFrameId(frame.id)}
-      className="origin-center"
-    >
-      <Link
-        to={frame.route}
-        className="group relative block h-full w-full no-underline focus:outline-none"
-        aria-label={`${frame.tag}: ${frame.title} - ${frame.subtitle}`}
-        onClick={(e) => {
-          if (isDragging) e.preventDefault();
-        }}
-      >
-        <div
-          className={`relative h-full w-full overflow-hidden rounded-2xl border border-black/10 shadow-xs transition-colors duration-200 ${
-            isHovered ? 'ring-2 ring-brand-magenta' : ''
-          }`}
-          style={{ backgroundColor: frame.bgTone }}
-        >
-          {/* Custom Visual or Full-bleed high-res artwork */}
-          {frame.customVisual ? (
-            frame.customVisual()
-          ) : frame.imageSrc ? (
-            <img
-              src={frame.imageSrc}
-              alt={frame.title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          ) : null}
-
-          {/* Hover Spotlight Info Capsule */}
-          <div
-            className={`absolute inset-x-0 bottom-0 z-10 bg-black/85 p-2.5 text-white transition-opacity duration-200 ${
-              isHovered ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <span className="font-mono text-[9px] font-bold text-brand-magenta">
-              {frame.tag}
-            </span>
-            <p className="mt-0.5 font-display text-xs font-bold leading-tight line-clamp-1 text-white">
-              {frame.title}
-            </p>
-          </div>
-        </div>
-      </Link>
-    </motion.div>
   );
 }
