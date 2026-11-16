@@ -24,7 +24,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <div className="flex min-h-dvh flex-col bg-canvas text-ink">
+        <div className="flex min-h-dvh flex-col bg-canvas text-ink overflow-x-clip">
           <Navbar />
           <div className="flex-1">
             <Suspense fallback={<RouteLoadingFallback />}>

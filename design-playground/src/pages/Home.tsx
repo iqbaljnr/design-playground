@@ -16,7 +16,7 @@ import { Badge } from '../components/ui/Badge';
 import { HighlightText } from '../components/ui/HighlightText';
 import { CHAPTERS } from '../content/modules';
 import { useLearningStore } from '../stores/learningStore';
-import { HeroCurvedRibbon } from '../components/home/HeroCurvedRibbon';
+import { HeroSpatialRoom } from '../components/home/HeroSpatialRoom';
 
 const STAGES = [
   {
@@ -66,10 +66,10 @@ export function Home() {
 
   return (
     <PageContainer>
-      {/* 1. SIGNATURE HERO — "ONE PLATFORM. EVERY CREATIVE OUTCOME." WITH 3D CURVED RIBBON */}
-      <section className="relative overflow-hidden border-b border-border-subtle bg-canvas pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+      {/* 1. SIGNATURE HERO — 3D SPATIAL GALLERY STUDIO ROOM */}
+      <section className="relative overflow-x-clip border-b border-border-subtle bg-canvas pt-4 pb-12 sm:pt-6 sm:pb-16 lg:pt-6 lg:pb-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HeroCurvedRibbon />
+          <HeroSpatialRoom />
 
           {/* Architectural Reference Metadata Strip */}
           <motion.dl
