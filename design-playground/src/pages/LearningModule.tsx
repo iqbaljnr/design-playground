@@ -1,20 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  ClipboardList,
-  Layers,
-  List,
   Sparkles,
+  HelpCircle,
 } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
 import { ChapterHeader } from '../components/learning/ChapterHeader';
 import { ContentSection } from '../components/learning/ContentSection';
 import { LearningNavigation } from '../components/learning/LearningNavigation';
-import { WorkshopTipsPopup } from '../components/tips/WorkshopTipsPopup';
 import {
   ColorSwitchboardDemo,
   CommunicationCompareDemo,
@@ -26,11 +22,8 @@ import {
 } from '../components/interactive/ChapterDemos';
 import { FigmaWorkspaceTour } from '../components/interactive/FigmaWorkspaceTour';
 import { MiniFigmaExercise } from '../components/interactive/MiniFigmaExercise';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
 import { HighlightText } from '../components/ui/HighlightText';
 import { getAdjacentChapters, getChapterById } from '../content/modules';
-import { TEACHABLE_SESSIONS } from '../content/schedule/workshopSchedule';
 import { useLearningStore } from '../stores/learningStore';
 
 export function LearningModule() {
@@ -40,23 +33,15 @@ export function LearningModule() {
 
   const completedChapters = useLearningStore((s) => s.completedChapters);
   const setCurrentChapter = useLearningStore((s) => s.setCurrentChapter);
-  const setCurrentSession = useLearningStore((s) => s.setCurrentSession);
   const toggleChapterComplete = useLearningStore((s) => s.toggleChapterComplete);
   const chapterMiniChecks = useLearningStore((s) => s.chapterMiniChecks);
   const recordMiniCheckAnswer = useLearningStore((s) => s.recordMiniCheckAnswer);
 
   const [activeTopicIdx, setActiveTopicIdx] = useState(0);
-  const [viewMode, setViewMode] = useState<'step' | 'all'>('step');
 
   useEffect(() => {
     if (chapter) {
       setCurrentChapter(chapter.id);
-      const matchingSession = TEACHABLE_SESSIONS.find(
-        (s) => s.moduleId === chapter.id
-      );
-      if (matchingSession) {
-        setCurrentSession(matchingSession.id);
-      }
 
       const hashId = location.hash.replace('#', '');
       const hashIdx = chapter.topics.findIndex((t) => t.id === hashId);
@@ -66,7 +51,7 @@ export function LearningModule() {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     }
-  }, [chapter, location.hash, setCurrentChapter, setCurrentSession]);
+  }, [chapter, location.hash, setCurrentChapter]);
 
   if (!chapter) {
     return (
@@ -76,12 +61,15 @@ export function LearningModule() {
             Module Not Found
           </h1>
           <p className="mt-3 text-muted">
-            We couldn&apos;t find that workshop module. Let&apos;s go back to the hub.
+            We could not find that workshop module. Let us head back to the hub.
           </p>
           <div className="mt-6">
-            <Button to="/hub" variant="cobalt">
-              Back to Modules
-            </Button>
+            <Link
+              to="/hub"
+              className="inline-flex items-center gap-2 rounded-xl bg-dark px-5 py-2.5 font-display text-xs font-semibold text-white no-underline hover:bg-brand-magenta transition-colors"
+            >
+              <span>Back to Modules</span>
+            </Link>
           </div>
         </div>
       </PageContainer>
@@ -123,206 +111,164 @@ export function LearningModule() {
         return <FigmaWorkspaceTour />;
       case 'figma-interface-mini':
         return <MiniFigmaExercise />;
+      default:
+        return null;
     }
   };
 
   return (
     <PageContainer>
+      {/* 1. ZEN EDITORIAL CHAPTER HEADER */}
       <ChapterHeader
         chapter={chapter}
         isCompleted={isCompleted}
         onToggleComplete={() => toggleChapterComplete(chapter.id)}
       />
 
-      <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
-        {/* Quick Welcome + Helpful Words (Compact & Easy to Scan) */}
-        <section
-          aria-label="Module overview and key words"
-          className="space-y-5"
-        >
-          <div className="rounded-2xl border border-border-subtle bg-elevated p-5 sm:p-6">
-            <span className="mb-1.5 block font-display text-xs font-semibold text-brand-magenta">
-              In Plain Words
+      <div className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6">
+        {/* 2. CORE CONCEPT & HELPFUL VOCABULARY */}
+        <section aria-label="Core concept overview" className="space-y-4">
+          <div className="rounded-2xl border border-border-subtle bg-elevated p-6 sm:p-7">
+            <span className="font-mono text-xs font-bold text-brand-magenta">
+              The Big Idea
             </span>
-            <p className="text-base leading-relaxed text-ink sm:text-lg">
+            <p className="mt-2 font-display text-base sm:text-lg leading-relaxed text-ink font-medium">
               <HighlightText text={chapter.introduction} variant="soft" />
             </p>
           </div>
 
-          <div>
-            <span className="mb-2.5 block font-display text-xs font-semibold text-muted">
-              Helpful Words to Know
-            </span>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {chapter.terminology.map((item) => (
-                <div
-                  key={item.term}
-                  className="rounded-xl border border-border-subtle bg-elevated p-4"
-                >
-                  <strong className="block font-display text-sm font-bold text-ink">
-                    {item.term}
-                  </strong>
-                  <span className="mt-1 block text-xs leading-relaxed text-muted">
-                    <HighlightText text={item.definition} variant="soft" />
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Step-by-Step Visual Lessons */}
-        <section aria-label="Visual lessons" className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          {chapter.terminology.length > 0 && (
             <div>
-              <span className="font-display text-xs font-semibold text-brand-magenta">
-                Visual Lessons
+              <span className="mb-3 block font-mono text-xs font-bold text-muted">
+                Key Terms To Know
               </span>
-              <h2 className="mt-0.5 font-display text-2xl font-bold text-ink">
-                Learn One Step at a Time
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div
-                role="group"
-                aria-label="Lesson view mode"
-                className="inline-flex rounded-lg border border-border-strong bg-elevated p-0.5"
-              >
-                <button
-                  type="button"
-                  aria-pressed={viewMode === 'step'}
-                  onClick={() => setViewMode('step')}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-display text-xs font-semibold transition-colors cursor-pointer ${
-                    viewMode === 'step'
-                      ? 'bg-dark text-white'
-                      : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  <Layers size={13} aria-hidden="true" />
-                  <span>One by One</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={viewMode === 'all'}
-                  onClick={() => setViewMode('all')}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-display text-xs font-semibold transition-colors cursor-pointer ${
-                    viewMode === 'all'
-                      ? 'bg-dark text-white'
-                      : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  <List size={13} aria-hidden="true" />
-                  <span>View All ({chapter.topics.length})</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {viewMode === 'step' ? (
-            <div className="space-y-4">
-              {/* Clickable Topic Selector Pills */}
-              <div
-                role="tablist"
-                aria-label="Module lessons"
-                className="flex flex-wrap gap-2 rounded-2xl border border-border-subtle bg-surface p-3"
-              >
-                {chapter.topics.map((topic, idx) => {
-                  const selected = idx === safeTopicIdx;
-                  return (
-                    <button
-                      key={topic.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setActiveTopicIdx(idx)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-display text-xs font-semibold transition-colors cursor-pointer ${
-                        selected
-                          ? 'border-brand-magenta bg-brand-magenta text-white'
-                          : 'border-border-strong bg-elevated text-ink hover:border-brand-magenta'
-                      }`}
-                    >
-                      <span className="font-mono text-[11px] tabular-nums opacity-85">
-                        {topic.number}
-                      </span>
-                      <span>{topic.title}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Active Illustrated Lesson Card */}
-              <ContentSection
-                topic={currentTopic}
-                stepLabel={`Lesson ${safeTopicIdx + 1} of ${chapter.topics.length}`}
-              />
-
-              {/* Next / Previous Lesson Step Controls (compact & unobstructed) */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface px-4 py-3 sm:justify-start">
-                <button
-                  type="button"
-                  disabled={isFirstTopic}
-                  onClick={() => setActiveTopicIdx((i) => Math.max(0, i - 1))}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-elevated px-3.5 py-2 font-display text-xs font-semibold text-ink transition-colors hover:border-brand-magenta cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ArrowLeft size={14} aria-hidden="true" />
-                  <span>Previous Lesson</span>
-                </button>
-
-                <span className="px-2 font-mono text-xs font-semibold text-muted tabular-nums">
-                  {safeTopicIdx + 1} / {chapter.topics.length}
-                </span>
-
-                {isLastTopic ? (
-                  <a
-                    href="#try-it-yourself"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-magenta px-4 py-2 font-display text-xs font-semibold text-white no-underline transition-colors hover:bg-brand-magenta-hover"
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {chapter.terminology.map((item) => (
+                  <div
+                    key={item.term}
+                    className="rounded-xl border border-border-subtle bg-elevated p-4 transition-colors hover:border-border-strong"
                   >
-                    <span>Try Interactive Playground</span>
-                    <ArrowDown size={14} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveTopicIdx((i) =>
-                        Math.min(chapter.topics.length - 1, i + 1)
-                      )
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-magenta px-4 py-2 font-display text-xs font-semibold text-white transition-colors hover:bg-brand-magenta-hover cursor-pointer"
-                  >
-                    <span>Next Lesson</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </button>
-                )}
+                    <strong className="block font-display text-sm font-bold text-ink">
+                      {item.term}
+                    </strong>
+                    <span className="mt-1 block text-xs leading-relaxed text-muted">
+                      <HighlightText text={item.definition} variant="soft" />
+                    </span>
+                  </div>
+                ))}
               </div>
-            </div>
-          ) : (
-            <div className="space-y-6">
-              {chapter.topics.map((topic, idx) => (
-                <ContentSection
-                  key={topic.id}
-                  topic={topic}
-                  stepLabel={`Lesson ${idx + 1} of ${chapter.topics.length}`}
-                />
-              ))}
             </div>
           )}
         </section>
 
-        {/* Try It Yourself Interactive Playground */}
-        <section
-          id="try-it-yourself"
-          aria-label={chapter.interactiveTitle}
-          className="scroll-mt-24 border-t border-border-subtle pt-10"
-        >
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        {/* 3. STEP-BY-STEP VISUAL LESSONS */}
+        <section aria-label="Visual lessons" className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border-subtle pb-4">
             <div>
-              <Badge tone="cobalt">Try It Yourself</Badge>
-              <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+              <span className="font-mono text-xs font-bold text-brand-magenta">
+                Lessons
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-bold text-ink">
+                Step-by-Step Guide
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-muted">
+              Lesson {safeTopicIdx + 1} of {chapter.topics.length}
+            </span>
+          </div>
+
+          {/* Lesson Selector Tabs */}
+          <div
+            role="tablist"
+            aria-label="Module lessons"
+            className="flex flex-wrap gap-2"
+          >
+            {chapter.topics.map((topic, idx) => {
+              const selected = idx === safeTopicIdx;
+              return (
+                <button
+                  key={topic.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveTopicIdx(idx)}
+                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors cursor-pointer ${
+                    selected
+                      ? 'border-dark bg-dark text-white'
+                      : 'border-border-subtle bg-elevated text-muted hover:border-border-strong hover:text-ink'
+                  }`}
+                >
+                  <span className="font-mono text-[11px] opacity-75">
+                    {topic.number}
+                  </span>
+                  <span>{topic.title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Lesson Component */}
+          <ContentSection
+            topic={currentTopic}
+            stepLabel={`Lesson ${safeTopicIdx + 1} of ${chapter.topics.length}`}
+          />
+
+          {/* Lesson Stepper Controls */}
+          <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface px-4 py-3">
+            <button
+              type="button"
+              disabled={isFirstTopic}
+              onClick={() => setActiveTopicIdx((i) => Math.max(0, i - 1))}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-elevated px-3.5 py-1.5 font-display text-xs font-semibold text-ink transition-colors hover:border-dark cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+
+            <span className="font-mono text-xs font-medium text-muted tabular-nums">
+              {safeTopicIdx + 1} / {chapter.topics.length}
+            </span>
+
+            {isLastTopic ? (
+              <a
+                href="#interactive-playground"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-dark px-4 py-1.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:bg-brand-magenta"
+              >
+                <span>Jump to Playground</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveTopicIdx((i) =>
+                    Math.min(chapter.topics.length - 1, i + 1)
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg bg-dark px-4 py-1.5 font-display text-xs font-semibold text-white transition-colors hover:bg-brand-magenta cursor-pointer"
+              >
+                <span>Next Lesson</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </section>
+
+        {/* 4. INTERACTIVE PLAYGROUND (CENTERPIECE) */}
+        <section
+          id="interactive-playground"
+          aria-label={chapter.interactiveTitle}
+          className="scroll-mt-24 space-y-5 rounded-2xl border border-border-subtle bg-elevated p-6 sm:p-8"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border-subtle pb-4">
+            <div>
+              <span className="font-mono text-xs font-bold text-brand-magenta">
+                Hands-on Playground
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-bold text-ink">
                 {chapter.interactiveTitle}
               </h2>
-              <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+              <p className="mt-1 text-xs sm:text-sm text-muted font-normal max-w-xl">
                 <HighlightText text={chapter.interactiveInstructions} variant="soft" />
               </p>
             </div>
@@ -331,104 +277,68 @@ export function LearningModule() {
                 to={`/lab?tool=${chapter.linkedLabTool}`}
                 className="font-display text-xs font-semibold text-brand-magenta hover:underline"
               >
-                Open Full Tool in Design Lab &rarr;
+                Open in Design Lab &rarr;
               </Link>
             )}
           </div>
 
-          {renderInteractiveDemo()}
-        </section>
-
-        {/* Quick Practice + Goal Check */}
-        <section
-          aria-label="Quick hands-on practice"
-          className="grid grid-cols-1 gap-6 rounded-2xl border border-border-subtle bg-surface p-6 lg:grid-cols-12"
-        >
-          <div className="lg:col-span-8">
-            <div className="flex items-center gap-2">
-              <ClipboardList size={17} aria-hidden="true" className="text-brand-magenta" />
-              <span className="font-display text-xs font-semibold text-muted-surface">
-                Quick Practice
-              </span>
-            </div>
-            <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-              {chapter.studentActivity.title}
-            </h2>
-            <ol className="mt-3 space-y-2.5 text-sm text-ink">
-              {chapter.studentActivity.instructions.map((step, i) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 rounded-md border border-border-strong bg-elevated px-2 py-0.5 font-display text-xs font-semibold text-muted-surface tabular-nums">
-                    0{i + 1}
-                  </span>
-                  <span>
-                    <HighlightText text={step} variant="soft" />
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="flex flex-col justify-between rounded-xl border border-border-strong bg-elevated p-5 lg:col-span-4">
-            <div>
-              <span className="font-display text-xs font-semibold text-brand-magenta">
-                Goal Check
-              </span>
-              <p className="mt-2 font-display text-base font-bold text-ink">
-                <HighlightText text={chapter.learningCheckpoint} variant="soft" />
-              </p>
-            </div>
-            <div className="mt-4 border-t border-border-subtle pt-3 text-xs font-semibold text-muted">
-              Deliverable:{' '}
-              <HighlightText text={chapter.studentActivity.deliverable} variant="soft" />
-            </div>
+          <div className="pt-2">
+            {renderInteractiveDemo()}
           </div>
         </section>
 
-        {/* 3 Things to Remember */}
+        {/* 5. 3 KEY TAKEAWAYS */}
         <section
-          aria-label="Simple summary points"
-          className="rounded-2xl border border-dark bg-dark p-6 text-white sm:p-8"
+          aria-label="Key Takeaways"
+          className="rounded-2xl border border-dark bg-dark p-6 sm:p-8 text-white"
         >
-          <span className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-brand-orange">
-            <Sparkles size={14} aria-hidden="true" /> Quick Summary
-          </span>
-          <h2 className="mt-2 font-display text-2xl font-bold text-white">
-            3 Takeaways from Module {chapter.number}
+          <div className="flex items-center gap-2">
+            <Sparkles size={15} aria-hidden="true" className="text-brand-orange" />
+            <span className="font-mono text-xs font-bold text-brand-orange">
+              Key Takeaways
+            </span>
+          </div>
+          <h2 className="mt-1 font-display text-2xl font-bold text-white">
+            3 Core Rules to Remember
           </h2>
-          <ul className="mt-4 space-y-3">
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {chapter.keyTakeaways.map((point, index) => (
-              <li key={index} className="flex items-start gap-3 text-sm sm:text-base">
-                <span className="mt-0.5 rounded-md border border-[#2A2928] bg-[#20201F] px-2 py-0.5 font-display text-xs font-semibold text-brand-orange tabular-nums">
+              <div
+                key={index}
+                className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/5 p-4"
+              >
+                <span className="font-mono text-xs font-bold text-brand-orange">
                   0{index + 1}
                 </span>
-                <span className="leading-relaxed text-on-dark-muted">
+                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-neutral-200 font-normal">
                   <HighlightText text={point} variant="dark" />
-                </span>
-              </li>
+                </p>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
-        {/* Quick Check */}
+        {/* 6. QUICK KNOWLEDGE CHECK */}
         <section
-          aria-label="Quick module knowledge check"
+          aria-label="Knowledge check"
           className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8"
         >
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
             <div>
-              <Badge tone="surface">Quick Check</Badge>
-              <h2 className="mt-2 font-display text-2xl font-bold text-ink">
-                Test What You Learned
+              <span className="font-mono text-xs font-bold text-brand-magenta">
+                Knowledge Check
+              </span>
+              <h2 className="mt-1 font-display text-2xl font-bold text-ink">
+                Test Your Understanding
               </h2>
             </div>
-            <Link
-              to="/design-guide"
-              className="inline-flex items-center gap-1 font-display text-xs font-semibold text-brand-magenta hover:underline"
-            >
-              Lihat 3 Core Principles Guide <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+            <p className="text-xs text-muted">
+              Select the best answer to check your intuition.
+            </p>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-6">
             {chapter.miniChecks.map((check, qIdx) => {
               const chosen = savedAnswers[check.id];
               const isAnswered = chosen !== undefined;
@@ -437,19 +347,23 @@ export function LearningModule() {
               return (
                 <div
                   key={check.id}
-                  className="rounded-xl border border-border-subtle bg-elevated p-5"
+                  className="rounded-xl border border-border-subtle bg-elevated p-5 sm:p-6"
                 >
-                  <h3 className="font-display text-base font-bold text-ink sm:text-lg">
-                    {qIdx + 1}. {check.question}
-                  </h3>
-                  <div className="mt-3 space-y-2">
+                  <div className="flex items-start gap-2.5">
+                    <HelpCircle size={16} aria-hidden="true" className="mt-0.5 text-brand-magenta shrink-0" />
+                    <h3 className="font-display text-sm sm:text-base font-bold text-ink">
+                      {qIdx + 1}. {check.question}
+                    </h3>
+                  </div>
+
+                  <div className="mt-4 space-y-2">
                     {check.options.map((opt, optIdx) => {
                       const picked = chosen === optIdx;
                       const right = optIdx === check.correctIndex;
-                      let style = 'bg-canvas border-border-subtle hover:border-brand-magenta hover:bg-elevated';
+                      let style = 'bg-canvas border-border-subtle hover:border-border-strong hover:bg-surface';
                       if (isAnswered) {
-                        if (right) style = 'bg-[#EDF5ED] border-[#C6DEC8] text-[#1F4A24]';
-                        else if (picked) style = 'bg-[#FCECF1] border-[#F2B8CD] text-[#9E1148]';
+                        if (right) style = 'bg-[#EDF5ED] border-[#C6DEC8] text-[#1F4A24] font-semibold';
+                        else if (picked) style = 'bg-[#FCECF1] border-[#F2B8CD] text-[#9E1148] font-semibold';
                       }
 
                       return (
@@ -459,19 +373,20 @@ export function LearningModule() {
                           onClick={() =>
                             recordMiniCheckAnswer(chapter.id, check.id, optIdx)
                           }
-                          className={`block w-full rounded-lg border px-4 py-2.5 text-left text-sm font-medium text-ink transition-colors cursor-pointer ${style}`}
+                          className={`block w-full rounded-lg border px-4 py-2.5 text-left text-xs sm:text-sm transition-colors cursor-pointer ${style}`}
                         >
                           {opt}
                         </button>
                       );
                     })}
                   </div>
+
                   {isAnswered && (
                     <p
                       aria-live="polite"
-                      className="mt-3 rounded-lg border border-border-subtle bg-canvas px-3.5 py-2.5 text-xs leading-relaxed text-muted sm:text-sm"
+                      className="mt-3.5 rounded-lg border border-border-subtle bg-canvas px-4 py-2.5 text-xs leading-relaxed text-muted"
                     >
-                      <strong className="text-ink">{isCorrect ? 'Nice! ' : 'Hint: '}</strong>
+                      <strong className="text-ink">{isCorrect ? 'Correct! ' : 'Explanation: '}</strong>
                       <HighlightText text={check.explanation} variant="soft" />
                     </p>
                   )}
@@ -480,31 +395,30 @@ export function LearningModule() {
             })}
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-strong pt-5">
-            <span className="text-sm font-medium text-muted-surface">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-5">
+            <span className="text-xs text-muted">
               {isCompleted
-                ? 'Module completed and saved in your browser tracker.'
-                : 'Done with this module? Mark complete to continue cleanly.'}
+                ? 'Module completed!'
+                : 'Finished reading and testing? Mark this module complete.'}
             </span>
             <button
               type="button"
               onClick={() => toggleChapterComplete(chapter.id)}
-              className={`inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 font-display text-sm font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-semibold transition-colors cursor-pointer ${
                 isCompleted
                   ? 'border-[#C6DEC8] bg-[#EDF5ED] text-[#1F4A24]'
-                  : 'border-brand-magenta bg-brand-magenta text-white hover:border-brand-magenta-hover hover:bg-brand-magenta-hover'
+                  : 'border-dark bg-dark text-white hover:bg-brand-magenta'
               }`}
             >
-              <CheckCircle2 size={16} aria-hidden="true" />
+              <CheckCircle2 size={14} aria-hidden="true" />
               <span>{isCompleted ? 'Module Completed' : 'Complete Module'}</span>
             </button>
           </div>
         </section>
 
+        {/* 7. PREVIOUS / NEXT MODULE NAVIGATION */}
         <LearningNavigation prev={prev} next={next} />
       </div>
-
-      <WorkshopTipsPopup contextKey={chapter.id} />
     </PageContainer>
   );
 }

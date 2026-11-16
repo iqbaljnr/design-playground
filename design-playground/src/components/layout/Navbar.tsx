@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  Award,
   BookOpen,
   Layers,
   Menu,
@@ -9,8 +8,6 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useLearningStore } from '../../stores/learningStore';
-import { CHAPTERS } from '../../content/modules';
 import { BrandLogoMark } from '../ui/BrandLogoMark';
 
 const NAV_ITEMS = [
@@ -22,7 +19,6 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const completedCount = useLearningStore((s) => s.completedChapters.length);
   const location = useLocation();
 
   useEffect(() => {
@@ -81,17 +77,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            to="/hub"
-            aria-label={`Workshop progress: ${completedCount} of ${CHAPTERS.length} modules completed`}
-            className="hidden items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3 py-1.5 font-display text-xs font-semibold text-ink no-underline transition-colors hover:border-brand-magenta sm:inline-flex"
-          >
-            <Award size={13} aria-hidden="true" className="text-brand-magenta" />
-            <span className="tabular-nums">
-              {completedCount}/{CHAPTERS.length}
-            </span>
-          </Link>
-
           <button
             type="button"
             aria-expanded={menuOpen}
@@ -132,15 +117,6 @@ export function Navbar() {
                 </NavLink>
               );
             })}
-            <div className="pt-2">
-              <Link
-                to="/hub"
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-elevated px-3 py-2 font-display text-xs font-semibold text-ink no-underline"
-              >
-                <Award size={14} aria-hidden="true" className="text-brand-magenta" />
-                <span>Progress ({completedCount}/{CHAPTERS.length})</span>
-              </Link>
-            </div>
           </nav>
         </div>
       )}

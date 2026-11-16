@@ -14,7 +14,7 @@ const MARK_VARIANT_CLASSES: Record<HighlightVariant, string> = {
   soft: 'font-semibold text-ink',
   tint: 'font-semibold text-ink',
   mint: 'font-semibold text-ink',
-  dark: 'font-semibold text-ink',
+  dark: 'font-semibold text-white',
 };
 
 export function stripHighlights(text: string): string {

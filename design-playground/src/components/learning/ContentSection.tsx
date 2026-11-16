@@ -11,11 +11,12 @@ export function ContentSection({ topic, stepLabel }: ContentSectionProps) {
   return (
     <article
       id={topic.id}
-      className="rounded-2xl border border-border-subtle bg-elevated p-5 sm:p-7"
+      className="rounded-2xl border border-border-subtle bg-elevated p-6 sm:p-8 transition-colors"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-4">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <span className="rounded-md bg-surface px-2.5 py-0.5 font-display text-xs font-semibold text-brand-magenta tabular-nums">
+      {/* Lesson Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+        <div className="flex items-center gap-2.5">
+          <span className="rounded-md bg-surface px-2.5 py-0.5 font-mono text-xs font-bold text-brand-magenta">
             Lesson {topic.number}
           </span>
           <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
@@ -23,67 +24,74 @@ export function ContentSection({ topic, stepLabel }: ContentSectionProps) {
           </h3>
         </div>
         {stepLabel && (
-          <span className="font-mono text-xs font-semibold text-muted tabular-nums">
+          <span className="font-mono text-xs text-muted tabular-nums">
             {stepLabel}
           </span>
         )}
       </div>
 
-      {/* 1. Simple 1-sentence core takeaway */}
-      <p className="mt-4 font-display text-base font-bold leading-snug text-ink sm:text-lg">
-        <HighlightText text={topic.summary} variant="soft" />
-      </p>
+      {/* 1. Core Rule / Plain-Language Statement */}
+      <div className="mt-5">
+        <p className="font-display text-base font-semibold leading-relaxed text-ink sm:text-lg">
+          <HighlightText text={topic.summary} variant="soft" />
+        </p>
+      </div>
 
-      {/* 2. Visual-first illustration / comparison */}
+      {/* 2. Visual Illustration / Diagram */}
       {topic.diagram && (
-        <div className="mt-4">
+        <div className="mt-6 overflow-hidden rounded-xl border border-border-subtle bg-canvas/60 p-4 sm:p-5">
           <TopicDiagram kind={topic.diagram} />
         </div>
       )}
 
-      {/* 3. Optional Before / After comparison */}
+      {/* 3. Before vs After Comparison */}
       {topic.beforeAfter && (
-        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          <div className="rounded-xl border border-[#F0B4C7] bg-[#FCECF1] p-4">
-            <span className="inline-block rounded-full bg-elevated px-2.5 py-0.5 font-display text-xs font-semibold text-[#9E1148]">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-border-subtle bg-[#FAF7F7] p-4 sm:p-5">
+            <span className="inline-block rounded-full border border-border-subtle bg-elevated px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#9E1148]">
               BEFORE · {topic.beforeAfter.beforeTitle}
             </span>
-            <p className="mt-2 text-xs leading-relaxed text-ink">
-              <HighlightText text={topic.beforeAfter.beforeNote} variant="tint" />
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-ink font-medium">
+              <HighlightText text={topic.beforeAfter.beforeNote} variant="soft" />
             </p>
           </div>
-          <div className="rounded-xl border border-[#C6DEC8] bg-[#EDF5ED] p-4">
-            <span className="inline-block rounded-full bg-elevated px-2.5 py-0.5 font-display text-xs font-semibold text-[#1F4A24]">
+          <div className="rounded-xl border border-border-subtle bg-[#F6F9F6] p-4 sm:p-5">
+            <span className="inline-block rounded-full border border-border-subtle bg-elevated px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#1F4A24]">
               AFTER · {topic.beforeAfter.afterTitle}
             </span>
-            <p className="mt-2 text-xs leading-relaxed text-ink">
-              <HighlightText text={topic.beforeAfter.afterNote} variant="mint" />
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-ink font-medium">
+              <HighlightText text={topic.beforeAfter.afterNote} variant="soft" />
             </p>
           </div>
         </div>
       )}
 
-      {/* 4. Bite-size tips + real-life example side-by-side */}
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-        <ul className="space-y-2.5 text-sm leading-relaxed text-ink lg:col-span-7">
-          {topic.details.map((tip, index) => (
-            <li key={index} className="flex items-start gap-2.5">
-              <span
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"
-              />
-              <span>
-                <HighlightText text={tip} variant="soft" />
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="rounded-xl border-l-2 border-brand-magenta bg-surface px-4 py-3 text-xs sm:text-sm lg:col-span-5">
-          <span className="block font-display text-xs font-bold text-ink">
-            Real-Life Example
+      {/* 4. Bite-Sized Key Points & Everyday Relatable Example */}
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-7">
+          <span className="block font-mono text-xs font-bold text-muted mb-2">
+            Key Principles
           </span>
-          <p className="mt-1 leading-relaxed text-muted-surface">
+          <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-ink">
+            {topic.details.map((tip, index) => (
+              <li key={index} className="flex items-start gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"
+                />
+                <span>
+                  <HighlightText text={tip} variant="soft" />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-xl border border-border-subtle bg-surface p-4 text-xs sm:text-sm lg:col-span-5">
+          <span className="block font-display text-xs font-bold text-ink">
+            Everyday Example
+          </span>
+          <p className="mt-1.5 leading-relaxed text-muted font-normal">
             <HighlightText text={topic.exampleNote} variant="soft" />
           </p>
         </div>

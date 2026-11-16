@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import type { Chapter } from '../../types/curriculum';
-import { Badge } from '../ui/Badge';
 import { HighlightText } from '../ui/HighlightText';
 
 interface ChapterHeaderProps {
@@ -17,63 +16,59 @@ export function ChapterHeader({
 }: ChapterHeaderProps) {
   return (
     <section className="border-b border-border-subtle bg-surface">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-5 flex flex-wrap items-center gap-2 font-display text-xs font-medium text-muted-surface"
-        >
-          <Link to="/hub" className="text-ink no-underline hover:underline">
-            Learning Hub
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+        {/* Back Link */}
+        <div className="mb-4">
+          <Link
+            to="/hub"
+            className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-muted hover:text-ink transition-colors no-underline"
+          >
+            <ArrowLeft size={13} aria-hidden="true" />
+            <span>All Modules</span>
           </Link>
-          <ChevronRight size={13} aria-hidden="true" className="text-muted-surface" />
-          <span>{chapter.phaseLabel}</span>
-          <ChevronRight size={13} aria-hidden="true" className="text-muted-surface" />
-          <span className="tabular-nums font-semibold text-brand-magenta">Module {chapter.number}</span>
-        </nav>
+        </div>
 
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <Badge tone="dark">MODULE {chapter.number}</Badge>
-              <span className="inline-flex items-center gap-1 rounded-full border border-border-strong bg-elevated px-3 py-0.5 font-display text-xs font-medium text-muted tabular-nums">
-                {chapter.topics.length} lessons + activity
+        {/* Title & Metadata */}
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <div className="mb-2.5 flex items-center gap-2">
+              <span className="font-mono text-xs font-bold text-brand-magenta">
+                Module {chapter.number}
+              </span>
+              <span className="text-border-strong" aria-hidden="true">·</span>
+              <span className="font-mono text-xs text-muted">
+                {chapter.durationMinutes} min read
+              </span>
+              <span className="text-border-strong" aria-hidden="true">·</span>
+              <span className="font-mono text-xs text-muted">
+                {chapter.topics.length} Lessons
               </span>
             </div>
 
-            <h1 className="font-display text-3xl font-bold leading-[1.06] tracking-tight text-ink sm:text-5xl">
+            <h1 className="font-editorial-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.08] tracking-[-0.02em] text-ink">
               {chapter.title}
             </h1>
 
-            <p className="mt-3 text-base leading-relaxed text-muted-surface sm:text-lg">
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-muted font-normal max-w-xl">
               <HighlightText text={chapter.subtitle} variant="soft" />
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center">
+          {/* Simple Complete Action */}
+          <div className="shrink-0">
             <button
               type="button"
               onClick={onToggleComplete}
-              className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg border px-5 py-2.5 font-display text-sm font-semibold cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-display text-xs font-semibold transition-colors cursor-pointer ${
                 isCompleted
                   ? 'border-[#C6DEC8] bg-[#EDF5ED] text-[#1F4A24]'
-                  : 'border-dark bg-dark text-white hover:bg-[#2A2928]'
+                  : 'border-border-strong bg-elevated text-ink hover:border-dark'
               }`}
             >
-              <CheckCircle2 size={16} aria-hidden="true" />
-              <span>
-                {isCompleted ? 'Completed (Click to Undo)' : 'Mark Module Complete'}
-              </span>
+              <CheckCircle2 size={14} aria-hidden="true" className={isCompleted ? 'text-[#1F4A24]' : 'text-muted'} />
+              <span>{isCompleted ? 'Completed' : 'Mark Complete'}</span>
             </button>
           </div>
-        </div>
-
-        <div className="mt-7 rounded-xl border border-border-subtle bg-elevated p-5">
-          <span className="block font-display text-xs font-semibold text-brand-magenta">
-            What You Will Learn
-          </span>
-          <p className="mt-1 font-display text-base font-semibold text-ink sm:text-lg">
-            <HighlightText text={chapter.learningObjective} variant="soft" />
-          </p>
         </div>
       </div>
     </section>
