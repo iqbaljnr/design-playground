@@ -27,15 +27,35 @@ export interface SpatialFrame {
   customVisual?: () => React.ReactNode;
 }
 
+export interface SyncedCameraState {
+  camX: number;
+  camY: number;
+  camZ: number;
+  lookX: number;
+  lookY: number;
+  lookZ: number;
+  roll: number;
+  fov: number;
+}
+
+export interface SyncedCardWorld {
+  wx: number;
+  wy: number;
+  wz: number;
+  rotY: number;
+  widthM: number;
+  heightM: number;
+  scale: number;
+  opacity: number;
+}
+
 export interface RoomSyncState {
   position: number;
   velocity: number;
   hoveredIndex: number | null;
-  tiltX: number;
-  tiltY: number;
-  panX: number;
   scrollProgress: number;
-  cardWorldOffsets: Array<{ x: number; z: number; opacity: number }>;
+  camera: SyncedCameraState;
+  cards: SyncedCardWorld[];
 }
 
 // 11 Curved Cylindrical Frames spanning the full screen amphitheater curve

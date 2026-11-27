@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
   Compass,
   FlaskConical,
   Layers,
@@ -30,104 +29,69 @@ export function LearningHub() {
 
   return (
     <PageContainer>
-      {/* 1. EDITORIAL LEARNING PATH HEADER */}
-      <section className="border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-1 text-xs font-semibold text-ink shadow-2xs">
-                <BookOpen size={13} className="text-brand-magenta" aria-hidden="true" />
-                <span className="font-mono">02 — LEARN</span>
-                <span className="text-border-strong" aria-hidden="true">·</span>
-                <span className="text-muted">Understand · Build knowledge</span>
+      {/* 1. CLEAN MINIMALIST LEARNING HEADER (MATCHES PAGE CANVAS) */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 lg:px-8 lg:pt-14 lg:pb-10 border-b border-border-subtle">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <h1 className="font-poppins text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+              Learning Path
+            </h1>
+
+            <p className="mt-2.5 font-sans text-sm sm:text-[15px] leading-[1.6] text-ink/75">
+              Seven clear steps from visual fundamentals to building real interfaces in Figma.
+            </p>
+
+            {/* Simple Domain Jump Links */}
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <a
+                href="#domain-foundation"
+                className="rounded-full bg-surface px-4 py-1.5 font-display text-xs font-semibold text-ink no-underline hover:bg-dark hover:text-white transition-colors"
+              >
+                Visual Foundations
+              </a>
+              <a
+                href="#domain-engineering"
+                className="rounded-full bg-surface px-4 py-1.5 font-display text-xs font-semibold text-ink no-underline hover:bg-dark hover:text-white transition-colors"
+              >
+                Interface Engineering
+              </a>
+            </div>
+          </div>
+
+          {/* Quiet Progress + Single Primary CTA */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:pb-0.5">
+            <div className="min-w-[170px]">
+              <div className="flex items-center justify-between text-xs font-medium text-muted mb-1.5">
+                <span>Progress</span>
+                <span className="font-semibold text-ink tabular-nums">
+                  {completedChapters.length}/{CHAPTERS.length}
+                </span>
               </div>
-
-              <h1 className="mt-4 font-poppins text-3xl sm:text-4xl lg:text-[2.95rem] font-bold leading-[1.09] tracking-[-0.032em] text-ink">
-                A curated learning path from seeing to structuring.
-              </h1>
-
-              <p className="mt-3.5 font-sans text-sm sm:text-[15px] leading-[1.68] text-muted-surface max-w-xl">
-                Seven connected steps organized into two progressive domains — starting with how human eyes read visual order, then translating that craft into responsive Figma systems.
-              </p>
-
-              {/* Quick Domain Jump Pills */}
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <a
-                  href="#domain-foundation"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3.5 py-1.5 font-mono text-xs font-semibold text-ink no-underline hover:border-brand-magenta hover:text-brand-magenta transition-colors"
-                >
-                  <span>01 / Visual Foundations</span>
-                  <span className="text-muted">M01–M05</span>
-                </a>
-                <a
-                  href="#domain-engineering"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3.5 py-1.5 font-mono text-xs font-semibold text-ink no-underline hover:border-brand-magenta hover:text-brand-magenta transition-colors"
-                >
-                  <span>02 / Interface Engineering</span>
-                  <span className="text-muted">M06–M07</span>
-                </a>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface">
+                <div
+                  className="h-full rounded-full bg-brand-magenta transition-[width] duration-300"
+                  style={{ width: `${Math.max(completionPct, 4)}%` }}
+                />
               </div>
             </div>
 
-            {/* Minimal Progression Passport Card */}
-            <div className="w-full lg:max-w-sm rounded-3xl border border-border-subtle bg-elevated p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold text-brand-magenta">
-                  PATH PROGRESSION
-                </span>
-                <span className="font-mono text-xs font-bold text-ink tabular-nums">
-                  {completedChapters.length} / {CHAPTERS.length} Milestones
-                </span>
-              </div>
-
-              {/* 7-Step Connected Milestone Bar */}
-              <div className="grid grid-cols-7 gap-1.5" aria-label="7-step learning path progress">
-                {CHAPTERS.map((ch) => {
-                  const isDone = completedChapters.includes(ch.id);
-                  const isCurr = nextChapter.id === ch.id;
-                  return (
-                    <Link
-                      key={ch.id}
-                      to={`/learn/${ch.id}`}
-                      title={`M${ch.number}: ${ch.title}`}
-                      className={`h-2.5 rounded-full transition-colors ${
-                        isDone
-                          ? 'bg-emerald-500'
-                          : isCurr
-                          ? 'bg-brand-magenta'
-                          : 'bg-surface border border-border-subtle hover:border-brand-magenta'
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center justify-between gap-3 pt-1">
-                <div className="min-w-0">
-                  <span className="font-mono text-[10px] text-muted block">
-                    {completedChapters.length === CHAPTERS.length
-                      ? 'ALL MILESTONES COMPLETED'
-                      : `NEXT STEP · M${nextChapter.number}`}
-                  </span>
-                  <p className="font-display text-sm font-bold text-ink truncate">
-                    {nextChapter.title}
-                  </p>
-                </div>
-                <Link
-                  to={`/learn/${nextChapter.id}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-dark px-4 py-2 font-display text-xs font-semibold text-white no-underline hover:bg-brand-magenta transition-colors"
-                >
-                  <span>{completionPct === 0 ? 'Start Path' : 'Continue'}</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+            <Link
+              to={`/learn/${nextChapter.id}`}
+              className="btn-press inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-dark px-5 py-2.5 font-display text-xs sm:text-sm font-semibold text-white no-underline hover:bg-brand-magenta transition-colors"
+            >
+              <span>
+                {completionPct === 0
+                  ? 'Start Module 01'
+                  : `Continue M${nextChapter.number}`}
+              </span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 2. TWO-DOMAIN LEARNING PATH */}
-      <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         {/* DOMAIN 01: LEARNING PATH / 01 FOUNDATION */}
         <section id="domain-foundation" aria-labelledby="domain-01-heading">
           <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border-subtle pb-5">

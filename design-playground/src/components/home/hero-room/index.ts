@@ -10,8 +10,8 @@ export {
 export {
   STORY_ACTS,
   getInterpolatedCamera,
-  getBlendedCardPose,
+  getBlendedCardWorldPose,
   type StoryActContent,
   type StoryActCamera,
-  type CardPose3D,
+  type CardWorldPose,
 } from './storyScenes';

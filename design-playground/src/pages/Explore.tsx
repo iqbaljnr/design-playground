@@ -34,19 +34,6 @@ export function Explore() {
     if (randomItem) setSelectedStudyId(randomItem.id);
   };
 
-  const handlePrev = () => {
-    if (filteredStudies.length === 0) return;
-    const prevIdx =
-      (selectedIndex - 1 + filteredStudies.length) % filteredStudies.length;
-    setSelectedStudyId(filteredStudies[prevIdx].id);
-  };
-
-  const handleNext = () => {
-    if (filteredStudies.length === 0) return;
-    const nextIdx = (selectedIndex + 1) % filteredStudies.length;
-    setSelectedStudyId(filteredStudies[nextIdx].id);
-  };
-
   return (
     <PageContainer>
       {/* 1. COMPACT DISCOVERY FILTER HEADER (VISUAL WATERFALL STARTS HIGH) */}
@@ -136,16 +123,11 @@ export function Explore() {
                 onClick={() => setSelectedStudyId(study.id)}
                 className="group block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-magenta rounded-2xl"
               >
-                {/* Pure Visual Tile (No outer white card padding/border clutter) */}
+                {/* Pure Visual Tile (No outer card padding or number clutter) */}
                 <div
                   className={`relative w-full overflow-hidden rounded-2xl border border-black/8 bg-elevated ${study.aspectClass}`}
                 >
                   <ExploreSpecimenVisual study={study} interactive />
-
-                  {/* Subtle Top-Left Counter Tag (matching Pinterest carousel indicator) */}
-                  <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 rounded-full bg-black/65 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
-                    {study.index}/{EXPLORE_STUDIES.length}
-                  </span>
 
                   {/* Hover Dark Scrim + Inspect Pill */}
                   <div className="pointer-events-none absolute inset-0 z-10 bg-black/25 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
@@ -184,8 +166,6 @@ export function Explore() {
         <ExploreBreakdownModal
           study={activeStudy}
           onClose={() => setSelectedStudyId(null)}
-          onPrev={handlePrev}
-          onNext={handleNext}
         />
       )}
     </PageContainer>

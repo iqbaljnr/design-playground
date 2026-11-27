@@ -4,7 +4,11 @@ import {
   SPATIAL_FRAMES,
   type RoomSyncState,
 } from './spatialFrames';
-import { getInterpolatedCamera } from './storyScenes';
+import {
+  AMPHI_CENTER_Z_M,
+  AMPHI_RADIUS_M,
+  STUDIO_FLOOR_Y,
+} from './storyScenes';
 
 interface VastRoomCanvasProps {
   syncRef: React.MutableRefObject<RoomSyncState>;
@@ -87,9 +91,7 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
     scene.fog = new THREE.FogExp2(BG_HEX, 0.022);
 
     const camera = new THREE.PerspectiveCamera(48, initW / initH, 0.1, 140);
-    const BASE_CAM_Y = 1.15;
-    const BASE_CAM_Z = 9.4;
-    camera.position.set(0, BASE_CAM_Y, BASE_CAM_Z);
+    camera.position.set(0, 1.38, 10.2);
 
     // 1. STUDIO LIGHTING ARCHITECTURE (Balanced so walls & pillars show real 3D shading)
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.05);
@@ -103,10 +105,14 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
     keyDirLight.position.set(6, 12, 8);
     scene.add(keyDirLight);
 
-    // Subtle signature Royal Violet (#684AFF) ambient studio glow inside the gallery bay
-    const violetPoolLight = new THREE.PointLight(0x684aff, 4.5, 28, 1.5);
-    violetPoolLight.position.set(0, 2.2, -3.5);
+    // Subtle signature Royal Violet (#684AFF) & Warm Amber studio pool lights inside the gallery bay
+    const violetPoolLight = new THREE.PointLight(0x684aff, 6.0, 32, 1.45);
+    violetPoolLight.position.set(-2.0, 1.8, -2.5);
     scene.add(violetPoolLight);
+
+    const amberPoolLight = new THREE.PointLight(0xff8a3d, 3.2, 26, 1.6);
+    amberPoolLight.position.set(4.5, 1.4, -4.5);
+    scene.add(amberPoolLight);
 
     const disposables: Array<{ dispose: () => void }> = [];
     const track = <T extends { dispose: () => void }>(item: T): T => {
@@ -114,7 +120,7 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
       return item;
     };
 
-    const FLOOR_Y = -1.65;
+    const FLOOR_Y = STUDIO_FLOOR_Y;
 
     // 2. VAST ARCHITECTURAL FLOOR + MULTI-SCALE PERSPECTIVE GRID
     const floorGeo = track(new THREE.PlaneGeometry(140, 140));
@@ -161,13 +167,13 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
     // Soft studio ambient skylight pool on floor
     const floorPoolTex = track(
       createRadialTexture(
-        'rgba(104, 74, 255, 0.16)',
-        'rgba(104, 74, 255, 0.055)',
+        'rgba(104, 74, 255, 0.22)',
+        'rgba(104, 74, 255, 0.08)',
         'rgba(104, 74, 255, 0)',
         512
       )
     );
-    const floorPoolGeo = track(new THREE.PlaneGeometry(24, 18));
+    const floorPoolGeo = track(new THREE.PlaneGeometry(26, 20));
     const floorPoolMat = track(
       new THREE.MeshBasicMaterial({
         map: floorPoolTex,
@@ -177,43 +183,53 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
     );
     const floorPoolMesh = new THREE.Mesh(floorPoolGeo, floorPoolMat);
     floorPoolMesh.rotation.x = -Math.PI / 2;
-    floorPoolMesh.position.set(0, FLOOR_Y + 0.012, -2.5);
+    floorPoolMesh.position.set(0, FLOOR_Y + 0.012, -2.0);
     scene.add(floorPoolMesh);
 
-    // Architectural concentric floor stage ring anchored beneath the amphitheater
-    const stageRingGeo = track(new THREE.RingGeometry(4.45, 4.49, 96));
+    // Architectural concentric floor stage datum arc anchored directly under the 3D card amphitheater
+    const stageRingGeo = track(
+      new THREE.RingGeometry(AMPHI_RADIUS_M - 0.025, AMPHI_RADIUS_M + 0.015, 128)
+    );
     const stageRingMat = track(
       new THREE.MeshBasicMaterial({
         color: 0x684aff,
         transparent: true,
-        opacity: 0.22,
+        opacity: 0.26,
         side: THREE.DoubleSide,
         depthWrite: false,
       })
     );
     const stageRing = new THREE.Mesh(stageRingGeo, stageRingMat);
     stageRing.rotation.x = -Math.PI / 2;
-    stageRing.position.set(0, FLOOR_Y + 0.016, 1.2);
+    stageRing.position.set(0, FLOOR_Y + 0.014, AMPHI_CENTER_Z_M);
     scene.add(stageRing);
 
-    // Dual living ambient studio light washes on the far wall / horizon
+    // Dual living ambient studio light washes on the mid & far gallery bays
     const violetWashTex = track(
       createRadialTexture(
-        'rgba(104, 74, 255, 0.16)',
-        'rgba(104, 74, 255, 0.055)',
+        'rgba(104, 74, 255, 0.22)',
+        'rgba(104, 74, 255, 0.08)',
         'rgba(104, 74, 255, 0)',
         512
       )
     );
     const amberWashTex = track(
       createRadialTexture(
-        'rgba(255, 138, 61, 0.12)',
-        'rgba(255, 138, 61, 0.035)',
+        'rgba(255, 138, 61, 0.16)',
+        'rgba(255, 138, 61, 0.055)',
         'rgba(255, 138, 61, 0)',
         512
       )
     );
-    const washGeo = track(new THREE.PlaneGeometry(22, 14));
+    const horizonMistTex = track(
+      createRadialTexture(
+        'rgba(124, 98, 255, 0.14)',
+        'rgba(255, 138, 61, 0.045)',
+        'rgba(252, 252, 252, 0)',
+        512
+      )
+    );
+    const washGeo = track(new THREE.PlaneGeometry(24, 15));
     const violetWashMat = track(
       new THREE.MeshBasicMaterial({
         map: violetWashTex,
@@ -228,13 +244,44 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
         depthWrite: false,
       })
     );
+    const horizonMistMat = track(
+      new THREE.MeshBasicMaterial({
+        map: horizonMistTex,
+        transparent: true,
+        depthWrite: false,
+      })
+    );
     const violetWash = new THREE.Mesh(washGeo, violetWashMat);
-    violetWash.position.set(-5.8, 1.9, -15.5);
+    violetWash.position.set(-5.4, 1.35, -12.5);
     scene.add(violetWash);
 
     const amberWash = new THREE.Mesh(washGeo, amberWashMat);
-    amberWash.position.set(6.2, 1.4, -17.5);
+    amberWash.position.set(5.8, 0.9, -14.5);
     scene.add(amberWash);
+
+    const horizonMist = new THREE.Mesh(track(new THREE.PlaneGeometry(28, 12)), horizonMistMat);
+    horizonMist.position.set(0, -0.35, -8.5);
+    scene.add(horizonMist);
+
+    // Subtle upper daylight diffuser plane behind hero header band so dark ink typography reads crisply
+    const headerVeilTex = track(
+      createRadialTexture(
+        'rgba(252, 252, 252, 0.92)',
+        'rgba(252, 252, 252, 0.55)',
+        'rgba(252, 252, 252, 0)',
+        256
+      )
+    );
+    const headerVeilMat = track(
+      new THREE.MeshBasicMaterial({
+        map: headerVeilTex,
+        transparent: true,
+        depthWrite: false,
+      })
+    );
+    const headerVeil = new THREE.Mesh(track(new THREE.PlaneGeometry(22, 6.2)), headerVeilMat);
+    headerVeil.position.set(0, 3.35, -2.5);
+    scene.add(headerVeil);
 
     // 3. VAST ROOM ENCLOSURE: ARCHITECTURAL SIDE WALLS, COLONNADE PILASTERS & CEILING RIBS
     const ROOM_HALF_W = 12.2;
@@ -244,7 +291,7 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
 
     const wallMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0xeaebef,
+        color: 0xf1f2f6,
         roughness: 0.9,
         metalness: 0.02,
       })
@@ -258,16 +305,16 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
     );
     const edgeLineMat = track(
       new THREE.LineBasicMaterial({
-        color: 0xbac0ce,
+        color: 0xc8cddb,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.44,
       })
     );
     const trimMat = track(
       new THREE.MeshBasicMaterial({
-        color: 0x0a0a0a,
+        color: 0x684aff,
         transparent: true,
-        opacity: 0.14,
+        opacity: 0.24,
       })
     );
 
@@ -366,38 +413,63 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
       scene.add(trim);
     });
 
-    // 4. SYNCHRONIZED 3D FLOOR CONTACT SHADOWS & HOVER ACCENT UNDER EACH CARD
-    const shadowTex = track(
+    // 4. SYNCHRONIZED DUAL-LAYER 3D FLOOR CONTACT SHADOWS & HOVER BOUNCE AURA
+    const umbraTex = track(
       createRadialTexture(
-        'rgba(10, 10, 10, 0.14)',
-        'rgba(10, 10, 10, 0.045)',
+        'rgba(10, 10, 10, 0.24)',
+        'rgba(10, 10, 10, 0.08)',
+        'rgba(10, 10, 10, 0)',
+        128
+      )
+    );
+    const penumbraTex = track(
+      createRadialTexture(
+        'rgba(10, 10, 10, 0.11)',
+        'rgba(10, 10, 10, 0.035)',
         'rgba(10, 10, 10, 0)',
         128
       )
     );
     const hoverAuraTex = track(
       createRadialTexture(
-        'rgba(104, 74, 255, 0.24)',
+        'rgba(104, 74, 255, 0.26)',
         'rgba(104, 74, 255, 0.08)',
         'rgba(104, 74, 255, 0)',
         128
       )
     );
-    const shadowGeo = track(new THREE.PlaneGeometry(1.7, 0.95));
+    const unitPlaneGeo = track(new THREE.PlaneGeometry(1, 1));
 
     const cardShadows = SPATIAL_FRAMES.map(() => {
-      const sMat = track(
+      const group = new THREE.Group();
+      group.position.y = FLOOR_Y + 0.016;
+      scene.add(group);
+
+      const pMat = track(
         new THREE.MeshBasicMaterial({
-          map: shadowTex,
+          map: penumbraTex,
+          transparent: true,
+          depthWrite: false,
+          opacity: 0.8,
+        })
+      );
+      const penumbra = new THREE.Mesh(unitPlaneGeo, pMat);
+      penumbra.rotation.x = -Math.PI / 2;
+      penumbra.position.set(-0.08, 0, -0.14);
+      group.add(penumbra);
+
+      const uMat = track(
+        new THREE.MeshBasicMaterial({
+          map: umbraTex,
           transparent: true,
           depthWrite: false,
           opacity: 0.9,
         })
       );
-      const mesh = new THREE.Mesh(shadowGeo, sMat);
-      mesh.rotation.x = -Math.PI / 2;
-      mesh.position.y = FLOOR_Y + 0.018;
-      scene.add(mesh);
+      const umbra = new THREE.Mesh(unitPlaneGeo, uMat);
+      umbra.rotation.x = -Math.PI / 2;
+      umbra.position.set(-0.04, 0.002, -0.06);
+      group.add(umbra);
 
       const hMat = track(
         new THREE.MeshBasicMaterial({
@@ -407,16 +479,35 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
           opacity: 0,
         })
       );
-      const aura = new THREE.Mesh(shadowGeo, hMat);
+      const aura = new THREE.Mesh(unitPlaneGeo, hMat);
       aura.rotation.x = -Math.PI / 2;
-      aura.position.y = FLOOR_Y + 0.022;
-      scene.add(aura);
+      aura.position.set(0, 0.004, 0);
+      group.add(aura);
 
-      return { mesh, sMat, aura, hMat };
+      return { group, penumbra, pMat, umbra, uMat, aura, hMat };
+    });
+
+    // Subtle suspended architectural depth rings along far gallery bays
+    const haloRingGeo = track(new THREE.RingGeometry(3.2, 3.24, 96));
+    const haloRingMat = track(
+      new THREE.MeshBasicMaterial({
+        color: 0x684aff,
+        transparent: true,
+        opacity: 0.16,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    const haloRings = [-7.5, -15.0, -23.0].map((zDepth, idx) => {
+      const ring = new THREE.Mesh(haloRingGeo, haloRingMat);
+      ring.position.set(idx === 1 ? 1.2 : idx === 2 ? -0.9 : 0, 0.55 + idx * 0.35, zDepth);
+      ring.scale.setScalar(1 + idx * 0.35);
+      scene.add(ring);
+      return { ring, baseY: ring.position.y, phase: idx * 1.4 };
     });
 
     // 5. MULTI-DEPTH FLOATING 3D ATMOSPHERIC DUST MOTES
-    const PARTICLE_COUNT = 96;
+    const PARTICLE_COUNT = 128;
     const positions = new Float32Array(PARTICLE_COUNT * 3);
     const colors = new Float32Array(PARTICLE_COUNT * 3);
     const baseData: Array<{
@@ -476,11 +567,11 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
     );
     const particleMat = track(
       new THREE.PointsMaterial({
-        size: 0.2,
+        size: 0.24,
         map: particleTex,
         vertexColors: true,
         transparent: true,
-        opacity: 0.48,
+        opacity: 0.62,
         depthWrite: false,
         sizeAttenuation: true,
       })
@@ -499,19 +590,9 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(host);
 
-    // 7. HARDWARE-ACCELERATED RENDER LOOP
+    // 7. HARDWARE-ACCELERATED RENDER LOOP (1:1 Lockstep with DOM 3D Cards)
     let rafId = 0;
     let time = 0;
-    let smoothCamX = 0;
-    let smoothCamY = BASE_CAM_Y;
-    let smoothCamZ = BASE_CAM_Z;
-    let smoothLookX = 0;
-    let smoothLookY = 0.45;
-    let smoothLookZ = -10;
-    let smoothRoll = 0;
-    let smoothFov = 48;
-
-    const WORLD_SCALE = 0.0085; // Maps DOM amphitheater pixels into Three.js meters
     const N = SPATIAL_FRAMES.length;
 
     const renderFrame = () => {
@@ -520,74 +601,79 @@ export function VastRoomCanvas({ syncRef }: VastRoomCanvasProps) {
       }
 
       const sync = syncRef.current;
-      const rawScroll = prefersReducedMotion ? 0 : sync.scrollProgress;
-      const camTarget = getInterpolatedCamera(rawScroll);
+      const cam = sync.camera;
 
-      // Smooth interactive 3D camera rig + 6-act scrollytelling choreography
-      const targetCamX = sync.panX * 0.036 + camTarget.camX;
-      const targetCamY = camTarget.camY - sync.tiltY * 0.14;
-      const targetCamZ = camTarget.camZ;
-      const targetLookX = -sync.panX * 0.022 + camTarget.lookX;
-      const targetLookY = camTarget.lookY + sync.tiltY * 0.12;
-      const targetLookZ = camTarget.lookZ;
-      const targetRoll =
-        Math.max(-0.035, Math.min(0.035, -sync.velocity * 0.16)) +
-        camTarget.roll;
-      const targetFov = camTarget.fov;
-
-      smoothCamX += (targetCamX - smoothCamX) * 0.08;
-      smoothCamY += (targetCamY - smoothCamY) * 0.08;
-      smoothCamZ += (targetCamZ - smoothCamZ) * 0.08;
-      smoothLookX += (targetLookX - smoothLookX) * 0.08;
-      smoothLookY += (targetLookY - smoothLookY) * 0.08;
-      smoothLookZ += (targetLookZ - smoothLookZ) * 0.08;
-      smoothRoll += (targetRoll - smoothRoll) * 0.1;
-      smoothFov += (targetFov - smoothFov) * 0.08;
-
-      if (Math.abs(camera.fov - smoothFov) > 0.02) {
-        camera.fov = smoothFov;
+      if (Math.abs(camera.fov - cam.fov) > 0.01) {
+        camera.fov = cam.fov;
         camera.updateProjectionMatrix();
       }
 
-      camera.position.set(smoothCamX, smoothCamY, smoothCamZ);
-      camera.lookAt(smoothLookX, smoothLookY, smoothLookZ);
-      camera.rotation.z += smoothRoll;
+      camera.position.set(cam.camX, cam.camY, cam.camZ);
+      camera.lookAt(cam.lookX, cam.lookY, cam.lookZ);
+      camera.rotation.z += cam.roll;
 
-      // Update ambient studio light pools gently
-      violetPoolLight.position.x = smoothCamX * 0.45;
-      violetWash.position.x = -5.8 + Math.sin(time * 0.4) * 0.9 - smoothCamX * 0.25;
-      violetWash.position.y = 1.9 + Math.cos(time * 0.32) * 0.45;
-      amberWash.position.x = 6.2 + Math.cos(time * 0.36) * 0.9 - smoothCamX * 0.25;
-      amberWash.position.y = 1.4 + Math.sin(time * 0.28) * 0.4;
-      stageRingMat.opacity = 0.18 + Math.sin(time * 0.8) * 0.04;
+      // Update living ambient studio light pools & depth rings gently
+      violetPoolLight.position.x = cam.camX * 0.45 + Math.sin(time * 0.5) * 0.8;
+      amberPoolLight.position.x = 4.5 - cam.camX * 0.3 + Math.cos(time * 0.42) * 0.6;
+      violetWash.position.x = -5.4 + Math.sin(time * 0.48) * 1.35 - cam.camX * 0.28;
+      violetWash.position.y = 1.35 + Math.cos(time * 0.38) * 0.6;
+      amberWash.position.x = 5.8 + Math.cos(time * 0.44) * 1.35 - cam.camX * 0.28;
+      amberWash.position.y = 0.9 + Math.sin(time * 0.34) * 0.55;
+      horizonMist.position.x = Math.sin(time * 0.3) * 1.8 - cam.camX * 0.2;
+      horizonMist.position.y = -0.35 + Math.cos(time * 0.25) * 0.35;
 
-      // Sync floor contact shadows with each card's active 3D scene pose
+      // Fade subtle Act 0 headline daylight veil quickly on scroll so Acts 1-5 room opens cleanly
+      headerVeilMat.opacity = Math.max(0, 1 - sync.scrollProgress * 6.5);
+
+      if (!prefersReducedMotion) {
+        haloRings.forEach((h) => {
+          h.ring.position.y = h.baseY + Math.sin(time * 0.55 + h.phase) * 0.16;
+        });
+      }
+
+      // Keep amphitheater floor track crisp in Act 0 and gently attenuate in Acts 1-5
+      const ringActFade = Math.max(0.06, 1 - sync.scrollProgress * 4.5);
+      stageRingMat.opacity = (0.24 + Math.sin(time * 0.9) * 0.05) * ringActFade;
+
+      // Sync floor contact shadows directly beneath each card's 3D world position, yaw & elevation
       for (let i = 0; i < N; i++) {
-        const { mesh, sMat, aura, hMat } = cardShadows[i];
-        const cardOffset = sync.cardWorldOffsets[i];
-        if (!cardOffset || cardOffset.opacity <= 0.03) {
-          mesh.visible = false;
-          aura.visible = false;
+        const { group, penumbra, pMat, umbra, uMat, aura, hMat } = cardShadows[i];
+        const card = sync.cards[i];
+        if (!card || card.opacity <= 0.03) {
+          group.visible = false;
           continue;
         }
 
-        const worldX = cardOffset.x * WORLD_SCALE;
-        const worldZ = cardOffset.z * WORLD_SCALE - 0.8;
-        const fade = cardOffset.opacity;
+        const bottomY = card.wy - card.heightM * 0.5;
+        const clearance = Math.max(0.05, bottomY - FLOOR_Y);
+        const heightAtten = 1 / (1 + clearance * 0.52);
+        const spread = 1 + clearance * 0.24;
         const isHovered = sync.hoveredIndex === i;
+        const fade = card.opacity * heightAtten;
 
-        mesh.visible = true;
-        mesh.position.x = worldX;
-        mesh.position.z = worldZ;
-        const scaleMult = isHovered ? 1.18 : 1.0;
-        mesh.scale.set(scaleMult, scaleMult, 1);
-        sMat.opacity = 0.85 * fade;
+        group.visible = true;
+        group.position.x = card.wx;
+        group.position.z = card.wz;
+        group.rotation.y = THREE.MathUtils.degToRad(card.rotY);
 
-        aura.visible = true;
-        aura.position.x = worldX;
-        aura.position.z = worldZ;
-        aura.scale.set(1.25, 1.25, 1);
-        const targetAura = isHovered ? 0.95 * fade : 0;
+        const baseW = Math.max(0.65, card.widthM * card.scale);
+        const hoverMult = isHovered ? 1.08 : 1.0;
+
+        // Crisp core contact umbra directly beneath panel foot
+        umbra.scale.set(baseW * 1.15 * hoverMult, (0.46 + clearance * 0.14) * hoverMult, 1);
+        uMat.opacity = 0.88 * fade * (isHovered ? 0.82 : 1);
+
+        // Soft ambient studio penumbra spread
+        penumbra.scale.set(
+          baseW * 1.62 * spread * hoverMult,
+          (0.95 + clearance * 0.32) * hoverMult,
+          1
+        );
+        pMat.opacity = 0.72 * fade;
+
+        // Violet studio bounce on hover
+        aura.scale.set(baseW * 1.45, 0.92 + clearance * 0.18, 1);
+        const targetAura = isHovered ? 0.95 * card.opacity : 0;
         hMat.opacity += (targetAura - hMat.opacity) * 0.16;
       }
 

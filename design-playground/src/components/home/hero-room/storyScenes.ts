@@ -1,4 +1,5 @@
-import { getCardCircularTransform, safeMod } from './spatialFrames';
+import * as THREE from 'three';
+import { safeMod } from './spatialFrames';
 
 export interface StoryActCamera {
   camX: number;
@@ -26,10 +27,14 @@ export interface StoryActContent {
   camera: StoryActCamera;
 }
 
-export interface CardPose3D {
-  x: number;
-  y: number;
-  z: number;
+/**
+ * True Three.js 3D world-space pose in meters & degrees.
+ * Shared 1:1 between the DOM 3D cards and Three.js VastRoomCanvas shadows.
+ */
+export interface CardWorldPose {
+  wx: number;
+  wy: number;
+  wz: number;
   rotX: number;
   rotY: number;
   rotZ: number;
@@ -37,27 +42,40 @@ export interface CardPose3D {
   opacity: number;
 }
 
+// Reference card physical height (in Three.js meters) for a 250px card at ~8.6m depth
+export const CARD_REF_HEIGHT_PX = 250;
+export const CARD_WORLD_HEIGHT_M = 2.15;
+export const STUDIO_FLOOR_Y = -1.75;
+
+// Act 0 Curved Amphitheater Arc in True 3D World Space (meters)
+export const AMPHI_RADIUS_M = 6.2;
+export const AMPHI_APEX_Z_M = 1.6;
+export const AMPHI_CENTER_Z_M = AMPHI_APEX_Z_M + AMPHI_RADIUS_M; // 7.8m
+export const AMPHI_STEP_DEG = 10.6;
+export const AMPHI_STEP_RAD = (AMPHI_STEP_DEG * Math.PI) / 180;
+export const AMPHI_BASE_Y_M = -0.22; // Bottom rests ~0.45m cleanly above STUDIO_FLOOR_Y (-1.75)
+
 export const STORY_ACTS: StoryActContent[] = [
   {
     id: 'act-hero',
     index: 0,
     eyebrow: 'DISCOVER HOME',
     shortLabel: 'Studio',
-    title: 'Design is not just what you see. It’s how you think.',
+    title: 'Learn visual craft by shaping it.',
     resume:
-      'A space to understand visual principles, explore ideas, and turn design thinking into digital experiences.',
+      'Visual principles, live labs, and real UI craft. Inspect curated references, test grids and color contrast live, then build complete interfaces in Figma.',
     highlights: [],
-    ctaLabel: 'Explore the Playground',
+    ctaLabel: 'Enter Playground',
     ctaTo: '/playground',
     secondaryLabel: 'Start Learning',
     secondaryTo: '/hub',
     camera: {
       camX: 0,
-      camY: 1.15,
-      camZ: 9.4,
+      camY: 1.38,
+      camZ: 10.2,
       lookX: 0,
-      lookY: 0.42,
-      lookZ: -10,
+      lookY: 0.45,
+      lookZ: -6.0,
       roll: 0,
       fov: 48,
     },
@@ -76,13 +94,13 @@ export const STORY_ACTS: StoryActContent[] = [
     secondaryLabel: 'Try Playground',
     secondaryTo: '/playground',
     camera: {
-      camX: 2.8,
-      camY: 1.35,
-      camZ: 11.2,
-      lookX: 0.8,
+      camX: 1.8,
+      camY: 1.48,
+      camZ: 11.4,
+      lookX: 0.5,
       lookY: 0.35,
-      lookZ: -8.2,
-      roll: -0.015,
+      lookZ: -5.5,
+      roll: -0.014,
       fov: 50,
     },
   },
@@ -100,14 +118,14 @@ export const STORY_ACTS: StoryActContent[] = [
     secondaryLabel: 'Start Module 01',
     secondaryTo: '/learn/chapter-01',
     camera: {
-      camX: 5.2,
-      camY: 1.95,
+      camX: 3.1,
+      camY: 1.82,
       camZ: 12.6,
-      lookX: 0.4,
-      lookY: 0.55,
-      lookZ: -7.0,
-      roll: -0.022,
-      fov: 52,
+      lookX: 0.65,
+      lookY: 0.42,
+      lookZ: -5.0,
+      roll: -0.02,
+      fov: 51,
     },
   },
   {
@@ -124,14 +142,14 @@ export const STORY_ACTS: StoryActContent[] = [
     secondaryLabel: 'Test Rules Live',
     secondaryTo: '/playground',
     camera: {
-      camX: 2.1,
-      camY: 1.55,
-      camZ: 13.8,
-      lookX: 0.5,
-      lookY: 0.48,
-      lookZ: -6.5,
-      roll: 0.01,
-      fov: 51,
+      camX: 1.25,
+      camY: 1.52,
+      camZ: 12.2,
+      lookX: 0.35,
+      lookY: 0.4,
+      lookZ: -5.5,
+      roll: 0.008,
+      fov: 50,
     },
   },
   {
@@ -148,14 +166,14 @@ export const STORY_ACTS: StoryActContent[] = [
     secondaryLabel: 'Explore References',
     secondaryTo: '/explore',
     camera: {
-      camX: 6.4,
-      camY: 2.25,
-      camZ: 14.8,
-      lookX: 0.3,
-      lookY: 0.45,
-      lookZ: -6.0,
-      roll: -0.025,
-      fov: 54,
+      camX: 3.55,
+      camY: 1.98,
+      camZ: 13.4,
+      lookX: 0.45,
+      lookY: 0.38,
+      lookZ: -5.0,
+      roll: -0.022,
+      fov: 53,
     },
   },
   {
@@ -172,17 +190,77 @@ export const STORY_ACTS: StoryActContent[] = [
     secondaryLabel: 'Back to Top',
     secondaryTo: '/',
     camera: {
-      camX: 4.2,
-      camY: 2.6,
-      camZ: 16.2,
-      lookX: 0.2,
-      lookY: 0.55,
-      lookZ: -6.5,
-      roll: -0.014,
-      fov: 55,
+      camX: 2.25,
+      camY: 2.1,
+      camZ: 13.8,
+      lookX: 0.35,
+      lookY: 0.46,
+      lookZ: -5.5,
+      roll: -0.012,
+      fov: 53,
     },
   },
 ];
+
+interface FrustumSlot {
+  /** Normalized horizontal screen offset (-1..+1 relative to screen center; right wing ~ +0.28..+0.68) */
+  uX: number;
+  /** Normalized vertical screen offset (-1..+1 relative to screen center; safe band ~ -0.26..+0.30) */
+  uY: number;
+  /** Camera-space depth in meters along forward axis */
+  depth: number;
+  rotX: number;
+  rotY: number;
+  rotZ: number;
+  scale: number;
+}
+
+/**
+ * Curated 3-4 cards per section Act (matching section topic cleanly),
+ * placed dynamically in staggered front-of-screen frustum slots so they ALWAYS fit inside any viewport.
+ *
+ * Card Indices Reference:
+ *  0: 01 Art Direction (Floral)        1: 01 Form & Sculpture (Chair)     2: 01 Purpose & Utility (Chair)
+ *  3: 03 Fluid Sculpture (Chrome)      4: 03 Color Harmonies (Pastel)     5: Ecosystem (Multi-Screen Filmstrip)
+ *  6: 03 Contrast Ratio (60-30-10)     7: 04 Modular Scale (Typography)   8: 05 Spatial Grid (8pt Rhythm)
+ *  9: 06 Modern Lifestyle (AURA UI)   10: 07 Studio & Form (Automotive UI)
+ */
+const ACT_CURATED_SHOWCASES: Record<number, Record<number, FrustumSlot>> = {
+  // ACT 1 — EXPLORE: 4 visual studies spanning Art Direction, Form, Utility & Typography Hierarchy
+  1: {
+    0: { uX: 0.28, uY: 0.25, depth: 8.6, rotX: 4, rotY: -10, rotZ: -5, scale: 0.94 },
+    1: { uX: 0.62, uY: 0.29, depth: 9.9, rotX: -3, rotY: -20, rotZ: 4, scale: 0.88 },
+    7: { uX: 0.42, uY: -0.18, depth: 8.1, rotX: 2, rotY: -14, rotZ: -2, scale: 1.0 },
+    2: { uX: 0.67, uY: -0.12, depth: 9.3, rotX: 5, rotY: -22, rotZ: 6, scale: 0.88 },
+  },
+  // ACT 2 — LEARN: 4 progressive path cards (Form -> Color -> Typography -> Interface UI)
+  2: {
+    1: { uX: 0.28, uY: -0.20, depth: 9.6, rotX: 4, rotY: -10, rotZ: -4, scale: 0.86 },
+    4: { uX: 0.44, uY: 0.16, depth: 9.0, rotX: 2, rotY: -15, rotZ: 3, scale: 0.92 },
+    7: { uX: 0.56, uY: -0.06, depth: 8.5, rotX: -2, rotY: -17, rotZ: -3, scale: 0.95 },
+    9: { uX: 0.67, uY: 0.26, depth: 8.1, rotX: 3, rotY: -22, rotZ: 5, scale: 0.98 },
+  },
+  // ACT 3 — PRINCIPLES LIBRARY: Exact 3 core system cards (60-30-10 Contrast, Type Scale, 8pt Grid)
+  3: {
+    6: { uX: 0.30, uY: 0.12, depth: 8.4, rotX: 2, rotY: -9, rotZ: -4, scale: 0.96 },
+    7: { uX: 0.49, uY: -0.16, depth: 8.9, rotX: -3, rotY: -15, rotZ: 3, scale: 0.98 },
+    8: { uX: 0.66, uY: 0.22, depth: 9.4, rotX: 4, rotY: -20, rotZ: -2, scale: 0.92 },
+  },
+  // ACT 4 — PLAYGROUND: 4 tactile experiment cards (Surface, Hue Waves, WCAG Contrast, 8pt Grid)
+  4: {
+    4: { uX: 0.31, uY: 0.24, depth: 8.8, rotX: -5, rotY: -11, rotZ: -6, scale: 0.92 },
+    6: { uX: 0.47, uY: -0.20, depth: 8.2, rotX: 5, rotY: -16, rotZ: 4, scale: 0.98 },
+    3: { uX: 0.66, uY: 0.22, depth: 10.0, rotX: 4, rotY: -23, rotZ: 6, scale: 0.88 },
+    8: { uX: 0.65, uY: -0.10, depth: 8.9, rotX: -4, rotY: -19, rotZ: -5, scale: 0.94 },
+  },
+  // ACT 5 — WORKSHOP: 4 product-build cards (Screen Filmstrip, 8pt Spec, AURA UI, Industrial Studio UI)
+  5: {
+    9: { uX: 0.29, uY: 0.26, depth: 9.6, rotX: 4, rotY: -8, rotZ: -5, scale: 0.86 },
+    5: { uX: 0.46, uY: 0.02, depth: 8.3, rotX: 2, rotY: -14, rotZ: -2, scale: 1.04 },
+    8: { uX: 0.66, uY: -0.20, depth: 9.1, rotX: -3, rotY: -21, rotZ: 4, scale: 0.89 },
+    10: { uX: 0.66, uY: 0.25, depth: 8.7, rotX: 3, rotY: -19, rotZ: 3, scale: 0.92 },
+  },
+};
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
@@ -196,7 +274,10 @@ function smoothstep(t: number): number {
 /**
  * Interpolates the 3D Three.js camera smoothly across the 6 directed scenes.
  */
-export function getInterpolatedCamera(scrollProgress: number): StoryActCamera {
+export function getInterpolatedCamera(
+  scrollProgress: number,
+  viewportAspect = 1.6
+): StoryActCamera {
   const maxIdx = STORY_ACTS.length - 1;
   const scaled = Math.max(0, Math.min(maxIdx, scrollProgress * maxIdx));
   const i0 = Math.floor(scaled);
@@ -206,45 +287,130 @@ export function getInterpolatedCamera(scrollProgress: number): StoryActCamera {
   const c0 = STORY_ACTS[i0].camera;
   const c1 = STORY_ACTS[i1].camera;
 
+  const isPortrait = viewportAspect < 0.9;
+  const mobileBackZ = isPortrait ? 2.4 : viewportAspect < 1.25 ? 1.1 : 0;
+  const mobileFovBoost = isPortrait ? 8 : viewportAspect < 1.25 ? 3 : 0;
+
   return {
     camX: lerp(c0.camX, c1.camX, t),
     camY: lerp(c0.camY, c1.camY, t),
-    camZ: lerp(c0.camZ, c1.camZ, t),
+    camZ: lerp(c0.camZ, c1.camZ, t) + mobileBackZ,
     lookX: lerp(c0.lookX, c1.lookX, t),
     lookY: lerp(c0.lookY, c1.lookY, t),
     lookZ: lerp(c0.lookZ, c1.lookZ, t),
     roll: lerp(c0.roll, c1.roll, t),
-    fov: lerp(c0.fov, c1.fov, t),
+    fov: lerp(c0.fov, c1.fov, t) + mobileFovBoost,
+  };
+}
+
+function getArcWorldCoords(k: number): { wx: number; wz: number; rotY: number } {
+  const thetaRad = k * AMPHI_STEP_RAD;
+  return {
+    wx: AMPHI_RADIUS_M * Math.sin(thetaRad),
+    wz: AMPHI_CENTER_Z_M - AMPHI_RADIUS_M * Math.cos(thetaRad),
+    rotY: -k * AMPHI_STEP_DEG,
+  };
+}
+
+const _frustCamPos = new THREE.Vector3();
+const _frustLookAt = new THREE.Vector3();
+const _frustForward = new THREE.Vector3();
+const _frustRight = new THREE.Vector3();
+const _frustUp = new THREE.Vector3();
+const _worldUp = new THREE.Vector3(0, 1, 0);
+
+/**
+ * Projects a safe camera-frustum normalized showcase slot into true 3D Three.js world coordinates.
+ * Guarantees curated cards NEVER overflow or clip outside viewport bounds on any screen width.
+ */
+function frustumSlotToWorld(
+  slot: FrustumSlot,
+  actIdx: number,
+  viewportAspect: number,
+  isCompactViewport: boolean
+): CardWorldPose {
+  const cam = getInterpolatedCamera(actIdx / (STORY_ACTS.length - 1), viewportAspect);
+  _frustCamPos.set(cam.camX, cam.camY, cam.camZ);
+  _frustLookAt.set(cam.lookX, cam.lookY, cam.lookZ);
+
+  _frustForward.subVectors(_frustLookAt, _frustCamPos).normalize();
+  _frustRight.crossVectors(_frustForward, _worldUp).normalize();
+  _frustUp.crossVectors(_frustRight, _frustForward).normalize();
+
+  const halfH = slot.depth * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2);
+  const halfW = halfH * viewportAspect;
+
+  // On mobile/tablet (< 1024px), description card sits cleanly at the bottom,
+  // so scatter the 3-4 showcase cards across the upper open viewport (uX centered, uY positive)
+  let targetUX = slot.uX;
+  let targetUY = slot.uY;
+  let scaleAdj = slot.scale;
+  if (isCompactViewport) {
+    // Remap [0.28..0.68] -> [-0.46..+0.46] safely within phone width
+    const normRight = (slot.uX - 0.28) / 0.4;
+    targetUX = -0.44 + Math.max(0, Math.min(1, normRight)) * 0.88;
+    // Remap vertical band cleanly into top open showcase zone above bottom resume sheet
+    targetUY = 0.22 + ((slot.uY + 0.22) / 0.55) * 0.28;
+    scaleAdj = slot.scale * 0.82;
+  }
+
+  const worldX =
+    _frustCamPos.x +
+    _frustForward.x * slot.depth +
+    _frustRight.x * (targetUX * halfW) +
+    _frustUp.x * (targetUY * halfH);
+  const worldY = Math.max(
+    STUDIO_FLOOR_Y + 1.25,
+    _frustCamPos.y +
+      _frustForward.y * slot.depth +
+      _frustRight.y * (targetUX * halfW) +
+      _frustUp.y * (targetUY * halfH)
+  );
+  const worldZ =
+    _frustCamPos.z +
+    _frustForward.z * slot.depth +
+    _frustRight.z * (targetUX * halfW) +
+    _frustUp.z * (targetUY * halfH);
+
+  return {
+    wx: worldX,
+    wy: worldY,
+    wz: worldZ,
+    rotX: slot.rotX,
+    rotY: slot.rotY,
+    rotZ: slot.rotZ,
+    scale: scaleAdj,
+    opacity: 1,
   };
 }
 
 /**
- * Computes a card's 3D pose for a specific Story Act index (0..5).
- * Act 0 keeps the exact cylindrical amphitheater; Acts 1-5 shift cards cleanly to the right/background
- * into distinct spatial formations so the left-side Editorial Resume reads effortlessly.
+ * Computes a card's exact Three.js World-Space pose for Act 0..5.
+ * In Acts 1..5, only the 3-4 section-matched cards appear in safe staggered right-wing slots;
+ * all other cards cleanly fade to opacity 0 without crossing the screen.
  */
-function getPoseForAct(
+function getWorldPoseForAct(
   cardIdx: number,
   totalCards: number,
   actIdx: number,
   amphitheaterPos: number,
-  isCompactViewport: boolean
-): CardPose3D {
+  isCompactViewport: boolean,
+  viewportAspect: number
+): CardWorldPose {
   const k = safeMod(cardIdx - amphitheaterPos + totalCards / 2, totalCards) - totalCards / 2;
   const absK = Math.abs(k);
-  const rightBias = isCompactViewport ? 110 : 255;
 
-  // ACT 0: Original Curved Cylindrical Amphitheater
+  // ACT 0: Full 11-Card Curved Cylindrical Gallery Amphitheater
   if (actIdx === 0) {
-    const { x, z, rotY } = getCardCircularTransform(k);
+    const { wx, wz, rotY } = getArcWorldCoords(k);
     let opacity = 1;
     if (absK > 4.6) {
       opacity = Math.max(0, Math.min(1, (5.35 - absK) / 0.75));
     }
     return {
-      x,
-      y: 0,
-      z,
+      wx,
+      wy: AMPHI_BASE_Y_M,
+      wz,
       rotX: 0,
       rotY,
       rotZ: 0,
@@ -253,160 +419,174 @@ function getPoseForAct(
     };
   }
 
-  // ACT 1 — EXPLORE: Curated 3D Gallery Stack on Right Wing
-  if (actIdx === 1) {
-    // Showcase indices: 0, 5, 7, 10 sit prominently in front right cluster; others orbit behind
-    const clusterOrder = [0, 5, 7, 10, 3].indexOf(cardIdx);
-    if (clusterOrder !== -1) {
-      const offsets = [
-        { x: rightBias - 95, y: -32, z: -20, ry: -16, rz: -4, s: 0.92 },
-        { x: rightBias + 90, y: -62, z: 35, ry: -22, rz: 3, s: 0.96 },
-        { x: rightBias - 20, y: 55, z: 65, ry: -12, rz: -2, s: 0.98 },
-        { x: rightBias + 175, y: 38, z: -45, ry: -28, rz: 5, s: 0.88 },
-        { x: rightBias - 190, y: 24, z: -145, ry: 10, rz: -6, s: 0.78 },
-      ];
-      const p = offsets[clusterOrder];
-      return { x: p.x, y: p.y, z: p.z, rotX: 3, rotY: p.ry, rotZ: p.rz, scale: p.s, opacity: 1 };
-    }
-    const { x, z, rotY } = getCardCircularTransform(k);
-    return {
-      x: x * 0.9 + rightBias * 0.4,
-      y: (cardIdx % 2 === 0 ? -1 : 1) * 55,
-      z: z - 280,
-      rotX: 0,
-      rotY: rotY - 12,
-      rotZ: 0,
-      scale: 0.62,
-      opacity: 0.22,
-    };
+  // ACTS 1-5: Strictly render ONLY the 3-4 section-relevant showcase cards
+  const showcaseMap = ACT_CURATED_SHOWCASES[actIdx];
+  const slot = showcaseMap?.[cardIdx];
+  if (slot) {
+    return frustumSlotToWorld(slot, actIdx, viewportAspect, isCompactViewport);
   }
 
-  // ACT 2 — LEARN: Rising 7-Step Diagonal Learning Path Staircase
-  if (actIdx === 2) {
-    if (cardIdx < 7) {
-      // M01..M05 Foundation -> M06..M07 Engineering ascending staircase
-      const stepT = cardIdx - 3; // -3..+3
-      const isEng = cardIdx >= 5;
-      return {
-        x: rightBias + stepT * (isCompactViewport ? 44 : 74) + (isEng ? 24 : 0),
-        y: -stepT * 24 - (isEng ? 18 : 0),
-        z: -Math.abs(stepT) * 35 + (isEng ? 55 : 0),
-        rotX: 4,
-        rotY: -18 - stepT * 2.5,
-        rotZ: 0,
-        scale: 0.84 - Math.abs(stepT) * 0.03,
-        opacity: 0.96,
-      };
-    }
-    return {
-      x: rightBias + (cardIdx - 8) * 140,
-      y: 95,
-      z: -320,
-      rotX: 0,
-      rotY: -15,
-      rotZ: 0,
-      scale: 0.56,
-      opacity: 0.16,
-    };
-  }
-
-  // ACT 3 — PRINCIPLES LIBRARY: Upright 3-Tablet Architectural Triptych (Color, Type, Grid)
-  if (actIdx === 3) {
-    const tabletIdx = [6, 7, 8].indexOf(cardIdx); // 60-30-10, Typography, 8pt Grid
-    if (tabletIdx !== -1) {
-      const slot = tabletIdx - 1; // -1, 0, +1
-      return {
-        x: rightBias + slot * (isCompactViewport ? 115 : 178),
-        y: -8,
-        z: 60 - Math.abs(slot) * 28,
-        rotX: 0,
-        rotY: -12 - slot * 6,
-        rotZ: 0,
-        scale: 1.04 - Math.abs(slot) * 0.04,
-        opacity: 1,
-      };
-    }
-    const { x, z, rotY } = getCardCircularTransform(k);
-    return {
-      x: x * 0.85 + rightBias * 0.5,
-      y: 25,
-      z: z - 300,
-      rotX: 0,
-      rotY,
-      rotZ: 0,
-      scale: 0.58,
-      opacity: 0.18,
-    };
-  }
-
-  // ACT 4 — PLAYGROUND: Expressive Kinetic Fan / Interactive Orbit Cloud
-  if (actIdx === 4) {
-    const spread = cardIdx - 5;
-    const angle = spread * 0.38;
-    return {
-      x: rightBias + Math.sin(angle) * (isCompactViewport ? 165 : 250),
-      y: Math.cos(angle * 1.4) * 78 - 10,
-      z: Math.cos(angle) * 120 - 80,
-      rotX: Math.sin(cardIdx) * 10,
-      rotY: -18 + spread * 7,
-      rotZ: spread * 4.2,
-      scale: 0.82 + (cardIdx % 3) * 0.07,
-      opacity: Math.abs(spread) > 4 ? 0.45 : 0.94,
-    };
-  }
-
-  // ACT 5 — WORKSHOP: Unified Constructed Figma Frame Vista
-  const wsSlot = [5, 10, 4, 7].indexOf(cardIdx);
-  if (wsSlot !== -1) {
-    const positions = [
-      { x: rightBias, y: -18, z: 70, ry: -14, s: 1.05 }, // Centerpiece Filmstrip
-      { x: rightBias + 185, y: 12, z: -15, ry: -24, s: 0.88 },
-      { x: rightBias - 175, y: 16, z: -10, ry: -6, s: 0.88 },
-      { x: rightBias + 25, y: -92, z: -90, ry: -16, s: 0.8 },
-    ];
-    const p = positions[wsSlot];
-    return { x: p.x, y: p.y, z: p.z, rotX: 2, rotY: p.ry, rotZ: 0, scale: p.s, opacity: 1 };
-  }
-  const { x, z, rotY } = getCardCircularTransform(k);
-  return {
-    x: x + rightBias * 0.35,
-    y: 30,
-    z: z - 260,
+  // Inactive cards rest gently recessed on the right bay at opacity 0
+  // so fade-in/out never crosses over the left description panel
+  const hiddenSlot: FrustumSlot = {
+    uX: 0.48,
+    uY: 0.02,
+    depth: 11.4,
     rotX: 0,
-    rotY,
+    rotY: -15,
     rotZ: 0,
-    scale: 0.65,
-    opacity: 0.25,
+    scale: 0.72,
+  };
+  const hiddenPose = frustumSlotToWorld(hiddenSlot, actIdx, viewportAspect, isCompactViewport);
+  return {
+    ...hiddenPose,
+    opacity: 0,
   };
 }
 
 /**
- * Smoothly morphs each card between the current Act and next Act as scrollProgress advances.
+ * Smoothly blends a card's Three.js world-space pose between active and next Act.
  */
-export function getBlendedCardPose(
+export function getBlendedCardWorldPose(
   cardIdx: number,
   totalCards: number,
   scrollProgress: number,
   amphitheaterPos: number,
-  isCompactViewport: boolean
-): CardPose3D {
+  isCompactViewport: boolean,
+  viewportAspect = 1.6
+): CardWorldPose {
   const maxIdx = STORY_ACTS.length - 1;
   const scaled = Math.max(0, Math.min(maxIdx, scrollProgress * maxIdx));
   const i0 = Math.floor(scaled);
   const i1 = Math.min(maxIdx, i0 + 1);
   const t = smoothstep(scaled - i0);
 
-  const p0 = getPoseForAct(cardIdx, totalCards, i0, amphitheaterPos, isCompactViewport);
-  const p1 = getPoseForAct(cardIdx, totalCards, i1, amphitheaterPos, isCompactViewport);
+  const p0 = getWorldPoseForAct(
+    cardIdx,
+    totalCards,
+    i0,
+    amphitheaterPos,
+    isCompactViewport,
+    viewportAspect
+  );
+  const p1 = getWorldPoseForAct(
+    cardIdx,
+    totalCards,
+    i1,
+    amphitheaterPos,
+    isCompactViewport,
+    viewportAspect
+  );
+
+  // If a card fades out from Act 0 (or between Acts), bias opacity fade so it exits cleanly before mid-transition
+  let blendedOpacity = lerp(p0.opacity, p1.opacity, t);
+  if (p0.opacity > 0.5 && p1.opacity === 0) {
+    blendedOpacity = p0.opacity * Math.max(0, 1 - t * 1.45);
+  } else if (p0.opacity === 0 && p1.opacity > 0.5) {
+    blendedOpacity = p1.opacity * Math.max(0, (t - 0.2) / 0.8);
+  }
 
   return {
-    x: lerp(p0.x, p1.x, t),
-    y: lerp(p0.y, p1.y, t),
-    z: lerp(p0.z, p1.z, t),
+    wx: lerp(p0.wx, p1.wx, t),
+    wy: lerp(p0.wy, p1.wy, t),
+    wz: lerp(p0.wz, p1.wz, t),
     rotX: lerp(p0.rotX, p1.rotX, t),
     rotY: lerp(p0.rotY, p1.rotY, t),
     rotZ: lerp(p0.rotZ, p1.rotZ, t),
     scale: lerp(p0.scale, p1.scale, t),
-    opacity: lerp(p0.opacity, p1.opacity, t),
+    opacity: Math.max(0, Math.min(1, blendedOpacity)),
+  };
+}
+
+// Reusable temp vectors for allocation-free 60-120fps Three.js -> DOM projection
+const _tmpWorld = new THREE.Vector3();
+const _tmpCamForward = new THREE.Vector3();
+
+/**
+ * Configures a Three.js PerspectiveCamera to match the synced camera rig.
+ */
+export function applyCameraState(
+  cam: THREE.PerspectiveCamera,
+  state: StoryActCamera,
+  viewportW: number,
+  viewportH: number
+) {
+  const safeH = Math.max(viewportH, 1);
+  const aspect = Math.max(viewportW, 1) / safeH;
+  if (Math.abs(cam.aspect - aspect) > 0.001 || Math.abs(cam.fov - state.fov) > 0.01) {
+    cam.aspect = aspect;
+    cam.fov = state.fov;
+    cam.updateProjectionMatrix();
+  }
+  cam.position.set(state.camX, state.camY, state.camZ);
+  cam.lookAt(state.lookX, state.lookY, state.lookZ);
+  cam.rotation.z += state.roll;
+  cam.updateMatrixWorld();
+}
+
+/**
+ * Projects a Three.js World-Space card pose onto exact screen pixel offsets (relative to viewport center)
+ * plus local 3D orientation and exact depth-attenuated scale.
+ */
+export function projectWorldPoseToScreen(
+  cam: THREE.PerspectiveCamera,
+  pose: CardWorldPose,
+  cardHeightPx: number,
+  viewportW: number,
+  viewportH: number
+) {
+  _tmpWorld.set(pose.wx, pose.wy, pose.wz).applyMatrix4(cam.matrixWorldInverse);
+  const depth = Math.max(0.5, -_tmpWorld.z);
+
+  const fovRad = THREE.MathUtils.degToRad(cam.fov);
+  const focalPx = viewportH / (2 * Math.tan(fovRad / 2));
+
+  const pxX = (_tmpWorld.x / depth) * focalPx;
+  const pxY = -(_tmpWorld.y / depth) * focalPx;
+
+  const worldMetersH = CARD_WORLD_HEIGHT_M * (cardHeightPx / CARD_REF_HEIGHT_PX) * pose.scale;
+  const projScale = (worldMetersH * focalPx) / (depth * Math.max(cardHeightPx, 1));
+
+  cam.getWorldDirection(_tmpCamForward);
+  const camYawDeg = THREE.MathUtils.radToDeg(Math.atan2(-_tmpCamForward.x, -_tmpCamForward.z));
+  const camPitchDeg = THREE.MathUtils.radToDeg(
+    Math.asin(Math.max(-0.99, Math.min(0.99, _tmpCamForward.y)))
+  );
+  const camRollDeg = THREE.MathUtils.radToDeg(cam.rotation.z);
+
+  void viewportW;
+
+  return {
+    pxX,
+    pxY,
+    depth,
+    focalPx,
+    projScale,
+    localRotX: pose.rotX + camPitchDeg,
+    localRotY: pose.rotY - camYawDeg,
+    localRotZ: pose.rotZ - camRollDeg,
+  };
+}
+
+/**
+ * Deterministic SSR / first-paint transform so cards never flash stacked on mount.
+ */
+export function getInitialCardTransform(
+  cardIdx: number,
+  totalCards: number,
+  cardHeightPx: number
+): { transform: string; zIndex: number; opacity: number } {
+  const cam = new THREE.PerspectiveCamera(48, 1440 / 860, 0.1, 140);
+  applyCameraState(cam, STORY_ACTS[0].camera, 1440, 860);
+  const pose = getBlendedCardWorldPose(cardIdx, totalCards, 0, 5, false, 1440 / 860);
+  const proj = projectWorldPoseToScreen(cam, pose, cardHeightPx, 1440, 860);
+  return {
+    transform: `translate3d(${proj.pxX.toFixed(1)}px, ${proj.pxY.toFixed(
+      1
+    )}px, 0px) scale(${proj.projScale.toFixed(4)}) rotateX(${proj.localRotX.toFixed(
+      2
+    )}deg) rotateY(${proj.localRotY.toFixed(2)}deg) rotateZ(${proj.localRotZ.toFixed(2)}deg)`,
+    zIndex: Math.max(10, Math.round(220 - proj.depth * 14)),
+    opacity: pose.opacity,
   };
 }
