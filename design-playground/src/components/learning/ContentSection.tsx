@@ -32,7 +32,7 @@ export function ContentSection({ topic, stepLabel }: ContentSectionProps) {
 
       {/* 1. Core Rule / Plain-Language Statement */}
       <div className="mt-5">
-        <p className="font-display text-base font-semibold leading-relaxed text-ink sm:text-lg">
+        <p className="font-display text-base sm:text-lg font-semibold leading-[1.55] text-ink max-w-[65ch]">
           <HighlightText text={topic.summary} variant="soft" />
         </p>
       </div>
@@ -72,12 +72,12 @@ export function ContentSection({ topic, stepLabel }: ContentSectionProps) {
           <span className="block font-mono text-xs font-bold text-muted mb-2">
             Key Principles
           </span>
-          <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed text-ink">
+          <ul className="space-y-3 font-sans text-[13.5px] sm:text-sm leading-[1.68] text-ink/90">
             {topic.details.map((tip, index) => (
               <li key={index} className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"
+                  className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"
                 />
                 <span>
                   <HighlightText text={tip} variant="soft" />
@@ -87,11 +87,11 @@ export function ContentSection({ topic, stepLabel }: ContentSectionProps) {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-border-subtle bg-surface p-4 text-xs sm:text-sm lg:col-span-5">
+        <div className="rounded-xl border border-border-subtle bg-surface p-5 text-[13.5px] sm:text-sm lg:col-span-5">
           <span className="block font-display text-xs font-bold text-ink">
             Everyday Example
           </span>
-          <p className="mt-1.5 leading-relaxed text-muted font-normal">
+          <p className="mt-2 font-sans leading-[1.68] text-muted-surface font-normal">
             <HighlightText text={topic.exampleNote} variant="soft" />
           </p>
         </div>

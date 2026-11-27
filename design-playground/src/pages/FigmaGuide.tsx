@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Layers } from 'lucide-react';
+import { ArrowRight, Compass, FlaskConical, Layers } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
 import { FigmaWorkspaceTour } from '../components/interactive/FigmaWorkspaceTour';
 import {
@@ -15,58 +15,59 @@ import {
   CraftSlide26AutoLayoutDemo,
   CraftSlide27BuildingInterfaceDemo,
 } from '../components/mentor/CraftSlideDemos';
-import { Badge } from '../components/ui/Badge';
+import { WorkshopDesignSystemLab } from '../components/workshop/WorkshopDesignSystemLab';
+import { WorkshopProjectStudio } from '../components/workshop/WorkshopProjectStudio';
 import { HighlightText } from '../components/ui/HighlightText';
 import { WorkshopTipsPopup } from '../components/tips/WorkshopTipsPopup';
 import { useLearningStore } from '../stores/learningStore';
 
-interface LessonSectionMeta {
+interface WorkshopStationMeta {
   id: string;
   num: string;
   shortTitle: string;
   focusTag: string;
 }
 
-const LESSON_SECTIONS: LessonSectionMeta[] = [
+const WORKSHOP_STATIONS: WorkshopStationMeta[] = [
   {
-    id: 'figma-01',
+    id: 'ws-fundamentals',
     num: '01',
-    shortTitle: '6 Basic Tools',
-    focusTag: 'Tools & Keys',
+    shortTitle: 'Fundamentals',
+    focusTag: 'Tools & UI3',
   },
   {
-    id: 'figma-02',
+    id: 'ws-frames',
     num: '02',
-    shortTitle: 'Screen Layout',
-    focusTag: 'Canvas Map',
+    shortTitle: 'Frames & Props',
+    focusTag: 'Constraints',
   },
   {
-    id: 'figma-03',
+    id: 'ws-autolayout',
     num: '03',
-    shortTitle: 'Edit Properties',
-    focusTag: 'Right Panel',
-  },
-  {
-    id: 'figma-04',
-    num: '04',
     shortTitle: 'Auto Layout',
-    focusTag: 'Spacing & Flex',
+    focusTag: 'Flex & Spacing',
   },
   {
-    id: 'figma-05',
+    id: 'ws-systems',
+    num: '04',
+    shortTitle: 'Components & DS',
+    focusTag: 'Variants & Tokens',
+  },
+  {
+    id: 'ws-construct',
     num: '05',
-    shortTitle: 'Build a Hero',
-    focusTag: 'Hands-On Mini Lab',
+    shortTitle: 'Construction',
+    focusTag: 'Live Hero Lab',
   },
   {
-    id: 'figma-06',
+    id: 'ws-projects',
     num: '06',
-    shortTitle: 'Cheat Sheet',
-    focusTag: 'Quick Reference',
+    shortTitle: 'Guided Projects',
+    focusTag: 'Brief & Starter Pack',
   },
 ];
 
-function LessonSectionHeader({
+function WorkshopStationHeader({
   num,
   headingId,
   category,
@@ -95,7 +96,7 @@ function LessonSectionHeader({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center rounded-full border border-[#D0C8FF] bg-[#EEECFF] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#4929D6] tabular-nums">
-              LESSON {num} OF 06
+              STATION {num} OF 06
             </span>
             <span className="font-mono text-xs font-bold text-brand-magenta">
               {category}
@@ -118,7 +119,7 @@ function LessonSectionHeader({
       >
         <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta" aria-hidden="true" />
         <span>
-          Section {num} · {focusTag}
+          Station {num} · {focusTag}
         </span>
       </span>
     </div>
@@ -127,19 +128,20 @@ function LessonSectionHeader({
 
 export function FigmaGuide() {
   const setCurrentSession = useLearningStore((s) => s.setCurrentSession);
-  const [activeLessonId, setActiveLessonId] = useState<string>(LESSON_SECTIONS[0].id);
+  const [activeStationId, setActiveStationId] = useState<string>(
+    WORKSHOP_STATIONS[0].id
+  );
   const wayfinderListRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setCurrentSession('session-m06');
   }, [setCurrentSession]);
 
-  /* Scroll-spy keeps sticky Section Wayfinder synced cleanly to top visible Lesson */
   useEffect(() => {
     const updateActiveFromScroll = () => {
       const offsetThreshold = 200;
-      let currentId = LESSON_SECTIONS[0].id;
-      for (const sec of LESSON_SECTIONS) {
+      let currentId = WORKSHOP_STATIONS[0].id;
+      for (const sec of WORKSHOP_STATIONS) {
         const el = document.getElementById(sec.id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
@@ -147,7 +149,7 @@ export function FigmaGuide() {
           currentId = sec.id;
         }
       }
-      setActiveLessonId(currentId);
+      setActiveStationId(currentId);
     };
 
     updateActiveFromScroll();
@@ -157,11 +159,10 @@ export function FigmaGuide() {
 
   const activeIdx = Math.max(
     0,
-    LESSON_SECTIONS.findIndex((s) => s.id === activeLessonId)
+    WORKSHOP_STATIONS.findIndex((s) => s.id === activeStationId)
   );
-  const activeLesson = LESSON_SECTIONS[activeIdx] ?? LESSON_SECTIONS[0];
+  const activeStation = WORKSHOP_STATIONS[activeIdx] ?? WORKSHOP_STATIONS[0];
 
-  /* Keep active Wayfinder tab horizontally centered on narrow mobile screens */
   useEffect(() => {
     const container = wayfinderListRef.current;
     if (!container) return;
@@ -170,10 +171,10 @@ export function FigmaGuide() {
     const targetLeft =
       activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.clientWidth / 2;
     container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-  }, [activeLessonId]);
+  }, [activeStationId]);
 
-  const scrollToLesson = (id: string) => {
-    setActiveLessonId(id);
+  const scrollToStation = (id: string) => {
+    setActiveStationId(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -182,45 +183,94 @@ export function FigmaGuide() {
 
   return (
     <PageContainer>
-      {/* Hero Banner · What Is Figma? + Frame Motion Reels */}
-      <section id="figma-overview" className="border-b border-border-subtle bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-          <div className="max-w-3xl">
-            <Badge tone="outline">Figma Guide · What Is Figma?</Badge>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-              From First Click to Your First Website Screen
-            </h1>
-            <p className="mt-2.5 text-base leading-relaxed text-muted-surface">
-              <HighlightText
-                variant="soft"
-                text="Think of Figma like **Canva meets Google Docs** — a browser canvas to build **posters, UI layouts, and previews** with zero code."
-              />
-            </p>
+      {/* 1. 04 — WORKSHOP HERO HEADER */}
+      <section id="workshop-overview" className="border-b border-border-subtle bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-1 text-xs font-semibold text-ink shadow-2xs">
+                <Layers size={13} className="text-brand-magenta" aria-hidden="true" />
+                <span className="font-mono">04 — WORKSHOP</span>
+                <span className="text-border-strong" aria-hidden="true">·</span>
+                <span className="text-muted">Apply · Construct · Produce</span>
+              </div>
+
+              <h1 className="mt-4 font-poppins text-3xl sm:text-4xl lg:text-[2.95rem] font-bold leading-[1.09] tracking-[-0.032em] text-ink">
+                An active workspace to construct real interfaces.
+              </h1>
+
+              <p className="mt-3.5 font-sans text-sm sm:text-[15px] leading-[1.68] text-muted-surface max-w-xl">
+                Move beyond passive tutorials. Master Figma Fundamentals, Frames &amp; Constraints, Auto Layout, Components &amp; Design Systems, and produce finished interfaces in Guided Projects.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollToStation('ws-projects')}
+                  className="inline-flex items-center gap-2 rounded-full bg-dark px-5 py-2.5 font-display text-xs font-semibold text-white hover:bg-brand-magenta transition-colors cursor-pointer"
+                >
+                  <span>Jump to Guided Projects</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToStation('ws-construct')}
+                  className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-elevated px-5 py-2.5 font-display text-xs font-semibold text-ink hover:border-dark transition-colors cursor-pointer"
+                >
+                  <span>Open Live Hero Builder</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 7 Core Workshop Curriculum Pillars Index */}
+            <div className="w-full lg:max-w-md rounded-3xl border border-border-subtle bg-elevated p-5 space-y-3">
+              <span className="font-mono text-[10px] font-bold text-brand-magenta block">
+                WORKSHOP SCOPE (7 CORE CAPABILITIES)
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  'Figma Fundamentals',
+                  'Frames & Constraints',
+                  'Auto Layout',
+                  'Components & Variants',
+                  'Design Systems',
+                  'Interface Construction',
+                  'Guided Projects',
+                ].map((topic) => (
+                  <span
+                    key={topic}
+                    className="rounded-lg border border-border-subtle bg-surface px-2.5 py-1 font-display text-[11px] font-semibold text-ink"
+                  >
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-10">
             <FigmaBasicToolsReelsDemo
-              badgeText="Frame Motion · Reels Flow"
-              headingText="Watch How a Blank Figma Screen Turns Into Designs & Feedback"
+              badgeText="Workshop Flow · Blank Canvas to Production"
+              headingText="Watch How a Blank Frame Becomes a Structured Interface"
             />
           </div>
         </div>
       </section>
 
-      {/* Sticky Section Wayfinder · Always Shows Active Lesson (01–06) */}
+      {/* Sticky Workspace Wayfinder */}
       <nav
-        aria-label="Figma Guide lesson sections"
-        className="sticky top-16 z-30 border-b border-border-subtle bg-elevated"
+        aria-label="Workshop workspace stations"
+        className="sticky top-0 z-30 border-b border-border-subtle bg-elevated/90 backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="flex items-center justify-between gap-2 lg:shrink-0">
             <div className="flex items-center gap-2">
               <span className="inline-flex h-2 w-2 rounded-full bg-brand-magenta" aria-hidden="true" />
               <span className="font-mono text-[11px] font-bold text-muted">
-                YOU ARE IN
+                WORKSPACE
               </span>
               <span className="rounded-md bg-dark px-2 py-0.5 font-mono text-[11px] font-bold text-white tabular-nums">
-                {activeLesson.num} / 0{LESSON_SECTIONS.length} · {activeLesson.shortTitle}
+                {activeStation.num} / 0{WORKSHOP_STATIONS.length} · {activeStation.shortTitle}
               </span>
             </div>
           </div>
@@ -229,14 +279,14 @@ export function FigmaGuide() {
             ref={wayfinderListRef}
             className="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0"
           >
-            {LESSON_SECTIONS.map((sec) => {
-              const isCurrent = sec.id === activeLessonId;
+            {WORKSHOP_STATIONS.map((sec) => {
+              const isCurrent = sec.id === activeStationId;
               return (
                 <button
                   key={sec.id}
                   type="button"
                   aria-current={isCurrent ? 'location' : undefined}
-                  onClick={() => scrollToLesson(sec.id)}
+                  onClick={() => scrollToStation(sec.id)}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-semibold transition-colors cursor-pointer ${
                     isCurrent
                       ? 'border-brand-magenta bg-brand-magenta text-white'
@@ -257,90 +307,72 @@ export function FigmaGuide() {
           </div>
         </div>
 
-        {/* Continuous Scroll Depth Indicator Track */}
         <div className="h-[3px] w-full bg-surface" aria-hidden="true">
           <div
             className="h-full bg-brand-magenta transition-colors"
-            style={{ width: `${Math.round(((activeIdx + 1) / LESSON_SECTIONS.length) * 100)}%` }}
+            style={{
+              width: `${Math.round(((activeIdx + 1) / WORKSHOP_STATIONS.length) * 100)}%`,
+            }}
           />
         </div>
       </nav>
 
-      {/* 01 — Essential Figma Tools */}
+      {/* STATION 01 — Figma Fundamentals */}
       <section
-        id="figma-01"
-        aria-labelledby="heading-figma-01"
+        id="ws-fundamentals"
+        aria-labelledby="heading-ws-01"
         className="scroll-mt-32 border-b border-border-subtle bg-canvas py-12 sm:py-14"
       >
         <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
-          <LessonSectionHeader
+          <WorkshopStationHeader
             num="01"
-            headingId="heading-figma-01"
-            category="6 BASIC TOOLS"
-            title="THE ONLY TOOLS YOU NEED TO START."
-            description="Master **6 everyday tools** — click any card to preview when and why each shortcut helps."
-            focusTag={LESSON_SECTIONS[0].focusTag}
+            headingId="heading-ws-01"
+            category="FIGMA FUNDAMENTALS"
+            title="CORE TOOLS & WORKSPACE ORIENTATION."
+            description="Start by mastering the **6 essential creation tools** and navigating Figma’s **Toolbar, Layers Tree, and Inspector** cleanly."
+            focusTag={WORKSHOP_STATIONS[0].focusTag}
           />
 
           <CraftSlide24EssentialToolsDemo />
           <FigmaWorkspaceTour mode="shortcuts-only" />
-        </div>
-      </section>
-
-      {/* 02 — Screen Layout */}
-      <section
-        id="figma-02"
-        aria-labelledby="heading-figma-02"
-        className="scroll-mt-32 border-b border-border-subtle bg-surface py-12 sm:py-14"
-      >
-        <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
-          <LessonSectionHeader
-            num="02"
-            headingId="heading-figma-02"
-            category="SCREEN LAYOUT"
-            title="FIND YOUR WAY AROUND."
-            description="See where the **toolbar, Layers tree, and Properties inspector** sit so projects stay organized."
-            focusTag={LESSON_SECTIONS[1].focusTag}
-          />
-
           <FigmaWorkspaceAnnotatedInteractive />
         </div>
       </section>
 
-      {/* 03 — Edit Properties */}
+      {/* STATION 02 — Frames & Constraints */}
       <section
-        id="figma-03"
-        aria-labelledby="heading-figma-03"
-        className="scroll-mt-32 border-b border-border-subtle bg-canvas py-12 sm:py-14"
+        id="ws-frames"
+        aria-labelledby="heading-ws-02"
+        className="scroll-mt-32 border-b border-border-subtle bg-surface py-12 sm:py-14"
       >
         <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
-          <LessonSectionHeader
-            num="03"
-            headingId="heading-figma-03"
-            category="EDIT PROPERTIES"
-            title="CONTROL EVERY BOX AND WORD."
-            description="Select any shape or text and tune **size, Fill, corners, and type** in the right panel."
-            focusTag={LESSON_SECTIONS[2].focusTag}
+          <WorkshopStationHeader
+            num="02"
+            headingId="heading-ws-02"
+            category="FRAMES & CONSTRAINTS"
+            title="CONTROL DIMENSIONS, PROPERTIES & RESPONSIVE EDGES."
+            description="Use **Frames (F)** instead of flat groups so layout grids, **Constraints**, Fill, Stroke, and typography stay predictable when resizing."
+            focusTag={WORKSHOP_STATIONS[1].focusTag}
           />
 
           <FigmaPropertiesAnnotatedInteractive />
         </div>
       </section>
 
-      {/* 04 — Auto Layout */}
+      {/* STATION 03 — Auto Layout */}
       <section
-        id="figma-04"
-        aria-labelledby="heading-figma-04"
-        className="scroll-mt-32 border-b border-border-subtle bg-surface py-12 sm:py-14"
+        id="ws-autolayout"
+        aria-labelledby="heading-ws-03"
+        className="scroll-mt-32 border-b border-border-subtle bg-canvas py-12 sm:py-14"
       >
         <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
-          <LessonSectionHeader
-            num="04"
-            headingId="heading-figma-04"
-            category="AUTO LAYOUT"
-            title="LET FIGMA SPACE ITEMS FOR YOU."
-            description="**Auto Layout** keeps padding and gaps adaptive so buttons and stacks **never break when text changes**."
-            focusTag={LESSON_SECTIONS[3].focusTag}
+          <WorkshopStationHeader
+            num="03"
+            headingId="heading-ws-03"
+            category="AUTO LAYOUT (SHIFT + A)"
+            title="ENGINEER ADAPTIVE SPACING & FLEX STACKS."
+            description="**Auto Layout** locks internal padding and gaps so buttons, badges, and cards expand cleanly whenever copy changes."
+            focusTag={WORKSHOP_STATIONS[2].focusTag}
           />
 
           <FigmaAutoLayoutAnnotatedInteractive />
@@ -348,27 +380,47 @@ export function FigmaGuide() {
         </div>
       </section>
 
-      {/* 05 — Building a Simple Hero */}
+      {/* STATION 04 — Components, Variants & Design Systems */}
       <section
-        id="figma-05"
-        aria-labelledby="heading-figma-05"
+        id="ws-systems"
+        aria-labelledby="heading-ws-04"
+        className="scroll-mt-32 border-b border-border-subtle bg-surface py-12 sm:py-14"
+      >
+        <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
+          <WorkshopStationHeader
+            num="04"
+            headingId="heading-ws-04"
+            category="COMPONENTS, VARIANTS & DESIGN SYSTEMS"
+            title="BUILD ONCE, SYNC EVERYWHERE."
+            description="Turn repeated buttons and cards into **Master Components** with **Variants** and bind them to shared **Color & Spacing Tokens**."
+            focusTag={WORKSHOP_STATIONS[3].focusTag}
+          />
+
+          <WorkshopDesignSystemLab />
+        </div>
+      </section>
+
+      {/* STATION 05 — Interface Construction */}
+      <section
+        id="ws-construct"
+        aria-labelledby="heading-ws-05"
         className="scroll-mt-32 border-b border-border-subtle bg-canvas py-12 sm:py-14"
       >
         <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
-          <LessonSectionHeader
+          <WorkshopStationHeader
             num="05"
-            headingId="heading-figma-05"
-            category="BUILD YOUR FIRST HERO"
-            title="PUTTING IT ALL TOGETHER."
-            description="Follow **6 practical steps** to structure your first website hero, then test it interactively below."
-            focusTag={LESSON_SECTIONS[4].focusTag}
+            headingId="heading-ws-05"
+            category="INTERFACE CONSTRUCTION"
+            title="CONSTRUCT A COMPLETE HERO SECTION."
+            description="Follow the **6-stage interface assembly flow**, then construct and test your own live hero frame in the interactive sandbox below."
+            focusTag={WORKSHOP_STATIONS[4].focusTag}
           />
 
           <CraftSlide27BuildingInterfaceDemo hideSandboxTab />
 
           <div>
             <h3 className="mb-3 font-display text-lg font-bold text-ink">
-              Try It Now: Mini Hero Practice Card
+              Interactive Construction Sandbox: Build &amp; Tune Your Hero
             </h3>
             <MiniFigmaExercise
               initialHeadline="WE TURN BOLD IDEAS INTO DIGITAL EXPERIENCES."
@@ -379,152 +431,52 @@ export function FigmaGuide() {
         </div>
       </section>
 
-      {/* 06 — Quick Cheat Sheet */}
+      {/* STATION 06 — Guided Projects */}
       <section
-        id="figma-06"
-        aria-labelledby="heading-figma-06"
+        id="ws-projects"
+        aria-labelledby="heading-ws-06"
         className="scroll-mt-32 border-b border-border-subtle bg-surface py-12 sm:py-14"
       >
         <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
-          <LessonSectionHeader
+          <WorkshopStationHeader
             num="06"
-            headingId="heading-figma-06"
-            category="QUICK CHEAT SHEET"
-            title="KEEP THIS HANDY WHILE YOU CREATE."
-            description="A **quick reference card** whenever you need a key, property, or contrast check."
-            focusTag={LESSON_SECTIONS[5].focusTag}
+            headingId="heading-ws-06"
+            category="GUIDED PROJECTS"
+            title="PRODUCE FINISHED WORK FROM A BRIEF."
+            description="Pick a project brief below, download the **starter wireframe SVG & copy sheet**, work through the 4 stages in Figma, and verify every checkpoint."
+            focusTag={WORKSHOP_STATIONS[5].focusTag}
           />
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div className="rounded-2xl border border-border-subtle bg-elevated p-5">
-              <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-2">
-                <span className="font-mono text-xs font-bold text-brand-magenta">
-                  TOOLS
-                </span>
-                <span className="font-mono text-xs text-muted">6 Handy Keys</span>
-              </div>
-              <div className="space-y-2 text-xs">
-                {[
-                  { key: 'V', tool: 'Move', note: 'Pick up and move things' },
-                  { key: 'F', tool: 'Frame', note: 'Make a paper or screen box' },
-                  { key: 'R', tool: 'Rectangle', note: 'Draw boxes and cards' },
-                  { key: 'O', tool: 'Ellipse', note: 'Draw circles and dots' },
-                  { key: 'T', tool: 'Text', note: 'Write headlines and copy' },
-                  { key: 'Shift + A', tool: 'Auto Layout', note: 'Line up & space evenly' },
-                ].map((item) => (
-                  <div
-                    key={item.key}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle bg-canvas px-3 py-2"
-                  >
-                    <div className="flex items-center gap-2">
-                      <kbd className="rounded bg-dark px-2 py-0.5 font-mono text-[11px] font-bold text-white">
-                        {item.key}
-                      </kbd>
-                      <strong className="font-display font-bold text-ink">{item.tool}</strong>
-                    </div>
-                    <span className="text-muted">{item.note}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-border-subtle bg-elevated p-5">
-              <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-2">
-                <span className="font-mono text-xs font-bold text-brand-magenta">
-                  EDIT PROPERTIES
-                </span>
-                <span className="font-mono text-xs text-muted">Right Panel</span>
-              </div>
-              <div className="space-y-2 text-xs">
-                {[
-                  { num: '01', name: 'Position', desc: 'Move left/right (X) or up/down (Y)' },
-                  { num: '02', name: 'Size', desc: 'Width (W) and Height (H) in pixels' },
-                  { num: '03', name: 'Fill', desc: 'Inside color of a shape or text' },
-                  { num: '04', name: 'Stroke', desc: 'Border line around the edge' },
-                  { num: '05', name: 'Corner Radius', desc: 'Make corners round or pill-shaped' },
-                  { num: '06', name: 'Text Settings', desc: 'Font style, size, boldness & gaps' },
-                ].map((prop) => (
-                  <div
-                    key={prop.name}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle bg-canvas px-3 py-2"
-                  >
-                    <div>
-                      <span className="mr-1.5 font-mono text-[11px] font-bold text-brand-magenta">
-                        {prop.num}
-                      </span>
-                      <strong className="font-display font-bold text-ink">{prop.name}</strong>
-                    </div>
-                    <span className="text-muted">{prop.desc}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-border-strong bg-elevated p-5">
-              <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-2">
-                <span className="font-mono text-xs font-bold text-ink">
-                  DESIGN CHECKLIST
-                </span>
-                <span className="font-mono text-xs text-muted">Quick Check</span>
-              </div>
-              <div className="space-y-2 text-xs">
-                {[
-                  { name: 'Grid', desc: 'Line up boxes and menus cleanly down straight columns.' },
-                  { name: 'Hierarchy', desc: 'Make the main title biggest so people read it first.' },
-                  { name: 'Contrast', desc: 'Check that words stay clear against their background.' },
-                  { name: 'Consistency', desc: 'Use matching button styles, gaps, and colors everywhere.' },
-                  { name: 'Spacing', desc: 'Leave calm empty space so nothing looks crowded.' },
-                ].map((pr, idx) => (
-                  <div
-                    key={pr.name}
-                    className="rounded-lg border border-border-subtle bg-canvas px-3 py-2"
-                  >
-                    <strong className="font-display font-extrabold text-ink">
-                      0{idx + 1} · {pr.name}
-                    </strong>
-                    <span className="mt-0.5 block text-muted">{pr.desc}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-dark bg-dark px-5 py-4 text-sm font-semibold text-white">
-            <strong className="text-brand-orange">Remember: </strong>
-            <HighlightText
-              variant="dark"
-              text="You don’t need to memorize shortcuts — focus on **why and when each tool fits your goal**."
-            />
-          </div>
+          <WorkshopProjectStudio />
         </div>
       </section>
 
-      {/* Bottom Navigation Bar */}
+      {/* Bottom Workspace Bridge */}
       <section className="bg-canvas py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-dark bg-dark p-7 text-white sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-3xl border border-dark bg-dark p-7 text-white sm:flex-row sm:items-center">
             <div>
-              <span className="font-display text-xs font-semibold text-brand-orange">
-                Next Step
+              <span className="font-mono text-xs font-bold text-[#A896FF]">
+                CONTINUE YOUR WORKFLOW
               </span>
-              <h2 className="mt-1 font-display text-2xl font-bold text-white">
-                Ready to Build Your First Poster or Hero Screen?
+              <h2 className="mt-1 font-poppins text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-white">
+                Need fresh visual inspiration or quick spacing tests?
               </h2>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/learn/chapter-06"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#2A2928] bg-[#20201F] px-4 py-2.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:border-brand-orange hover:text-brand-orange"
+                to="/explore"
+                className="inline-flex items-center gap-2 rounded-full border border-[#2A2928] bg-[#20201F] px-5 py-2.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:border-[#684AFF]"
               >
-                <Layers size={15} aria-hidden="true" />
-                <span>Module 06 Notes</span>
+                <Compass size={14} aria-hidden="true" />
+                <span>Explore Breakdowns</span>
               </Link>
               <Link
-                to="/design-guide"
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-magenta px-4 py-2.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:bg-brand-magenta-hover"
+                to="/lab"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-magenta px-5 py-2.5 font-display text-xs font-semibold text-white no-underline transition-colors hover:bg-brand-magenta-hover"
               >
-                <Compass size={15} aria-hidden="true" />
-                <span>Buka Design Guide</span>
+                <FlaskConical size={14} aria-hidden="true" />
+                <span>Open Playground</span>
               </Link>
             </div>
           </div>

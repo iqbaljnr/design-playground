@@ -6,6 +6,9 @@ import {
   CheckCircle2,
   Sparkles,
   HelpCircle,
+  Layers,
+  Library,
+  Sliders,
 } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
 import { ChapterHeader } from '../components/learning/ChapterHeader';
@@ -25,6 +28,75 @@ import { MiniFigmaExercise } from '../components/interactive/MiniFigmaExercise';
 import { HighlightText } from '../components/ui/HighlightText';
 import { getAdjacentChapters, getChapterById } from '../content/modules';
 import { useLearningStore } from '../stores/learningStore';
+
+const CHAPTER_CONNECTIONS: Record<
+  string,
+  {
+    principleLabel: string;
+    principleTo: string;
+    playgroundLabel: string;
+    playgroundTo: string;
+    workshopLabel: string;
+    workshopTo: string;
+  }
+> = {
+  'chapter-01': {
+    principleLabel: 'Visual Hierarchy & Clarity',
+    principleTo: '/principles?tab=all',
+    playgroundLabel: 'Composition Playground',
+    playgroundTo: '/playground?tool=composition',
+    workshopLabel: 'Workshop 01: First Interface',
+    workshopTo: '/workshop',
+  },
+  'chapter-02': {
+    principleLabel: 'Spatial Anatomy & Elements',
+    principleTo: '/principles?tab=grid',
+    playgroundLabel: 'Composition Playground',
+    playgroundTo: '/playground?tool=composition',
+    workshopLabel: 'Station 01: Core Tools',
+    workshopTo: '/workshop',
+  },
+  'chapter-03': {
+    principleLabel: 'Contrast, Balance & Grid Rules',
+    principleTo: '/principles?tab=grid',
+    playgroundLabel: 'Composition Playground',
+    playgroundTo: '/playground?tool=composition',
+    workshopLabel: 'Workshop 03: Swiss Poster',
+    workshopTo: '/workshop',
+  },
+  'chapter-04': {
+    principleLabel: 'Color 60-30-10 & Type Scale',
+    principleTo: '/principles?tab=color',
+    playgroundLabel: 'Type & Color Playgrounds',
+    playgroundTo: '/playground?tool=color',
+    workshopLabel: 'Station 04: Design Tokens',
+    workshopTo: '/workshop',
+  },
+  'chapter-05': {
+    principleLabel: '12-Col Grid & 8pt Cadence',
+    principleTo: '/principles?tab=grid',
+    playgroundLabel: 'Grid Playground',
+    playgroundTo: '/playground?tool=grid',
+    workshopLabel: 'Workshop 01: Grid Skeleton',
+    workshopTo: '/workshop',
+  },
+  'chapter-06': {
+    principleLabel: 'Spatial Systems Reference',
+    principleTo: '/principles?tab=grid',
+    playgroundLabel: 'Grid Playground',
+    playgroundTo: '/playground?tool=grid',
+    workshopLabel: 'Station 02: Frames & Props',
+    workshopTo: '/workshop',
+  },
+  'chapter-07': {
+    principleLabel: 'UI Tokens & Typography Rules',
+    principleTo: '/principles?tab=typography',
+    playgroundLabel: 'Type Playground',
+    playgroundTo: '/playground?tool=typography',
+    workshopLabel: 'Station 03–06: Auto Layout & Build',
+    workshopTo: '/workshop',
+  },
+};
 
 export function LearningModule() {
   const { chapterId = 'chapter-01' } = useParams();
@@ -416,7 +488,69 @@ export function LearningModule() {
           </div>
         </section>
 
-        {/* 7. PREVIOUS / NEXT MODULE NAVIGATION */}
+        {/* 7. CONNECTED ACROSS STUDIO (PRINCIPLES LIBRARY, PLAYGROUND & WORKSHOP) */}
+        {(() => {
+          const conn = CHAPTER_CONNECTIONS[chapter.id] ?? CHAPTER_CONNECTIONS['chapter-01'];
+          return (
+            <section
+              aria-label="Connected studio resources"
+              className="rounded-2xl border border-border-subtle bg-elevated p-5 sm:p-6"
+            >
+              <span className="font-mono text-[10px] font-bold text-brand-magenta block">
+                CONNECTED STUDIO ECOSYSTEM
+              </span>
+              <h2 className="mt-1 font-display text-lg font-bold text-ink">
+                Connect this lesson to rules, live experiments, and real builds
+              </h2>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <Link
+                  to={conn.principleTo}
+                  className="group flex items-center justify-between rounded-xl border border-border-subtle bg-surface p-3.5 no-underline hover:border-brand-magenta transition-colors"
+                >
+                  <div>
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-brand-magenta">
+                      <Library size={11} /> PRINCIPLES LIBRARY
+                    </span>
+                    <span className="mt-1 block font-display text-xs font-bold text-ink">
+                      {conn.principleLabel}
+                    </span>
+                  </div>
+                  <ArrowRight size={13} className="text-muted group-hover:text-brand-magenta" />
+                </Link>
+                <Link
+                  to={conn.playgroundTo}
+                  className="group flex items-center justify-between rounded-xl border border-border-subtle bg-surface p-3.5 no-underline hover:border-brand-magenta transition-colors"
+                >
+                  <div>
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-brand-magenta">
+                      <Sliders size={11} /> PLAYGROUND
+                    </span>
+                    <span className="mt-1 block font-display text-xs font-bold text-ink">
+                      {conn.playgroundLabel}
+                    </span>
+                  </div>
+                  <ArrowRight size={13} className="text-muted group-hover:text-brand-magenta" />
+                </Link>
+                <Link
+                  to={conn.workshopTo}
+                  className="group flex items-center justify-between rounded-xl border border-border-subtle bg-surface p-3.5 no-underline hover:border-brand-magenta transition-colors"
+                >
+                  <div>
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-brand-magenta">
+                      <Layers size={11} /> WORKSHOP
+                    </span>
+                    <span className="mt-1 block font-display text-xs font-bold text-ink">
+                      {conn.workshopLabel}
+                    </span>
+                  </div>
+                  <ArrowRight size={13} className="text-muted group-hover:text-brand-magenta" />
+                </Link>
+              </div>
+            </section>
+          );
+        })()}
+
+        {/* 8. PREVIOUS / NEXT MODULE NAVIGATION */}
         <LearningNavigation prev={prev} next={next} />
       </div>
     </PageContainer>

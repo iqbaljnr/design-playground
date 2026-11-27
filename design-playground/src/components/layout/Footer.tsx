@@ -56,33 +56,39 @@ export function Footer() {
 
           <div className="lg:col-span-3">
             <h3 className="mb-4 font-display text-xs font-semibold text-[#B8B2AE]">
-              Workshop Spaces
+              Studio Architecture
             </h3>
             <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
+                >
+                  Discover Home <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/explore"
+                  className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
+                >
+                  Explore Breakdowns <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </li>
               <li>
                 <Link
                   to="/hub"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
-                  Module Hub <ArrowUpRight size={14} aria-hidden="true" />
+                  Learn · Learning Path <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/design-guide"
+                  to="/principles"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
-                  3 Core Principles Guide{' '}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/figma"
-                  className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
-                >
-                  Figma Guide &amp; Mini Exercise{' '}
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  Principles Library <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               <li>
@@ -90,15 +96,15 @@ export function Footer() {
                   to="/lab"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
-                  Interactive Design Lab <ArrowUpRight size={14} aria-hidden="true" />
+                  Playground <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/hub"
+                  to="/figma"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
-                  Workshop Modules <ArrowUpRight size={14} aria-hidden="true" />
+                  Workshop <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
             </ul>

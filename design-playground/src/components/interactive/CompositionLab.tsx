@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Grid, RotateCcw, Plus, Trash2 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { HighlightText } from '../ui/HighlightText';
@@ -79,8 +79,40 @@ export function CompositionLab() {
   const [selectedId, setSelectedId] = useState<string>('el-1');
   const [showGrid, setShowGrid] = useState(true);
   const [showAnnotations, setShowAnnotations] = useState(true);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const draggingIdRef = useRef<string | null>(null);
 
   const selected = elements.find((el) => el.id === selectedId) ?? elements[0];
+
+  // Live visual center-of-mass calculation weighted by size & opacity
+  const totalMass = elements.reduce((acc, el) => acc + el.size * (el.opacity / 100), 0) || 1;
+  const centerX = Math.round(
+    elements.reduce((acc, el) => acc + el.x * el.size * (el.opacity / 100), 0) / totalMass
+  );
+  const centerY = Math.round(
+    elements.reduce((acc, el) => acc + el.y * el.size * (el.opacity / 100), 0) / totalMass
+  );
+  const offsetX = centerX - 50;
+  const balanceLabel =
+    Math.abs(offsetX) <= 6
+      ? 'Centered Equilibrium'
+      : Math.abs(offsetX) <= 14
+      ? 'Asymmetric Tension'
+      : offsetX < 0
+      ? 'Left-Heavy Weight'
+      : 'Right-Heavy Weight';
+
+  const moveItemToPointer = (id: string, clientX: number, clientY: number) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const pctX = Math.round(Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100)));
+    const pctY = Math.round(Math.max(8, Math.min(88, ((clientY - rect.top) / rect.height) * 100)));
+    setElements((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, x: pctX, y: pctY } : item))
+    );
+  };
 
   const updateSelected = (patch: Partial<CanvasShape>) => {
     if (!selected) return;
@@ -164,8 +196,18 @@ export function CompositionLab() {
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Stage Canvas */}
         <div className="border-b border-border-subtle p-5 lg:col-span-7 lg:border-r lg:border-b-0">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-mono text-[11px] font-semibold text-muted">
+              Drag any shape directly on the canvas to feel balance
+            </span>
+            <span className="rounded-full border border-border-strong bg-surface px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-ink tabular-nums">
+              {balanceLabel} ({centerX}%, {centerY}%)
+            </span>
+          </div>
+
           <div
-            className={`relative h-[380px] w-full overflow-hidden rounded-xl border border-border-strong bg-canvas ${showGrid ? 'playground-grid-bg' : ''
+            ref={stageRef}
+            className={`relative h-[380px] w-full overflow-hidden rounded-xl border border-border-strong bg-canvas select-none ${showGrid ? 'playground-grid-bg' : ''
               }`}
           >
             {showGrid && (
@@ -178,6 +220,12 @@ export function CompositionLab() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-1/2 h-px border-t border-dashed border-dark/25"
                 />
+                {/* Live Visual Center-of-Mass Marker */}
+                <div
+                  aria-hidden="true"
+                  style={{ left: `${centerX}%`, top: `${centerY}%` }}
+                  className="pointer-events-none absolute z-30 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand-magenta bg-white/90 shadow-2xs transition-[left,top] duration-75"
+                />
               </>
             )}
 
@@ -187,7 +235,36 @@ export function CompositionLab() {
                 <button
                   key={item.id}
                   type="button"
-                  aria-label={`Select ${item.label}`}
+                  aria-label={`Drag or select ${item.label}`}
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    setSelectedId(item.id);
+                    draggingIdRef.current = item.id;
+                    try {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  onPointerMove={(e) => {
+                    if (draggingIdRef.current !== item.id) return;
+                    moveItemToPointer(item.id, e.clientX, e.clientY);
+                  }}
+                  onPointerUp={(e) => {
+                    if (draggingIdRef.current === item.id) {
+                      draggingIdRef.current = null;
+                      try {
+                        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                          e.currentTarget.releasePointerCapture(e.pointerId);
+                        }
+                      } catch {
+                        // ignore
+                      }
+                    }
+                  }}
+                  onPointerCancel={() => {
+                    draggingIdRef.current = null;
+                  }}
                   onClick={() => setSelectedId(item.id)}
                   style={{
                     left: `${item.x}%`,
@@ -195,7 +272,7 @@ export function CompositionLab() {
                     transform: `translate(-50%, -50%) rotate(${item.rotation}deg)`,
                     opacity: item.opacity / 100,
                   }}
-                  className={`absolute cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-magenta ${isSelected ? 'z-20' : 'z-10'
+                  className={`absolute touch-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-brand-magenta ${isSelected ? 'z-20' : 'z-10'
                     }`}
                 >
                   {item.shape === 'circle' && (

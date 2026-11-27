@@ -6,10 +6,10 @@
 
 | Role | Token | Hex Value | RGB / Description |
 |---|---|---|---|
-| **Background Utama (Primary Canvas)** | `--color-canvas` | `#EDEEF0` | `rgb(237, 238, 240)` — Architectural warm porcelain gray studio tone |
+| **Background Utama (Primary Canvas)** | `--color-canvas` | `#FCFCFC` | `rgb(252, 252, 252)` — Crisp architectural studio off-white ground |
 | **Warna Utama (Primary Ink / Text / Obsidian)** | `--color-ink` / `--color-dark` | `#0A0A0A` | `rgb(10, 10, 10)` — Deep solid architectural black for titles & dark CTAs |
 | **Warna Kedua: Surface (Cards / Panels)** | `--color-elevated` | `#FFFFFF` | `rgb(255, 255, 255)` — Crisp white elevated cards |
-| **Warna Kedua: Section Recess** | `--color-surface` | `#E5E6E9` | `rgb(229, 230, 233)` — Secondary section divider backgrounds |
+| **Warna Kedua: Section Recess** | `--color-surface` | `#F3F4F6` | `rgb(243, 244, 246)` — Secondary subtle section divider backgrounds |
 | **Warna Kedua: Muted Text** | `--color-muted` | `#737373` | `rgb(115, 115, 115)` — Neutral editorial gray for metadata & monospace labels |
 | **Borders (Hairlines)** | `--color-border-subtle` | `#DCDDE1` | Subtle divider border lines |
 | **Warna Accent Utama (Signature Violet)** | `--color-brand-magenta` | `#684AFF` | `rgb(104, 74, 255)` — Electric Royal Violet / Ultraviolet from Blakk |
@@ -18,11 +18,12 @@
 | **Soft Accent Border** | `--border-accent-soft` | `#D0C8FF` | Soft violet pill border line |
 | **Dark Accent Text on Soft Tint** | `--ink-accent-deep` | `#4929D6` | Accessible high-contrast violet text on light badges |
 
-## 2. Typography Pairings
+## 2. Typography Pairings (Hero-Unified System)
 
-- **Editorial Serif:** `Instrument Serif` (Headlines, signature chapter titles, hero statements)
-- **Display Sans:** `Montserrat` / `Plus Jakarta Sans` (Section headers, cards, navigation)
-- **Monospace Metadata:** `ui-monospace` (Lesson badges, timing indicators, indexes)
+- **Headlines (`--font-poppins`):** `Poppins` Bold (`700`, `-0.03em` tracking, `1.08–1.12` leading) — dipakai konsisten dari Hero hingga seluruh judul halaman & section.
+- **Subheadlines & UI (`--font-display`):** `Montserrat` (`500–600`, `-0.02em` tracking) — dipakai untuk subheadline, judul kartu, navigasi, dan tombol.
+- **Body & Explanations (`--font-sans`):** `Plus Jakarta Sans` (`400–500`, `1.65` line-height) — dipakai untuk paragraf penjelasan agar ringan dan nyaman dibaca.
+- **Monospace Metadata (`--font-mono`):** `ui-monospace` (Nomor langkah, badge teknis, rasio & keycaps)
 
 ## 3. Quality & Linter Compliance
 

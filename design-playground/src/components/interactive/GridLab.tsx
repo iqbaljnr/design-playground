@@ -47,6 +47,26 @@ export function GridLab() {
     setShowOverlay(true);
   };
 
+  const applyDensity = (mode: 'dense' | 'balanced' | 'airy') => {
+    if (mode === 'dense') {
+      setGutter(8);
+      setPadding(12);
+    } else if (mode === 'balanced') {
+      setGutter(20);
+      setPadding(24);
+    } else {
+      setGutter(32);
+      setPadding(44);
+    }
+  };
+
+  const activeDensity =
+    gutter <= 12 && padding <= 16
+      ? 'dense'
+      : gutter >= 28 && padding >= 36
+      ? 'airy'
+      : 'balanced';
+
   return (
     <div className="overflow-hidden rounded-2xl border border-border-subtle bg-elevated">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-surface px-5 py-3.5">
@@ -57,6 +77,26 @@ export function GridLab() {
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center rounded-lg border border-border-strong bg-elevated p-0.5">
+            {([
+              { id: 'dense', label: 'Dense' },
+              { id: 'balanced', label: 'Balanced' },
+              { id: 'airy', label: 'Airy' },
+            ] as const).map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => applyDensity(preset.id)}
+                className={`rounded-md px-2.5 py-1 font-display text-[11px] font-semibold transition-colors cursor-pointer ${
+                  activeDensity === preset.id
+                    ? 'bg-brand-magenta text-white'
+                    : 'text-muted hover:text-ink'
+                }`}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => setShowOverlay((prev) => !prev)}

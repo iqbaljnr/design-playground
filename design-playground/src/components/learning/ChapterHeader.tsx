@@ -45,11 +45,11 @@ export function ChapterHeader({
               </span>
             </div>
 
-            <h1 className="font-editorial-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.08] tracking-[-0.02em] text-ink">
+            <h1 className="font-poppins text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.09] tracking-[-0.03em] text-ink">
               {chapter.title}
             </h1>
 
-            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-muted font-normal max-w-xl">
+            <p className="mt-2.5 font-sans text-sm sm:text-[15px] leading-[1.65] text-muted-surface font-normal max-w-xl">
               <HighlightText text={chapter.subtitle} variant="soft" />
             </p>
           </div>

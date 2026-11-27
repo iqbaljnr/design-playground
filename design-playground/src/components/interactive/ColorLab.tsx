@@ -295,6 +295,20 @@ export function ColorLab() {
               style={{ backgroundColor: bgColor, color: fgColor }}
               className="mt-4 rounded-xl border border-border-subtle p-6"
             >
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono text-[10px] font-bold opacity-80">
+                  60-30-10 LIVE HIERARCHY
+                </span>
+                <span
+                  style={{
+                    backgroundColor: baseHex,
+                    color: getBestInkForBackground(baseHex),
+                  }}
+                  className="rounded-full px-2.5 py-0.5 font-display text-[11px] font-bold"
+                >
+                  10% Accent CTA
+                </span>
+              </div>
               <div className="font-display text-2xl font-bold leading-tight">
                 Readability Preview Heading (24px Bold)
               </div>
@@ -302,6 +316,12 @@ export function ColorLab() {
                 Normal body text (16px) needs at least a 4.5:1 contrast ratio so
                 readers stay comfortable across screens and lighting.
               </p>
+              {/* Live 60-30-10 Proportion Strip */}
+              <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full border border-black/15">
+                <div style={{ width: '60%', backgroundColor: bgColor }} title="60% Background" />
+                <div style={{ width: '30%', backgroundColor: fgColor }} title="30% Foreground Ink" />
+                <div style={{ width: '10%', backgroundColor: baseHex }} title="10% Accent" />
+              </div>
             </div>
           </div>
 

@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
-  Compass,
   Grid as GridIcon,
   Layers,
+  Library,
   Palette,
   Sliders,
   Sparkles,
@@ -66,7 +67,24 @@ const PRINCIPLE_TABS: Array<{
 ];
 
 export function DesignGuide() {
-  const [activeTab, setActiveTab] = useState<GuideTab>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlTab = searchParams.get('tab');
+  const initialTab: GuideTab =
+    urlTab === 'color' || urlTab === 'typography' || urlTab === 'grid'
+      ? urlTab
+      : 'all';
+  const [activeTab, setActiveTab] = useState<GuideTab>(initialTab);
+
+  useEffect(() => {
+    if (urlTab === 'color' || urlTab === 'typography' || urlTab === 'grid' || urlTab === 'all') {
+      setActiveTab(urlTab);
+    }
+  }, [urlTab]);
+
+  const selectTab = (tab: GuideTab) => {
+    setActiveTab(tab);
+    setSearchParams(tab === 'all' ? {} : { tab });
+  };
 
   return (
     <PageContainer>
@@ -74,30 +92,36 @@ export function DesignGuide() {
       <section className="border-b border-border-subtle bg-canvas">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-2">
-              <Badge tone="cobalt">Design Guide &amp; Playbook</Badge>
-              <span className="font-mono text-xs text-muted">03 Core Principles</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-1 text-xs font-semibold text-ink">
+              <Library size={13} className="text-brand-magenta" aria-hidden="true" />
+              <span className="font-mono">PRINCIPLES LIBRARY</span>
+              <span className="text-border-strong">·</span>
+              <span className="text-muted">Connected Knowledge Rules</span>
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-              Foundations of Interface Design: Color, Typography &amp; Spatial Layout
+            <h1 className="mt-4 font-poppins text-3xl sm:text-4xl lg:text-[2.95rem] font-bold leading-[1.09] tracking-[-0.032em] text-ink">
+              Design Principles Library: Color, Typography &amp; Spatial Systems
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-3.5 font-sans text-sm sm:text-[15px] leading-[1.68] text-muted-surface max-w-2xl">
               <HighlightText
                 variant="soft"
-                text="The three fundamental pillars that separate **amateur mockups** from **production-grade digital products**. Not merely decorating a canvas, but engineering a **clear, comfortable, and intentional visual communication system**."
+                text="Not isolated reference docs — every principle here connects directly to its **Learning Path lesson**, **Playground experiment**, and **Workshop build**."
               />
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 pt-2">
-              <Button to="/lab" variant="cobalt">
+              <Button to="/playground" variant="cobalt">
                 <Sliders size={15} aria-hidden="true" />
-                <span>Open Interactive Lab</span>
+                <span>Test in Playground</span>
               </Button>
-              <Button to="/figma" variant="secondary">
+              <Button to="/hub" variant="secondary">
+                <BookOpen size={15} aria-hidden="true" />
+                <span>Open Learning Path</span>
+              </Button>
+              <Button to="/workshop" variant="secondary">
                 <Layers size={15} aria-hidden="true" />
-                <span>Explore Figma Guide</span>
+                <span>Apply in Workshop</span>
               </Button>
             </div>
           </div>
@@ -111,7 +135,7 @@ export function DesignGuide() {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => selectTab(tab.id)}
                   className={`flex flex-col items-start justify-between rounded-xl border p-4 text-left transition-colors cursor-pointer ${
                     isActive
                       ? 'border-brand-magenta bg-elevated shadow-xs ring-2 ring-brand-magenta/15'
@@ -156,11 +180,11 @@ export function DesignGuide() {
                 <Badge tone="dark">Executive Summary</Badge>
                 <span className="font-mono text-xs text-muted">3 Interlocking Pillars</span>
               </div>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <h2 className="mt-2 font-poppins text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">
                 The Three Core Pillars of Visual Interface Systems
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base max-w-3xl">
-                Interface design is never a collection of isolated decorations. Color sets emotional tone and action focus; typography establishes the hierarchy of thought; and the spatial grid weaves order and balance across the viewport.
+              <p className="mt-2.5 font-sans text-sm sm:text-[15px] leading-[1.68] text-muted-surface max-w-2xl">
+                Color sets emotional tone and action focus; typography establishes reading order; and the spatial grid weaves balance across every screen.
               </p>
             </div>
 
@@ -319,12 +343,12 @@ export function DesignGuide() {
               </div>
             </div>
 
-            {/* Key Takeaways Box */}
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8">
+            {/* Key Takeaways + Studio Connection */}
+            <div className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 space-y-5">
               <h4 className="font-display text-base font-bold text-ink sm:text-lg">
                 Designer Rules of Thumb: UI Color Theory
               </h4>
-              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm text-ink/80">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm text-ink/80">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                   <span><strong>Never use a 50:50 ratio</strong> between two bright, saturated colors—it creates visual vibration and eye fatigue.</span>
@@ -342,6 +366,26 @@ export function DesignGuide() {
                   <span><strong>Always validate at least 4.5:1 contrast</strong> (WCAG AA) so messages remain legible under low brightness or outdoor sunlight.</span>
                 </li>
               </ul>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+                <span className="font-mono text-[11px] font-bold text-brand-magenta">
+                  CONNECTED ACROSS STUDIO
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    to="/learn/chapter-04"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3.5 py-1.5 font-display text-xs font-semibold text-ink no-underline hover:border-brand-magenta"
+                  >
+                    <BookOpen size={12} /> Lesson: M04 Type &amp; Color
+                  </Link>
+                  <Link
+                    to="/playground?tool=color"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-dark px-3.5 py-1.5 font-display text-xs font-semibold text-white no-underline hover:bg-brand-magenta"
+                  >
+                    <Sliders size={12} /> Test in Color Playground
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -400,12 +444,12 @@ export function DesignGuide() {
               </div>
             </div>
 
-            {/* Key Takeaways Box */}
-            <div className="rounded-2xl border border-border-subtle bg-canvas p-6 sm:p-8">
+            {/* Key Takeaways + Studio Connection */}
+            <div className="rounded-2xl border border-border-subtle bg-canvas p-6 sm:p-8 space-y-5">
               <h4 className="font-display text-base font-bold text-ink sm:text-lg">
                 Designer Rules of Thumb: UI Typography
               </h4>
-              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm text-ink/80">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm text-ink/80">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                   <span><strong>Establish decisive scale jumps:</strong> Avoid timid differences like an 18px title above 16px body copy. Use clear jumps like 28px/32px down to 15px/16px.</span>
@@ -423,6 +467,26 @@ export function DesignGuide() {
                   <span><strong>Limit to maximum 2 font families:</strong> Pair one expressive display/serif for key headlines with a clean geometric sans-serif for UI elements.</span>
                 </li>
               </ul>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+                <span className="font-mono text-[11px] font-bold text-brand-magenta">
+                  CONNECTED ACROSS STUDIO
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    to="/learn/chapter-04"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3.5 py-1.5 font-display text-xs font-semibold text-ink no-underline hover:border-brand-magenta"
+                  >
+                    <BookOpen size={12} /> Lesson: M04 Type &amp; Color
+                  </Link>
+                  <Link
+                    to="/playground?tool=typography"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-dark px-3.5 py-1.5 font-display text-xs font-semibold text-white no-underline hover:bg-brand-magenta"
+                  >
+                    <Sliders size={12} /> Test in Type Playground
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -481,12 +545,12 @@ export function DesignGuide() {
               </div>
             </div>
 
-            {/* Key Takeaways Box */}
-            <div className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8">
+            {/* Key Takeaways + Studio Connection */}
+            <div className="rounded-2xl border border-border-subtle bg-surface p-6 sm:p-8 space-y-5">
               <h4 className="font-display text-base font-bold text-ink sm:text-lg">
                 Designer Rules of Thumb: Grid &amp; Composition
               </h4>
-              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm text-ink/80">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm text-ink/80">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                   <span><strong>Snap spacing to multiples of 8px:</strong> Use 8, 16, 24, 32, 48, 64px for padding and margins to create mathematically harmonious rhythm.</span>
@@ -504,6 +568,26 @@ export function DesignGuide() {
                   <span><strong>Maintain consistent edge alignment:</strong> Anchor components along one dominant edge (typically strong left align) to create a natural visual path.</span>
                 </li>
               </ul>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+                <span className="font-mono text-[11px] font-bold text-brand-magenta">
+                  CONNECTED ACROSS STUDIO
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    to="/learn/chapter-05"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-elevated px-3.5 py-1.5 font-display text-xs font-semibold text-ink no-underline hover:border-brand-magenta"
+                  >
+                    <BookOpen size={12} /> Lesson: M05 Layout &amp; Grid
+                  </Link>
+                  <Link
+                    to="/playground?tool=grid"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-dark px-3.5 py-1.5 font-display text-xs font-semibold text-white no-underline hover:bg-brand-magenta"
+                  >
+                    <Sliders size={12} /> Test in Grid Playground
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -514,25 +598,25 @@ export function DesignGuide() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-border-subtle bg-elevated p-8 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
-              <span className="font-display text-xs font-semibold text-brand-magenta">Next Steps</span>
+              <span className="font-mono text-xs font-bold text-brand-magenta">CONTINUE ACROSS STUDIO</span>
               <h2 className="mt-1 font-display text-2xl font-bold text-ink">
-                Ready to Apply These 3 Principles to Figma?
+                Ready to Construct With These Principles?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Continue your journey by learning Figma tools (Frames, Auto Layout, Component Properties) or experiment in the interactive sandbox.
+                Test rules interactively in Playground, follow the structured Learning Path, or build real deliverables in Workshop.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Button to="/figma" variant="cobalt">
+              <Button to="/workshop" variant="cobalt">
                 <Layers size={16} aria-hidden="true" />
-                <span>Open Figma Guide</span>
+                <span>Enter Workshop</span>
               </Button>
               <Link
-                to="/lab"
+                to="/playground"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border-strong bg-surface px-5 py-2.5 font-display text-sm font-semibold text-ink no-underline transition-colors hover:border-brand-magenta hover:text-brand-magenta"
               >
-                <Compass size={16} aria-hidden="true" />
-                <span>Open Design Lab</span>
+                <Sliders size={16} aria-hidden="true" />
+                <span>Open Playground</span>
               </Link>
             </div>
           </div>
