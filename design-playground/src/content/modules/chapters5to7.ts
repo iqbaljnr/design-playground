@@ -8,126 +8,144 @@ export const CHAPTERS_5_TO_7: Chapter[] = [
     phase: 'phase-01',
     phaseLabel: 'Visual Foundations',
     title: 'Layout & Composition',
-    subtitle: 'Using **columns, safe margins, scan paths**, and vibrant **Swiss grids**',
+    subtitle: 'Structure every frame using **columns, safe margins, scan paths**, and **modern Swiss grids**',
     learningObjective:
-      'Set clean **margins, column gutters**, and clear **eye-scan paths** for posters and hero screens.',
+      'Architect clean **column grids, 8pt spacing cadence**, and natural **Z/F reading paths** for both posters and responsive web screens.',
     durationMinutes: 25,
     accentColor: 'cobalt',
     introduction:
-      'Great layouts aren’t guesswork — **invisible columns and safe edges** hold every block steady. Master **margins, gutters, eye patterns**, and colorful Swiss Editorial grids.',
+      'Strong layouts are never arranged by guessing pixel positions. Invisible **columns, margins, and 8pt spacing steps** do the heavy structural work so your typography and visuals sit effortlessly in place.',
     terminology: [
       {
-        term: 'Margin',
+        term: 'Outer Margin',
         definition:
-          'The **safe outer border** keeping words away from the paper or screen edge.',
+          'Protective **breathing frame** keeping headlines and visuals comfortably away from paper or viewport edges.',
       },
       {
-        term: 'Gutter',
+        term: 'Column Gutter',
         definition:
-          'The **even column gap** keeping side-by-side blocks from colliding.',
+          'Consistent **empty channel** between neighboring columns so side-by-side blocks never visually collide.',
       },
       {
-        term: 'Whitespace',
+        term: '8pt Spatial Grid',
         definition:
-          '**Intentional open space** left clear so headlines and focal art breathe.',
+          'Stepping all gaps and padding in multiples of **8px (`8, 16, 24, 32, 48`)** for instant optical harmony.',
       },
       {
-        term: 'Swiss Editorial Style',
+        term: 'Swiss Editorial Grid',
         definition:
-          'Clean **grid structure, bold typography**, and clarity — and **vibrant colors** are welcome.',
+          'Disciplined **asymmetric columns, crisp typography**, generous negative space — and bold color is welcome.',
       },
     ],
     topics: [
       {
         id: 'm5-t1',
         number: '5.1',
-        title: 'What Is a Layout Grid?',
+        title: 'Why Grids Give You Creative Freedom',
         summary:
-          'Think of a grid like **ruled guide paper** that keeps every card and text edge aligned.',
+          'A layout grid is **not a rigid cage** — it removes guesswork so you can focus energy on hierarchy and expression.',
         details: [
-          'Turn on **4–6 columns** for A3 posters and **12 columns** for wide web frames.',
-          'Invisible tracks stop sections from drifting out of line.',
+          '**Match columns to medium:** Use **4–6 columns** for vertical posters/mobile, and **12 columns** for wide desktop screens.',
+          '**Why 12 columns wins on web:** `12` divides evenly into **2, 3, 4, or 6 equal cards** — plus asymmetric splits like `7 + 5` or `8 + 4`.',
+          '**Snap edges consistently:** Start and end elements strictly on column edges, never floating randomly inside gutters.',
         ],
         exampleNote:
-          'Enabling **Figma Layout Grids** at minute one keeps both challenges organized.',
+          'Turning on a **12-column Layout Grid** in Figma before adding text keeps hero sections, navbars, and cards locked to the exact same rails.',
+        mentorNote:
+          'Think of a grid like musical tempo: musicians improvise freely *because* the underlying beat stays steady.',
         diagram: 'grid-anatomy',
       },
       {
         id: 'm5-t2',
         number: '5.2',
-        title: 'Margins, Gutters & Inner Padding',
+        title: 'Margins, Gutters & 8pt Padding Cadence',
         summary:
-          '**Margins** guard outer edges; **Gutters** separate columns; **Padding** cushions text inside boxes.',
+          'Keep three spacing roles distinct: **Margins frame the page**, **Gutters separate columns**, and **Padding cushions cards**.',
         details: [
-          'Keep outer desktop margins spacious (**48–72px**) so copy never crowds borders.',
-          'Step gaps in **multiples of 8** (8, 16, 24, 32, 48) for automatic consistency.',
+          '**Protect outer margins:** Give desktop sections generous side margins (`48–72px`) and mobile screens at least `16–24px`.',
+          '**Stick to the 8pt scale:** Use `8, 16, 24, 32, 48, 64px` instead of arbitrary numbers like `13px` or `29px`.',
+          '**Horizontal button padding ≈ 2× vertical:** A button with `24px` left/right padding and `12px` top/bottom padding always looks optically balanced.',
         ],
         exampleNote:
-          'Give buttons roughly **2× side padding** (24px) vs. top/bottom (12px).',
+          'Inside a card, `24px` padding around the perimeter paired with `8px` title-to-body spacing creates clean Gestalt grouping automatically.',
+        mentorNote:
+          'Whenever a layout looks subtly "off," inspect your gaps with Option/Alt in Figma—usually two sibling gaps differ by an accidental 5–7px.',
         diagram: 'margins-vs-gutters',
       },
       {
         id: 'm5-t3',
         number: '5.3',
-        title: 'Mix Grid Widths for Energy',
+        title: 'Asymmetric Column Splits Create Energy',
         summary:
-          'Asymmetrical splits like **4 cols + 2 cols** look much livelier than flat 50/50 halves.',
+          'Uneven column pairings like **7 + 5** or **8 + 4** feel far more editorial and dynamic than flat 50/50 halves.',
         details: [
-          'Anchor your headline across **wider columns**, balancing a crisp shape or open space beside it.',
-          'Leaving quiet open space aims attention right toward the **main headline**.',
+          '**Give the focal point wider span:** Anchor a bold display headline across **7 columns**, and place supporting context + CTA in **5 columns**.',
+          '**Leave deliberate quiet columns:** Leaving 2–3 columns empty in a poster or hero creates dramatic directional pull toward your title.',
+          '**Collapse cleanly on phones:** Asymmetric desktop grids should always stack into one clean left-aligned column under `768px`.',
         ],
         exampleNote:
-          '**Generous top corner air** lets bold titles and CTAs hit instantaneously.',
+          'Our Home Hero pairs a **7-column display headline** on the left with a **5-column context & CTA block** aligned to the same top baseline.',
+        mentorNote:
+          'Never force two columns to hold identical amounts of text just to make them symmetrical. Embrace purposeful asymmetry.',
         diagram: 'grid-rhythm',
       },
       {
         id: 'm5-t4',
         number: '5.4',
-        title: 'How Eyes Scan (Z & F Patterns)',
+        title: 'Design With Natural Scan Paths (Z & F)',
         summary:
-          'Eyes trace a **Z-pattern** across posters/heroes and skim an **F-pattern** down text lists.',
+          'Place headlines, visuals, and buttons directly along how eyes naturally move: **Z-pattern on visual heroes**, **F-pattern on reading pages**.',
         details: [
-          '**Z-Pattern (Poster & Hero):** Top-left logo → Top-right badge → Big title → CTA button.',
-          '**F-Pattern (Text Pages):** Eyes hug the left rail jumping across bold headings.',
+          '**Z-Pattern (Posters & Landing Heroes):** Eyes sweep Top-Left → Top-Right → diagonally across the centerpiece → finishing at the primary CTA.',
+          '**F-Pattern (Articles & Dashboards):** Eyes track straight down the left margin, skimming bold subheadings and first few words.',
+          '**Front-load key words:** In F-pattern reading lists, put the most meaningful concept at the **start** of every bullet or heading.',
         ],
         exampleNote:
-          'Place your **primary CTA** right where the Z-scan finishes.',
+          'Placing the primary **"Enter Playground →"** button right where the viewer’s eye lands after scanning headline and subtitle maximizes clarity.',
+        mentorNote:
+          'Close your eyes, open them on your design, and notice where your pupils move in the first 2 seconds. Put your primary CTA at the end of that natural path.',
         diagram: 'reading-patterns',
       },
       {
         id: 'm5-t5',
         number: '5.5',
-        title: 'Poster vs. Website Hero',
+        title: 'Poster Composition vs. Website Hero',
         summary:
-          'A wall poster hooks **passersby in 2 seconds**; a website hero greets visitors **above the fold**.',
+          'Both share the same **Hook → Context → Action** skeleton, adapted for static distance vs. interactive screens.',
         details: [
-          '**Poster (Tall A3):** Giant headline, key motif, date/venue block, generous margins.',
-          '**Web Hero (Wide Laptop):** Compact navbar + H1 value prop + short bio + crisp buttons.',
+          '**Print Poster (Tall A3):** Built for 2–3 meter viewing—huge headline scale, one unmistakable graphic anchor, crisp logistics block at the bottom.',
+          '**Web Hero (Wide 16:9):** Built for interactive engagement—clear value proposition, concise 1-sentence explanation, and an immediately visible CTA above the fold.',
+          '**Never overload above the fold:** Show one clear thesis and one dominant visual rather than cramming five sections into the first screen.',
         ],
         exampleNote:
-          'Both rely on one chain: **Big Hook → Core Details → Clear Action**.',
+          'A gallery poster hooks walkers with bold type + negative space; a studio landing page pairs that same headline discipline with an interactive stage.',
+        mentorNote:
+          'Test your web hero inside a `1280×720` laptop frame, not just a huge `2560px` external monitor—most real visitors see your site on laptops and phones.',
         diagram: 'poster-vs-web',
       },
       {
         id: 'm5-t6',
         number: '5.6',
-        title: 'Swiss Editorial Style (Not Just Black & White!)',
+        title: 'Modern Swiss Editorial Style',
         summary:
-          'Swiss style blends **sharp grids and clear type** with **vivid, intentional colors**.',
+          'Swiss design is defined by **objective grid order and sharp typography** — not boring grayscale minimalism.',
         details: [
-          '**Myth:** "Swiss Editorial means plain black-and-white minimalism only."',
-          '**Fact:** Bold orange, magenta, or cobalt blocks thrive on a clean Swiss grid.',
+          '**Myth vs. Reality:** Swiss style does *not* restrict you to plain black-and-white—classic Swiss posters used vibrant vermilion, cobalt, and amber.',
+          '**Core hallmarks:** Clean sans-serif hierarchy, crisp flush-left typography, visible mathematical rhythm, and generous open canvas.',
+          '**Tone + Accent harmony:** Pair warm architectural neutrals (`#FCFCFC` / `#0A0A0A`) with one electric color accent for unmistakable studio polish.',
         ],
         exampleNote:
-          'Pair #F2F2F2 ground + #171717 ink with **vivid #C2185B or #FF8A3D** accents.',
+          'Combining crisp `#FCFCFC` ground, `#0A0A0A` bold `Poppins` headlines, and `#684AFF` Royal Violet focal accents delivers classic Swiss clarity with contemporary energy.',
+        mentorNote:
+          'Minimalism isn’t about deleting personality—it’s about deleting **noise** so your typography, imagery, and color hit twice as hard.',
         diagram: 'swiss-editorial',
         beforeAfter: {
-          beforeTitle: 'Common Myth',
+          beforeTitle: 'Common Misconception',
           beforeNote:
-            'Assuming Swiss style forces **dull grayscale boxes** with zero color energy.',
-          afterTitle: 'Real Swiss Style',
+            'Treating Swiss layout as **lifeless grayscale boxes** afraid of bold scale or focal color.',
+          afterTitle: 'Authentic Swiss Editorial',
           afterNote:
-            '**Clean column structure, expressive type**, generous space, and **vivid accent color**.',
+            '**Strict 12-column alignment, bold typographic contrast**, open breathing canvas, and **one decisive brand color**.',
         },
       },
     ],
@@ -146,9 +164,9 @@ export const CHAPTERS_5_TO_7: Chapter[] = [
     learningCheckpoint:
       'You know **Margins vs. Gutters**, **Z/F reading flow**, and **colorful Swiss grids**.',
     keyTakeaways: [
-      '**Margins** protect outer edges; **Gutters** separate neighboring columns.',
-      'Use **Z-Pattern flow** to guide eyes toward buttons on posters and heroes.',
-      '**Swiss Editorial** combines structured grids with **bold expressive colors**.',
+      '**Margins** protect outer edges, **Gutters** keep columns separate, and **8pt steps** keep spacing harmonious.',
+      'Asymmetric column splits (`7 + 5`) and **Z/F scan paths** guide viewers effortlessly toward your CTA.',
+      '**Swiss Editorial design** unites disciplined grid structure with confident typography and intentional accent color.',
     ],
     miniChecks: [
       {
@@ -185,106 +203,119 @@ export const CHAPTERS_5_TO_7: Chapter[] = [
     phase: 'phase-02',
     phaseLabel: 'Figma & Interface Tooling',
     title: 'Figma Essentials',
-    subtitle: 'Understanding Figma’s **workspace, Frames, core tools**, and **everyday shortcuts**',
+    subtitle: 'Work like a pro from day one: **clean workspace habits, Frames (F), alignment**, and **core shortcuts**',
     learningObjective:
-      'Use **Frames (F), basic shapes, text modes, alignment**, and clean **Export** workflows.',
+      'Navigate Figma smoothly, structure designs inside **Frames (F)** rather than loose groups, and export crisp production assets.',
     durationMinutes: 35,
     accentColor: 'orange',
     introduction:
-      'You do not need 50 menus to build cleanly in Figma. Master **6 workspace zones, Frames (F), and 8 helpful shortcuts** to create posters and screens smoothly.',
+      'Great interface designers rarely touch 90% of Figma’s hidden menus. Mastering **Frames (F), clean layer hierarchy, optical alignment, and 8 core shortcuts** lets your hands keep pace with your ideas.',
     terminology: [
       {
         term: 'Frame (F)',
         definition:
-          'Your **real artboard or screen container** (A3 Poster or Desktop) where layers live.',
+          'A **smart artboard or UI container** that supports Layout Grids, Auto Layout, Clip Content, and direct Export.',
       },
       {
         term: 'Group (Cmd/Ctrl + G)',
         definition:
-          'A **temporary bundle** to drag loose items together without grids or padding.',
+          'A **temporary wrapper** purely for dragging loose objects together — lacks padding, grids, or real bounds.',
       },
       {
-        term: 'Properties Panel (Right)',
+        term: 'Inspector Panel (Right)',
         definition:
-          'Context menu on the right to adjust **size, color, type, align, and export**.',
+          'Context-aware panel controlling **position, sizing, Auto Layout, fills, typography, and export**.',
       },
       {
         term: 'Fill vs. Stroke',
         definition:
-          '**Fill** colors the inside surface; **Stroke** outlines the outer border.',
+          '**Fill** paints the inside surface of a layer; **Stroke** draws an inside, center, or outside border hairline.',
       },
     ],
     topics: [
       {
         id: 'm6-t1',
         number: '6.1',
-        title: 'The 4 Main Areas of Figma',
+        title: 'Mastering Figma’s 4 Workspace Zones',
         summary:
-          'Figma divides cleanly into **Left (Pages/Layers), Center (Canvas), Right (Properties), and Toolbar**.',
+          'Keep your mental map simple: **Left = Hierarchy (Layers)**, **Center = Infinite Canvas**, **Right = Precision Controls**, **Bottom/Top = Tools**.',
         details: [
-          '**Left Sidebar:** Lists Pages and Layers — name key blocks clearly (Title, CTA_Btn).',
-          '**Center Canvas:** Open workspace — hold Space + Drag to pan, zoom cleanly.',
-          '**Right Panel:** Controls dimensions, fills, typography, alignment, and Export.',
+          '**Left Layers Panel:** Name major sections clearly (`Hero_Header`, `Primary_CTA`, `Card_Grid`) so teammates—and future you—never hunt through `Frame 42`.',
+          '**Center Canvas:** Pan effortlessly with `Space + Drag` and zoom smoothly with `Cmd/Ctrl + Scroll` without losing focus.',
+          '**Right Design Panel:** Adjust exact pixel values (`W`, `H`, `Gap`, `Padding`) numerically instead of nudging blindly by eye.',
         ],
         exampleNote:
-          'Naming key layers early avoids getting lost among **20 "Rectangle" items**.',
+          'Clean layer names mirror real frontend HTML structure (`Header`, `Main_Grid`, `Modal_Card`), making developer handoff effortless.',
+        mentorNote:
+          'A messy Layers panel slows down every revision. Take 5 seconds to name your top-level frames as soon as you create them.',
         diagram: 'figma-layers-frame',
       },
       {
         id: 'm6-t2',
         number: '6.2',
-        title: 'Frames (F) vs. Groups & Shapes',
+        title: 'Frames (F) Always Beat Groups',
         summary:
-          'Start every poster or screen with a **Frame (F)** — never drop layers loosely onto blank canvas.',
+          'Treat **Frames (`F`) as real containers (`<div>` or pages)** — never build screens out of loose shapes on a blank canvas.',
         details: [
-          'Press F and pick ready presets on the right (**Print A3** or **Desktop 1440×1024**).',
-          'Draw boxes (R), circles (O) with Shift held down, or crisp vectors (P).',
-          'Check Layers so every text and shape stays **indented inside your Frame**.',
+          '**Pick real presets immediately:** Press `F` and select **Desktop `1440×1024`**, **iPhone `390×844`**, or **Print `A3`** from the right panel.',
+          '**Why Frames win over Groups:** Only Frames support **Layout Grids, Auto Layout, Clip Content, Constraints, and clean single-click Exports**.',
+          '**Check nesting indentation:** Glance at the Left Panel to verify every headline and card sits indented *inside* your parent Frame.',
         ],
         exampleNote:
-          'Objects sitting outside the Frame won’t appear in **PDF or PNG exports**.',
+          'If a button accidentally sits outside your Desktop Frame in the Layers list, it will disappear completely when you export PNG/PDF or hit Present.',
+        mentorNote:
+          'Golden rule of senior UI engineers: **Default to Frames (`F`) for 95% of containers.** Reserve Groups (`Cmd/Ctrl + G`) only for quick vector illustrations.',
         diagram: 'frame-vs-group',
       },
       {
         id: 'm6-t3',
         number: '6.3',
-        title: 'Text Boxes, Colors & Outlines',
+        title: 'Text Box Sizing, Fills & Crisp Strokes',
         summary:
-          'Press T: **click once** for short button labels; **drag a box** for wrapping paragraphs.',
+          'Match text box behavior to the text’s role: **Auto Width for short labels**, **Fixed Width + Auto Height for wrapping paragraphs**.',
         details: [
-          'Tune **font, weight, line height, and Fill** inside the right panel.',
-          'Keep borders thin with **Stroke (+)** and avoid muddy heavy shadows.',
+          '**Single-click `T` (Auto Width):** Ideal for navigation items, badges, and buttons so containers expand naturally as labels change.',
+          '**Drag a box `T` (Auto Height):** Ideal for paragraphs and headlines so text wraps cleanly inside your column grid (`max 60ch`).',
+          '**Inside Strokes stay tidy:** Set `1px` card borders to **Inside** so border thickness never adds surprise pixels to your box width.',
         ],
         exampleNote:
-          'Auto-width single clicks let **button labels expand** naturally when edited.',
+          'Setting a paragraph box to **Auto Height + Fill Container** ensures long copy pushes sibling elements cleanly downward instead of overlapping them.',
+        mentorNote:
+          'Never leave paragraphs in "Fixed Size" mode—one extra word will silently clip or collide with the element below it.',
         diagram: 'text-box-modes',
       },
       {
         id: 'm6-t4',
         number: '6.4',
-        title: 'Line Things Up & Export Your Work',
+        title: 'Exact Alignment & Clean Asset Export',
         summary:
-          'Snap layers fast with top-right **Align icons**, then export clean **PNG 2x or PDF**.',
+          'Never eyeball spacing — use **Align tools, Option/Alt distance checks**, and verified **2× PNG / SVG exports**.',
         details: [
-          'Select 2+ items and tap **Align Left / Vertical Centers** at top-right.',
-          'Select your outer **Main Frame** → scroll right panel bottom → **Export PNG 2x / PDF**.',
+          '**Snap with Align controls:** Select 2+ layers and use the top-right **Align Left / Align Vertical Centers / Tidy Up** icons.',
+          '**Inspect exact pixel gaps:** Select any element, hold **`Option` (Mac) or `Alt` (Windows)**, and hover neighbors to read redline pixel measurements.',
+          '**Export sharp assets:** Select the outer parent Frame → Export **`PNG 2x`** for retina presentations, **`SVG`** for crisp icons/logos, or **`PDF`** for print.',
         ],
         exampleNote:
-          'Check **Export Preview** to verify nothing is clipped before downloading.',
+          'Checking the tiny **Export Preview thumbnail** before clicking Export catches clipped edges or transparent backgrounds immediately.',
+        mentorNote:
+          'Hold `Option/Alt` obsessively while reviewing your draft—clean `16px / 24px / 32px` gaps are immediately obvious to trained eyes.',
         diagram: 'align-export',
       },
       {
         id: 'm6-t5',
         number: '6.5',
-        title: '8 Shortcuts That Save Time',
+        title: '8 Shortcuts That Double Your Speed',
         summary:
-          'Single-letter shortcuts keep focus on **layout choices** instead of hunting menus.',
+          'Memorize **8 single-hand shortcuts** so tool switching becomes muscle memory and your focus stays purely on design judgment.',
         details: [
-          '**Core Keys:** V Move · F Frame · R Box · O Circle · T Text · P Pen · Shift+A Auto Layout · Cmd/Ctrl+G Group.',
-          'Hold Option/Alt and hover neighboring layers to inspect **exact pixel gaps**.',
+          '**Creation keys:** `F` (Frame) · `T` (Text) · `R` (Rectangle) · `O` (Ellipse) · `P` (Pen tool).',
+          '**Structure & control:** `V` (Return to Move tool) · `Shift + A` (Wrap in Auto Layout) · `Cmd/Ctrl + D` (Duplicate with exact step offset).',
+          '**Instant zoom checks:** `Shift + 0` (True **100% real-world reading scale**) and `Shift + 1` (Zoom to fit entire canvas).',
         ],
         exampleNote:
-          'Tap V right after drawing or typing to return to the safe **Move cursor**.',
+          'Pressing **`Shift + 0`** every few minutes stops beginners from designing giant `24px` body copy or unreadable `9px` footnotes.',
+        mentorNote:
+          'Keep your left hand resting near `V / F / T / Shift + A / Option`—within one week, hunting through toolbar icons will feel painfully slow.',
         diagram: 'shortcut-keys',
       },
     ],
@@ -303,9 +334,9 @@ export const CHAPTERS_5_TO_7: Chapter[] = [
     learningCheckpoint:
       'You know **Figma’s workspace**, why **Frames (F) beat Groups**, and how to **Export**.',
     keyTakeaways: [
-      'Start every project inside a **named Frame (F)** with nested layers.',
-      'Use **V, F, R, O, T** + **Option/Alt** distance check to move quickly.',
-      'Align cleanly with top-right **Align tools** instead of eyeballing.',
+      'Build every layout inside properly named **Frames (`F`)** — never loose shapes on a blank canvas.',
+      'Use **`Option/Alt`** distance inspection and **`Shift + 0` (100% zoom)** to catch spacing and scale errors early.',
+      'Match text mode to intent: **Auto Width** for buttons/labels, **Auto Height** for wrapping paragraphs.',
     ],
     miniChecks: [
       {
@@ -341,104 +372,119 @@ export const CHAPTERS_5_TO_7: Chapter[] = [
     phase: 'phase-02',
     phaseLabel: 'Figma & Interface Tooling',
     title: 'Figma for Interface Design',
-    subtitle: 'Building **adaptive Auto Layout buttons**, reusable **Components**, and **Present previews**',
+    subtitle: 'Engineer real responsive UI using **Auto Layout (`Shift + A`), Components**, and **100% Present Previews**',
     learningObjective:
-      'Structure clean web heroes using **Auto Layout (Shift + A), Components**, and **Present mode (▶)**.',
+      'Build adaptive interfaces with **Auto Layout (Hug vs. Fill)**, scalable **Main Components**, and interactive **Prototype Previews**.',
     durationMinutes: 35,
     accentColor: 'lime',
     introduction:
-      'Bridge graphic layout into **interactive web UI**. Three practical Figma workflows — **Auto Layout, Reusable Components, and 100% Present Previews** — prepare you for Challenge 02.',
+      'Static mockups break the moment real copy changes or screens shrink. Mastering **Auto Layout (`Shift + A`), Hug vs. Fill sizing, and Reusable Components** turns your Figma files into living interface systems ready for engineering.',
     terminology: [
       {
         term: 'Auto Layout (Shift + A)',
         definition:
-          'Smart container rules that keep **padding and gaps consistent** when text or screen sizes change.',
+          'Figma’s equivalent of **CSS Flexbox** — automatically maintains exact padding, alignment, and gaps as content grows.',
       },
       {
-        term: 'Main Component & Copy',
+        term: 'Component & Instance',
         definition:
-          'A **master element** whose style updates sync across every copy automatically.',
+          'One **Main Component (master)** drives unlimited **Instances** — updating the master syncs every copy instantly.',
       },
       {
-        term: 'Hug vs. Fill',
+        term: 'Hug vs. Fill Sizing',
         definition:
-          '**Hug** shrinks/grows around text inside buttons; **Fill** stretches text/boxes across columns.',
+          '**Hug** wraps snugly around content (buttons/tags); **Fill** stretches smoothly across available parent width (paragraphs/cards).',
       },
       {
-        term: 'Present Mode (Play)',
+        term: 'Present Mode (▶)',
         definition:
-          'Top-right **Play (▶) preview** showing true typography scale above the fold.',
+          'Interactive full-screen browser simulation to verify **real scale, click flow, and above-the-fold balance**.',
       },
     ],
     topics: [
       {
         id: 'm7-t1',
         number: '7.1',
-        title: 'Desktop Frames & Real Reading Size',
+        title: 'Real Viewport Scale & Above-the-Fold Discipline',
         summary:
-          'Start in a **1440 × 1024 Desktop Frame** and press Shift + 0 often to judge true size.',
+          'Design desktop UI inside a **`1440 × 1024` Frame** (checking the top **`800px` laptop fold**) and inspect regularly at **100% zoom**.',
         details: [
-          'Arrange top logo and menu links cleanly across **one horizontal bar**.',
-          'Viewing zoomed at **100%** reveals undersized subheadlines or tiny buttons immediately.',
+          '**Respect the laptop fold (`~760–820px`):** Make sure your navbar, headline, value prop, and primary CTA all land cleanly without scrolling.',
+          '**Comfortable tap & click targets:** Keep buttons around **`40–48px` tall** with crisp `14–15px` labels so they feel effortless to hit.',
+          '**Avoid zooming illusions:** Designing zoomed out at 45% tricks you into making headlines too huge and body text too tiny—tap **`Shift + 0`** often.',
         ],
         exampleNote:
-          'A **14–16px CTA label** inside a **~48px tall button** feels balanced to scan and tap.',
+          'A `44px` tall primary button with `24px` horizontal padding and `14px` SemiBold text feels immediately balanced on both desktop and mobile.',
+        mentorNote:
+          'Always verify your interface at **true 100% size (`Shift + 0`)** before deciding whether a font feels "too small" or "too big."',
         diagram: 'screen-containers',
       },
       {
         id: 'm7-t2',
         number: '7.2',
-        title: 'Auto Layout — Smart Buttons & Stacks',
+        title: 'Auto Layout (`Shift + A`) — Think in Stacks',
         summary:
-          '**Shift + A** turns text or stacked blocks into **adaptive containers** that never look lopsided.',
+          'Wrap every button, navbar, and card inside **Auto Layout (`Shift + A`)** so spacing stays mathematical when text edits happen.',
         details: [
-          'On buttons: press Shift + A on text and set **24px side padding / 14px vertical**.',
-          'On hero copy: wrap Eyebrow + H1 + Intro + CTAs vertically with **clean 16–24px gaps**.',
+          '**Buttons without rectangles:** Never draw a rectangle behind text—select your text layer, press **`Shift + A`**, add background Fill, corner radius, and `24px / 12px` padding.',
+          '**Nest stacks cleanly:** Put horizontal stacks (like a CTA row) inside vertical stacks (Headline → Body → CTA Row) with deliberate `8px / 24px` gaps.',
+          '**Maps 1:1 to frontend code:** Clean Auto Layout trees translate directly into Tailwind Flexbox (`flex-col gap-6 p-8`), making engineers love your handoff.',
         ],
         exampleNote:
-          'Renaming "Go" to "Explore Projects" **resizes cleanly** without touching padding boxes.',
+          'Changing a button label from **"Start"** to **"Explore the Playground"** automatically stretches the pill while keeping exact `24px` side margins.',
+        mentorNote:
+          'If you find yourself manually dragging six elements down by `12px` every time a headline wraps to a second line, that frame is begging for Auto Layout.',
         diagram: 'auto-layout-diagram',
       },
       {
         id: 'm7-t3',
         number: '7.3',
-        title: 'Reuse Elements With Components',
+        title: 'Components — Edit Once, Update Everywhere',
         summary:
-          'Convert repeated navbars or buttons into a **Component** so copies stay visually unified.',
+          'Turn repeated UI blocks (**buttons, navbars, lesson cards, badges**) into **Main Components** so consistency never drifts.',
         details: [
-          'Right-click a finished button → **Create Component** (turns purple diamond).',
-          'Drag instances from **Assets**; tweaking the master color updates every instance.',
+          '**Create once (`Cmd/Ctrl + Option/Alt + K`):** Design one solid button cleanly with Auto Layout, then convert it into a purple-diamond **Main Component**.',
+          '**Override content, inherit style:** Each **Instance** lets you customize text or icons while still inheriting padding, font, and color updates from the Master.',
+          '**Organize Variants for states:** Group `Primary / Secondary` or `Default / Hover` inside one Component Set so switching button states takes one click.',
         ],
         exampleNote:
-          'Ideal for syncing primary **Explore My Work** buttons across screens.',
+          'Updating the Master Button’s accent from blue to `#684AFF` Royal Violet updates all 14 buttons across 5 pages in under one second.',
+        mentorNote:
+          'Rule of Three: **the moment you copy-paste the same UI block a third time, turn it into a Component.**',
         diagram: 'component-reuse',
       },
       {
         id: 'm7-t4',
         number: '7.4',
-        title: 'Hug vs. Fill Sizing (Made Simple)',
+        title: 'Hug vs. Fill — The Secret to Responsive UI',
         summary:
-          'Use **Hug contents** on buttons/pills, and **Fill container** on paragraphs so lines wrap cleanly.',
+          'Master just two resizing settings: **`Hug contents`** for self-sized controls, and **`Fill container`** for fluid text and cards.',
         details: [
-          '**Hug contents:** wraps tightly around button labels and tags.',
-          '**Fill container:** matches column width so multi-line bios adapt without overflowing.',
+          '**`Hug contents` (Shrink-to-fit):** Use on buttons, category pills, and badges so their container grows or shrinks precisely around their label.',
+          '**`Fill container` (Stretch-to-fit):** Use on headlines, paragraphs, and inner card rows so resizing the parent card automatically reflows text without overflow.',
+          '**Test by dragging the outer edge:** Drag your card wider and narrower right inside Figma—if nothing breaks or clips, your Hug/Fill setup is production-ready.',
         ],
         exampleNote:
-          'Stick to clean **8px increments (8, 16, 24, 32)** across padding and gaps.',
+          'Setting a card’s outer frame to `Fixed 360px` width (`Hug` height) while setting its title and description text inside to **`Fill container`** makes resizing effortless.',
+        mentorNote:
+          'Whenever text overflows outside an Auto Layout card, 99% of the time the text layer is still stuck on `Fixed` or `Hug` instead of **`Fill container`**.',
         diagram: 'hug-vs-fill',
       },
       {
         id: 'm7-t5',
         number: '7.5',
-        title: 'Link a Click & Check Present Mode',
+        title: 'Interactive Prototypes & Present Mode Audit',
         summary:
-          'Wire a quick click transition in **Prototype** and inspect your hero full-size with **Play (▶)**.',
+          'Connect core flows in **Prototype mode** and click **Play (`▶`)** to experience your interface as a real user, not just a static artboard.',
         details: [
-          'Open **Prototype** → drag node from CTA button to Screen 2 → set **On Click → Navigate**.',
-          'Click **Play (▶)** to judge above-the-fold balance like a real visitor.',
+          '**Wire key journeys only:** Link primary nav items, card clicks, and primary CTAs (`On Click → Navigate To / Open Overlay`) to test real flow.',
+          '**Use calm Smart Animate transitions:** Pair `Ease Out` (`250–350ms`) with subtle opacity/position moves—skip bouncy gimmicks.',
+          '**Audit like a first-time visitor:** In Present mode, check whether every clickable area looks interactive and whether you ever feel lost.',
         ],
         exampleNote:
-          '**Present mode** immediately catches cramped nav links or off-balance hero columns.',
+          'Clicking through your own **Explore → Modal Inspector → Close** flow in Present mode reveals cramped padding or confusing actions immediately.',
+        mentorNote:
+          'Never present raw zoomed-out canvas screenshots to clients or reviewers—always open **Present Mode (`▶`)** so they experience real scale and flow.',
         diagram: 'present-preview',
       },
     ],
@@ -457,9 +503,9 @@ export const CHAPTERS_5_TO_7: Chapter[] = [
     learningCheckpoint:
       'You can build **adaptive Auto Layout stacks, Components**, and preview screens at **100% scale**.',
     keyTakeaways: [
-      '**Auto Layout (Shift + A)** keeps buttons and text stacks tidy automatically.',
-      'Set buttons to **Hug contents** and wrapping body boxes to **Fill container**.',
-      'Always test final heroes in **Present mode (▶)** at real scale.',
+      'Use **Auto Layout (`Shift + A`)** for every button and stack so edits never break spacing.',
+      'Pair **`Hug contents`** on buttons/pills with **`Fill container`** on paragraphs and responsive card rows.',
+      'Convert repeated UI into **Components** and always audit final scale in **Present Mode (`▶`)**.',
     ],
     miniChecks: [
       {

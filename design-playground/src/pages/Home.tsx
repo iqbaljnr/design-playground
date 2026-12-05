@@ -4,10 +4,10 @@ import { HeroSpatialRoom } from '../components/home/hero-room';
 export function Home() {
   return (
     <PageContainer noTopPadding>
-      {/* FULL-EXPERIENCE 6-ACT SPATIAL SCROLL JOURNEY (NO DISCONNECTED SECTIONS) */}
+      {/* FULL-EXPERIENCE 5-ACT SPATIAL SCROLL JOURNEY */}
       <section
         aria-label="Spatial Studio Guided Experience"
-        className="relative w-full bg-canvas h-[540dvh]"
+        className="relative w-full bg-canvas h-[460dvh]"
       >
         <div className="sticky top-0 h-dvh w-full overflow-hidden">
           <HeroSpatialRoom />

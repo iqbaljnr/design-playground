@@ -68,6 +68,7 @@ export interface ChapterTopic {
   summary: string;
   details: string[];
   exampleNote: string;
+  mentorNote?: string;
   diagram?: DiagramKind;
   beforeAfter?: {
     beforeTitle: string;

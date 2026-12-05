@@ -352,7 +352,7 @@ export const EXPLORE_STUDIES: ExploreStudy[] = [
         'A dark translucent disc behind "4.5:1" boosts local contrast right where the primary metric sits.',
     },
     relatedPrinciples: ['WCAG Contrast Math', '60-30-10 Rule', 'Weight Compensation'],
-    relatedModuleRoute: { label: 'Open Design Guide: Color', to: '/design-guide' },
+    relatedModuleRoute: { label: 'Module 04: Typography & Color', to: '/learn/chapter-04' },
     playgroundTarget: {
       tool: 'color',
       ctaLabel: 'Verify Contrast in Playground',
@@ -738,7 +738,7 @@ export const EXPLORE_STUDIES: ExploreStudy[] = [
         'Uniform spacing intervals create visual music—breaking even one stripe width immediately feels off.',
     },
     relatedPrinciples: ['8pt Spatial System', 'Repetition & Rhythm', 'Scrim Contrast'],
-    relatedModuleRoute: { label: 'Open Design Guide: 8pt Grid', to: '/design-guide' },
+    relatedModuleRoute: { label: 'Module 05: Layout & Grid', to: '/learn/chapter-05' },
     playgroundTarget: {
       tool: 'grid',
       ctaLabel: 'Experiment with Spacing in Playground',
@@ -1054,7 +1054,7 @@ export const EXPLORE_STUDIES: ExploreStudy[] = [
       summary: 'Dark negative space creates immediate cinema-grade focus.',
     },
     relatedPrinciples: ['Dark Surface Elevation', 'Specular Edge', 'Title Safe Space'],
-    relatedModuleRoute: { label: 'Open Principles Library', to: '/principles' },
+    relatedModuleRoute: { label: 'Module 03: Design Principles', to: '/learn/chapter-03' },
     playgroundTarget: {
       tool: 'color',
       ctaLabel: 'Test Dark Surfaces in Playground',

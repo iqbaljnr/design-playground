@@ -51,15 +51,15 @@ export function LearningProgress() {
             {allChaptersDone ? 'All Modules Completed' : 'Next Recommended Step'}
           </span>
           <Link
-            to={allChaptersDone ? '/design-guide' : `/learn/${nextChapter.id}`}
+            to={allChaptersDone ? '/workshop' : `/learn/${nextChapter.id}`}
             className="inline-flex min-h-[46px] items-center justify-between gap-2 rounded-lg bg-brand-magenta px-4 py-2.5 font-display text-sm font-semibold text-white no-underline transition-colors hover:bg-brand-magenta-hover"
           >
             <span className="flex items-center gap-1.5">
               {allChaptersDone && <Sparkles size={15} aria-hidden="true" />}
               <span>
                 {allChaptersDone
-                  ? 'Buka 3 Core Principles Guide'
-                  : `Lanjut: M${nextChapter.number} — ${nextChapter.title}`}
+                  ? 'Enter Workshop Studio'
+                  : `Continue: M${nextChapter.number} — ${nextChapter.title}`}
               </span>
             </span>
             <ArrowRight size={16} aria-hidden="true" className="shrink-0" />

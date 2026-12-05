@@ -85,15 +85,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/principles"
-                  className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
-                >
-                  Principles Library <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/lab"
+                  to="/playground"
                   className="inline-flex items-center gap-1 text-[#E8E6E4] no-underline transition-colors hover:text-brand-orange"
                 >
                   Playground <ArrowUpRight size={14} aria-hidden="true" />

@@ -155,7 +155,7 @@ export const WORKSHOP_SCHEDULE: WorkshopSession[] = [
     phase: 'phase-03',
     description:
       'In-depth mastery of color harmony 60-30-10, WCAG 4.5:1 contrast standards, and typographic hierarchy scales.',
-    route: '/design-guide',
+    route: '/workshop',
     teachable: true,
     presenterTakeaways: [
       'Master the 60-30-10 color rule with high-contrast primary CTA buttons.',
@@ -179,7 +179,7 @@ export const WORKSHOP_SCHEDULE: WorkshopSession[] = [
     phase: 'phase-03',
     description:
       '8pt spatial rhythm, container padding, margins, gutters, responsive columns, and interactive component experimentation.',
-    route: '/design-guide',
+    route: '/workshop',
     teachable: true,
     presenterTakeaways: [
       'Anchor all spatial decisions to an 8pt increment grid.',
@@ -194,7 +194,7 @@ export const WORKSHOP_SCHEDULE: WorkshopSession[] = [
     phase: 'closing',
     description:
       'Student show-and-tell walkthroughs, constructive rubric-based peer feedback explaining design reasoning, and closing recap.',
-    route: '/design-guide',
+    route: '/workshop',
     teachable: true,
     presenterTakeaways: [
       'Students explain *why* they chose their layout grid, font scale, and palette ratios.',

@@ -4,7 +4,6 @@ import {
   BookOpen,
   Compass,
   Layers,
-  Library,
   Menu,
   Sliders,
   X,
@@ -14,7 +13,6 @@ import { BrandLogoMark } from '../ui/BrandLogoMark';
 const NAV_ITEMS = [
   { to: '/explore', label: 'Explore', icon: Compass },
   { to: '/hub', label: 'Learn', icon: BookOpen },
-  { to: '/principles', label: 'Principles Library', icon: Library },
   { to: '/playground', label: 'Playground', icon: Sliders },
   { to: '/workshop', label: 'Workshop', icon: Layers },
 ];

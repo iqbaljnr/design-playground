@@ -7,7 +7,6 @@ import { Home } from './pages/Home';
 import { Explore } from './pages/Explore';
 import { LearningHub } from './pages/LearningHub';
 import { LearningModule } from './pages/LearningModule';
-import { DesignGuide } from './pages/DesignGuide';
 import { FigmaGuide } from './pages/FigmaGuide';
 import { DesignLab } from './pages/DesignLab';
 
@@ -36,16 +35,16 @@ function AppShell() {
             <Route path="/hub" element={<LearningHub />} />
             <Route path="/learn" element={<Navigate to="/hub" replace />} />
             <Route path="/learn/:chapterId" element={<LearningModule />} />
-            <Route path="/principles" element={<DesignGuide />} />
-            <Route path="/design-guide" element={<DesignGuide />} />
-            <Route path="/guide" element={<Navigate to="/principles" replace />} />
+            <Route path="/principles" element={<Navigate to="/hub" replace />} />
+            <Route path="/design-guide" element={<Navigate to="/hub" replace />} />
+            <Route path="/guide" element={<Navigate to="/hub" replace />} />
             <Route path="/workshop" element={<FigmaGuide />} />
             <Route path="/figma" element={<FigmaGuide />} />
             <Route path="/playground" element={<DesignLab />} />
             <Route path="/lab" element={<DesignLab />} />
-            <Route path="/challenges*" element={<Navigate to="/principles" replace />} />
-            <Route path="/assets" element={<Navigate to="/principles" replace />} />
-            <Route path="/quiz" element={<Navigate to="/principles" replace />} />
+            <Route path="/challenges*" element={<Navigate to="/workshop" replace />} />
+            <Route path="/assets" element={<Navigate to="/explore" replace />} />
+            <Route path="/quiz" element={<Navigate to="/hub" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

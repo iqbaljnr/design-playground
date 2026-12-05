@@ -83,11 +83,11 @@ export const STORY_ACTS: StoryActContent[] = [
   {
     id: 'act-explore',
     index: 1,
-    eyebrow: '01 / 05 · EXPLORE',
+    eyebrow: '01 / 04 · EXPLORE',
     shortLabel: 'Explore',
     title: 'Curiosity starts with seeing why great work works.',
     resume:
-      'Not just a gallery of images. Inside Explore, click any poster, typography specimen, color palette, or UI layout to trigger Grid, Hierarchy, and Color X-Rays—and jump straight into testing the rule.',
+      'Not just a gallery of images. Inside Explore, click any poster, typography specimen, color palette, or UI layout to trigger Grid, Hierarchy, and Color X-Rays—and inspect the anatomy behind it.',
     highlights: ['16 Curated Studies', 'Grid & Hierarchy X-Ray', 'Color Map Proportions'],
     ctaLabel: 'Open Explore Archive',
     ctaTo: '/explore',
@@ -107,7 +107,7 @@ export const STORY_ACTS: StoryActContent[] = [
   {
     id: 'act-learn',
     index: 2,
-    eyebrow: '02 / 05 · LEARN',
+    eyebrow: '02 / 04 · LEARN',
     shortLabel: 'Learn',
     title: 'A progressive Learning Path, not a static syllabus.',
     resume:
@@ -129,33 +129,9 @@ export const STORY_ACTS: StoryActContent[] = [
     },
   },
   {
-    id: 'act-principles',
-    index: 3,
-    eyebrow: '03 / 05 · PRINCIPLES LIBRARY',
-    shortLabel: 'Principles',
-    title: 'System rules connected directly to lessons & labs.',
-    resume:
-      'The Principles Library distills Color Theory (60-30-10 & WCAG 4.5:1), Modular Typography Scales, and 8pt Spatial Grids into clear rules—each directly linked back to its Learn module and Playground lab.',
-    highlights: ['60-30-10 & WCAG Math', 'Modular Type Scales', '12-Col & 8pt Cadence'],
-    ctaLabel: 'Open Principles Library',
-    ctaTo: '/principles',
-    secondaryLabel: 'Test Rules Live',
-    secondaryTo: '/playground',
-    camera: {
-      camX: 1.25,
-      camY: 1.52,
-      camZ: 12.2,
-      lookX: 0.35,
-      lookY: 0.4,
-      lookZ: -5.5,
-      roll: 0.008,
-      fov: 50,
-    },
-  },
-  {
     id: 'act-playground',
-    index: 4,
-    eyebrow: '04 / 05 · PLAYGROUND',
+    index: 3,
+    eyebrow: '03 / 04 · PLAYGROUND',
     shortLabel: 'Playground',
     title: 'Touch design decisions live without opening Figma.',
     resume:
@@ -178,8 +154,8 @@ export const STORY_ACTS: StoryActContent[] = [
   },
   {
     id: 'act-workshop',
-    index: 5,
-    eyebrow: '05 / 05 · WORKSHOP',
+    index: 4,
+    eyebrow: '04 / 04 · WORKSHOP',
     shortLabel: 'Workshop',
     title: 'Construct real deliverables from a blank canvas.',
     resume:
@@ -240,21 +216,15 @@ const ACT_CURATED_SHOWCASES: Record<number, Record<number, FrustumSlot>> = {
     7: { uX: 0.56, uY: -0.06, depth: 8.5, rotX: -2, rotY: -17, rotZ: -3, scale: 0.95 },
     9: { uX: 0.67, uY: 0.26, depth: 8.1, rotX: 3, rotY: -22, rotZ: 5, scale: 0.98 },
   },
-  // ACT 3 — PRINCIPLES LIBRARY: Exact 3 core system cards (60-30-10 Contrast, Type Scale, 8pt Grid)
+  // ACT 3 — PLAYGROUND: 4 tactile experiment cards (Surface, Hue Waves, WCAG Contrast, 8pt Grid)
   3: {
-    6: { uX: 0.30, uY: 0.12, depth: 8.4, rotX: 2, rotY: -9, rotZ: -4, scale: 0.96 },
-    7: { uX: 0.49, uY: -0.16, depth: 8.9, rotX: -3, rotY: -15, rotZ: 3, scale: 0.98 },
-    8: { uX: 0.66, uY: 0.22, depth: 9.4, rotX: 4, rotY: -20, rotZ: -2, scale: 0.92 },
-  },
-  // ACT 4 — PLAYGROUND: 4 tactile experiment cards (Surface, Hue Waves, WCAG Contrast, 8pt Grid)
-  4: {
     4: { uX: 0.31, uY: 0.24, depth: 8.8, rotX: -5, rotY: -11, rotZ: -6, scale: 0.92 },
     6: { uX: 0.47, uY: -0.20, depth: 8.2, rotX: 5, rotY: -16, rotZ: 4, scale: 0.98 },
     3: { uX: 0.66, uY: 0.22, depth: 10.0, rotX: 4, rotY: -23, rotZ: 6, scale: 0.88 },
     8: { uX: 0.65, uY: -0.10, depth: 8.9, rotX: -4, rotY: -19, rotZ: -5, scale: 0.94 },
   },
-  // ACT 5 — WORKSHOP: 4 product-build cards (Screen Filmstrip, 8pt Spec, AURA UI, Industrial Studio UI)
-  5: {
+  // ACT 4 — WORKSHOP: 4 product-build cards (Screen Filmstrip, 8pt Spec, AURA UI, Industrial Studio UI)
+  4: {
     9: { uX: 0.29, uY: 0.26, depth: 9.6, rotX: 4, rotY: -8, rotZ: -5, scale: 0.86 },
     5: { uX: 0.46, uY: 0.02, depth: 8.3, rotX: 2, rotY: -14, rotZ: -2, scale: 1.04 },
     8: { uX: 0.66, uY: -0.20, depth: 9.1, rotX: -3, rotY: -21, rotZ: 4, scale: 0.89 },

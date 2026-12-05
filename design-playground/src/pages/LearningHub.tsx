@@ -137,23 +137,23 @@ export function LearningHub() {
             <div className="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface p-6">
               <div>
                 <span className="font-mono text-[10px] font-bold text-brand-magenta">
-                  FOUNDATIONS RULEBOOK
+                  HANDS-ON PRACTICE
                 </span>
                 <h3 className="mt-2 font-poppins text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink">
-                  Color, Type &amp; 8pt Cadence Reference
+                  Test Color, Type &amp; Grids Live
                 </h3>
                 <p className="mt-2 font-sans text-[13px] leading-[1.65] text-muted-surface">
-                  Want the distilled mathematical rules behind Modules 01–05 in one place? Jump into Principles Library or test them live in Playground.
+                  Ready to feel how Modules 01–05 behave in real time? Inspect visual references in Explore or test rules live in Playground.
                 </p>
               </div>
               <div className="mt-6 flex flex-col gap-2">
                 <Link
-                  to="/principles"
+                  to="/explore"
                   className="inline-flex items-center justify-between rounded-xl border border-border-strong bg-elevated px-4 py-2.5 font-display text-xs font-semibold text-ink no-underline hover:border-brand-magenta hover:text-brand-magenta transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Sparkles size={14} aria-hidden="true" />
-                    Open Principles Library
+                    Browse Visual Studies
                   </span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </Link>
